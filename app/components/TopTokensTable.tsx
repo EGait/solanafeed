@@ -70,22 +70,22 @@ export default function TopTokensTable() {
   const sorted = [...pools].sort((a, b) => b.volume[timeframe] - a.volume[timeframe])
 
   return (
-    <div className="px-6 py-12 border-b" style={{ borderColor: 'rgba(201,168,76,0.2)' }}>
+    <div className="px-6 py-12 border-b" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between mb-1 flex-wrap gap-3">
           <div className="flex items-center gap-3">
-            <div className="text-xs font-medium uppercase tracking-widest" style={{ color: '#C9A84C' }}>
+            <div className="text-xs font-medium uppercase tracking-widest" style={{ color: 'var(--gold)' }}>
               Top Solana Tokens by Volume
             </div>
             <span
               className="text-[10px] px-2 py-0.5 rounded-full border"
-              style={{ backgroundColor: 'rgba(201,168,76,0.1)', borderColor: 'rgba(201,168,76,0.3)', color: '#C9A84C' }}
+              style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)', borderColor: 'rgba(var(--gold-rgb),0.3)', color: 'var(--gold)' }}
             >
               Live
             </span>
           </div>
 
-          <div className="flex gap-1 rounded-lg p-1" style={{ backgroundColor: 'rgba(201,168,76,0.06)' }}>
+          <div className="flex gap-1 rounded-lg p-1" style={{ backgroundColor: 'rgba(var(--gold-rgb),0.06)' }}>
             {TIMEFRAMES.map((tf) => (
               <button
                 key={tf.key}
@@ -95,7 +95,7 @@ export default function TopTokensTable() {
                 }`}
                 style={
                   timeframe === tf.key
-                    ? { backgroundColor: '#C9A84C', color: '#0a0a0f' }
+                    ? { backgroundColor: 'var(--gold)', color: 'var(--bg)' }
                     : undefined
                 }
               >
@@ -111,18 +111,18 @@ export default function TopTokensTable() {
         </p>
 
         {loading ? (
-          <div className="rounded-lg border px-6 py-10 text-center text-sm text-gray-500" style={{ borderColor: 'rgba(201,168,76,0.2)' }}>
+          <div className="rounded-lg border px-6 py-10 text-center text-sm text-gray-500" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
             Loading live data…
           </div>
         ) : error || sorted.length === 0 ? (
-          <div className="rounded-lg border px-6 py-10 text-center text-sm text-gray-500" style={{ borderColor: 'rgba(201,168,76,0.2)' }}>
+          <div className="rounded-lg border px-6 py-10 text-center text-sm text-gray-500" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
             Live data isn't available right now — check back soon.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-xs text-gray-600 border-b" style={{ borderColor: 'rgba(201,168,76,0.15)' }}>
+                <tr className="text-left text-xs text-gray-600 border-b" style={{ borderColor: 'rgba(var(--gold-rgb),0.15)' }}>
                   <th className="py-2 pr-3 font-medium">#</th>
                   <th className="py-2 pr-3 font-medium">Pair</th>
                   <th className="py-2 pr-3 font-medium">DEX</th>
@@ -139,8 +139,8 @@ export default function TopTokensTable() {
                   return (
                     <tr
                       key={pool.poolAddress}
-                      className="border-b transition-colors hover:bg-white/[0.02]"
-                      style={{ borderColor: 'rgba(201,168,76,0.08)' }}
+                      className="border-b transition-colors hover:bg-[rgba(var(--ink-rgb),0.03)]"
+                      style={{ borderColor: 'rgba(var(--gold-rgb),0.08)' }}
                     >
                       <td className="py-2.5 pr-3 text-gray-600">{i + 1}</td>
                       <td className="py-2.5 pr-3">
@@ -151,7 +151,7 @@ export default function TopTokensTable() {
                       <td className="py-2.5 pr-3 text-right text-gray-300">{formatPrice(pool.priceUsd)}</td>
                       <td
                         className="py-2.5 pr-3 text-right font-medium"
-                        style={{ color: positive ? '#22C55E' : '#f87171' }}
+                        style={{ color: positive ? 'var(--up)' : 'var(--down)' }}
                       >
                         {positive ? '+' : ''}{change.toFixed(2)}%
                       </td>

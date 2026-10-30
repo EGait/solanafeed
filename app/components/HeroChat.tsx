@@ -206,7 +206,7 @@ export default function HeroChat({ compact = false }: { compact?: boolean }) {
           padding: 8px 16px;
           text-align: center;
           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-          color: #e5e5ea;
+          color: var(--text-soft);
         }
         .hc-title {
           font-size: clamp(28px, 5vw, 46px);
@@ -216,19 +216,19 @@ export default function HeroChat({ compact = false }: { compact?: boolean }) {
           letter-spacing: -0.02em;
         }
         .hc-grad {
-          background: linear-gradient(135deg, #d4b75e, #c9a84c);
+          background: linear-gradient(135deg, var(--gold-soft-2), var(--gold));
           -webkit-background-clip: text;
           background-clip: text;
           color: transparent;
         }
-        .hc-sub { color: #8a8a95; font-size: 16px; margin: 0 0 24px; }
+        .hc-sub { color: var(--muted); font-size: 16px; margin: 0 0 24px; }
 
         .hc-ailabel {
           font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.12em;
           text-transform: uppercase;
-          color: rgba(201, 168, 76, 0.75);
+          color: rgba(var(--gold-rgb),0.75);
         }
         .hc-toprow {
           display: flex;
@@ -238,27 +238,27 @@ export default function HeroChat({ compact = false }: { compact?: boolean }) {
           margin-bottom: 10px;
         }
         .hc-model {
-          background: rgba(201, 168, 76, 0.08);
-          color: #d8c37e;
-          border: 1px solid rgba(201, 168, 76, 0.3);
+          background: rgba(var(--gold-rgb),0.08);
+          color: var(--gold-soft);
+          border: 1px solid rgba(var(--gold-rgb),0.3);
           border-radius: 8px;
           padding: 5px 8px;
           font-size: 12px;
           font-family: inherit;
           cursor: pointer;
         }
-        .hc-model:focus { outline: none; border-color: #c9a84c; }
+        .hc-model:focus { outline: none; border-color: var(--gold); }
         .hc-model option {
-          background: #17171f;
-          color: #e5e5ea;
+          background: var(--surface-2);
+          color: var(--text-soft);
         }
 
         .hc-bar {
           display: flex;
           gap: 8px;
           padding: 6px;
-          background: rgba(18, 18, 24, 0.9);
-          border: 1px solid rgba(201, 168, 76, 0.25);
+          background: rgba(var(--surface-rgb),0.9);
+          border: 1px solid rgba(var(--gold-rgb),0.25);
           border-radius: 16px;
           box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
         }
@@ -267,12 +267,12 @@ export default function HeroChat({ compact = false }: { compact?: boolean }) {
           background: transparent;
           border: none;
           outline: none;
-          color: #e5e5ea;
+          color: var(--text-soft);
           font: inherit;
           font-size: 16px;
           padding: 12px 14px;
         }
-        .hc-input::placeholder { color: #6c6c72; }
+        .hc-input::placeholder { color: var(--muted-2); }
         .hc-ask {
           border: none;
           border-radius: 11px;
@@ -280,11 +280,11 @@ export default function HeroChat({ compact = false }: { compact?: boolean }) {
           font-weight: 600;
           font-size: 15px;
           cursor: pointer;
-          color: #0a0a0f;
-          background: #c9a84c;
+          color: var(--bg);
+          background: var(--gold);
           min-width: 64px;
         }
-        .hc-ask:hover:not(:disabled) { background: #d4b75e; }
+        .hc-ask:hover:not(:disabled) { background: var(--gold-soft-2); }
         .hc-ask:disabled { opacity: 0.5; cursor: default; }
 
         .hc-chips {
@@ -295,16 +295,16 @@ export default function HeroChat({ compact = false }: { compact?: boolean }) {
           margin-top: 16px;
         }
         .hc-chip {
-          background: rgba(201, 168, 76, 0.08);
-          border: 1px solid rgba(201, 168, 76, 0.3);
-          color: #c9a84c;
+          background: rgba(var(--gold-rgb),0.08);
+          border: 1px solid rgba(var(--gold-rgb),0.3);
+          color: var(--gold);
           border-radius: 999px;
           padding: 8px 14px;
           font-size: 13px;
           cursor: pointer;
           transition: border-color 0.15s ease, background 0.15s ease;
         }
-        .hc-chip:hover { border-color: #c9a84c; background: rgba(201, 168, 76, 0.16); }
+        .hc-chip:hover { border-color: var(--gold); background: rgba(var(--gold-rgb),0.16); }
 
         .hc-thread {
           margin-top: 22px;
@@ -326,36 +326,36 @@ export default function HeroChat({ compact = false }: { compact?: boolean }) {
           word-wrap: break-word;
         }
         .hc-user .hc-bubble {
-          background: #c9a84c;
-          color: #0a0a0f;
+          background: var(--gold);
+          color: var(--bg);
           font-weight: 500;
         }
         .hc-assistant .hc-bubble {
-          background: #17171f;
-          border: 1px solid rgba(201, 168, 76, 0.15);
+          background: var(--surface-2);
+          border: 1px solid rgba(var(--gold-rgb),0.15);
         }
-        .hc-error .hc-bubble { background: #3a1a20; color: #ffb4b4; }
-        .hc-dots { color: #8a8a95; }
+        .hc-error .hc-bubble { background: var(--err-bg); color: var(--err-fg); }
+        .hc-dots { color: var(--muted); }
         .hc-answeredby {
           font-size: 11px;
-          color: #6c6c72;
+          color: var(--muted-2);
           letter-spacing: 0.02em;
         }
         .hc-link {
-          color: #d8c37e;
+          color: var(--gold-soft);
           text-decoration: underline;
           text-underline-offset: 2px;
         }
-        .hc-user .hc-link { color: #0a0a0f; }
+        .hc-user .hc-link { color: var(--bg); }
 
         .hc-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-        .hc-srclabel { font-size: 11px; color: #6c6c72; }
+        .hc-srclabel { font-size: 11px; color: var(--muted-2); }
         .hc-src {
           font-size: 12px;
-          color: #d8c37e;
+          color: var(--gold-soft);
           text-decoration: none;
-          background: #14141c;
-          border: 1px solid rgba(201, 168, 76, 0.2);
+          background: var(--surface-2);
+          border: 1px solid rgba(var(--gold-rgb),0.2);
           border-radius: 999px;
           padding: 3px 10px;
           max-width: 220px;
@@ -363,7 +363,7 @@ export default function HeroChat({ compact = false }: { compact?: boolean }) {
           text-overflow: ellipsis;
           white-space: nowrap;
         }
-        .hc-src:hover { border-color: #c9a84c; }
+        .hc-src:hover { border-color: var(--gold); }
 
         @media (prefers-reduced-motion: reduce) {
           .hc-chip { transition: none; }

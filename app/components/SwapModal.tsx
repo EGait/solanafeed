@@ -38,7 +38,7 @@ export default function SwapModal({ isOpen, onClose, defaultToMint, defaultToSym
     >
       <div
         className="rounded-2xl p-6 w-full max-w-lg mx-4"
-        style={{ backgroundColor: '#0f0f1a', border: '1px solid rgba(201,168,76,0.3)' }}
+        style={{ backgroundColor: 'var(--surface)', border: '1px solid rgba(var(--gold-rgb),0.3)' }}
         onClick={e => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
@@ -53,7 +53,7 @@ export default function SwapModal({ isOpen, onClose, defaultToMint, defaultToSym
           </button>
         </div>
 
-        <div className="rounded-xl" style={{ border: '1px solid rgba(201,168,76,0.2)', overflow: 'visible' }}>
+        <div className="rounded-xl" style={{ border: '1px solid rgba(var(--gold-rgb),0.2)', overflow: 'visible' }}>
           <div id="jupiter-swap-modal" style={{ minHeight: '500px', height: '500px', overflow: 'visible' }} />
         </div>
 

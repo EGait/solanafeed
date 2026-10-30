@@ -241,16 +241,16 @@ export default function ChatWidget() {
           border-radius: 50%;
           border: none;
           cursor: pointer;
-          background: linear-gradient(135deg, #d4b75e, #c9a84c);
-          box-shadow: 0 8px 30px rgba(201, 168, 76, 0.35);
+          background: linear-gradient(135deg, var(--gold-soft-2), var(--gold));
+          box-shadow: 0 8px 30px rgba(var(--gold-rgb),0.35);
           display: grid;
           place-items: center;
           transition: transform 0.2s ease;
         }
         .cbw-launch:hover { transform: scale(1.06); }
         .cbw-launch:active { transform: scale(0.96); }
-        .cbw-launch svg { width: 26px; height: 26px; fill: #0a0a0f; }
-        .cbw-launch:focus-visible { outline: 3px solid #c9a84c; outline-offset: 3px; }
+        .cbw-launch svg { width: 26px; height: 26px; fill: var(--bg); }
+        .cbw-launch:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
         .cbw-panel {
           position: absolute;
@@ -258,9 +258,9 @@ export default function ChatWidget() {
           right: 0;
           width: min(380px, calc(100vw - 32px));
           height: min(560px, calc(100vh - 120px));
-          background: #0a0a0f;
-          color: #e5e5ea;
-          border: 1px solid rgba(201, 168, 76, 0.2);
+          background: var(--bg);
+          color: var(--text-soft);
+          border: 1px solid rgba(var(--gold-rgb),0.2);
           border-radius: 18px;
           overflow: hidden;
           display: flex;
@@ -278,7 +278,7 @@ export default function ChatWidget() {
         }
         .cbw-header {
           padding: 14px 16px;
-          border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+          border-bottom: 1px solid rgba(var(--gold-rgb),0.2);
           display: flex;
           align-items: center;
           gap: 10px;
@@ -289,29 +289,29 @@ export default function ChatWidget() {
           position: absolute;
           inset: 0 0 auto 0;
           height: 2px;
-          background: linear-gradient(90deg, #c9a84c, #d4b75e);
+          background: linear-gradient(90deg, var(--gold), var(--gold-soft-2));
         }
         .cbw-dot {
           width: 9px;
           height: 9px;
           border-radius: 50%;
-          background: #c9a84c;
-          box-shadow: 0 0 10px rgba(201, 168, 76, 0.9);
+          background: var(--gold);
+          box-shadow: 0 0 10px rgba(var(--gold-rgb),0.9);
         }
         .cbw-title { font-size: 15px; font-weight: 600; }
-        .cbw-sub { font-size: 12px; color: #8a8a95; margin-top: 1px; }
+        .cbw-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
         .cbw-close {
           margin-left: auto;
           background: none;
           border: none;
-          color: #8a8a95;
+          color: var(--muted);
           font-size: 22px;
           line-height: 1;
           cursor: pointer;
           padding: 4px;
           border-radius: 6px;
         }
-        .cbw-close:hover { color: #e5e5ea; }
+        .cbw-close:hover { color: var(--text-soft); }
 
         .cbw-log {
           flex: 1;
@@ -332,33 +332,33 @@ export default function ChatWidget() {
         }
         .cbw-user {
           align-self: flex-end;
-          background: #c9a84c;
-          color: #0a0a0f;
+          background: var(--gold);
+          color: var(--bg);
           font-weight: 500;
           border-bottom-right-radius: 4px;
         }
         .cbw-ai {
           align-self: flex-start;
-          background: #17171f;
-          border: 1px solid rgba(201, 168, 76, 0.12);
+          background: var(--surface-2);
+          border: 1px solid rgba(var(--gold-rgb),0.12);
           border-bottom-left-radius: 4px;
         }
         .cbw-err {
           align-self: flex-start;
-          background: #3a1a20;
-          color: #ffb4b4;
+          background: var(--err-bg);
+          color: var(--err-fg);
         }
         .cbw-row { display: contents; }
         .cbw-link {
-          color: #d8c37e;
+          color: var(--gold-soft);
           text-decoration: underline;
           text-underline-offset: 2px;
         }
-        .cbw-user .cbw-link { color: #0a0a0f; }
+        .cbw-user .cbw-link { color: var(--bg); }
         .cbw-answeredby {
           align-self: flex-start;
           font-size: 10px;
-          color: #6c6c72;
+          color: var(--muted-2);
           margin-top: -4px;
         }
         .cbw-sources {
@@ -371,10 +371,10 @@ export default function ChatWidget() {
         }
         .cbw-src {
           font-size: 11px;
-          color: #d8c37e;
+          color: var(--gold-soft);
           text-decoration: none;
-          background: #14141c;
-          border: 1px solid rgba(201, 168, 76, 0.2);
+          background: var(--surface-2);
+          border: 1px solid rgba(var(--gold-rgb),0.2);
           border-radius: 999px;
           padding: 3px 9px;
           max-width: 180px;
@@ -382,12 +382,12 @@ export default function ChatWidget() {
           text-overflow: ellipsis;
           white-space: nowrap;
         }
-        .cbw-src:hover { border-color: #c9a84c; }
+        .cbw-src:hover { border-color: var(--gold); }
 
         .cbw-typing {
           align-self: flex-start;
-          background: #17171f;
-          border: 1px solid rgba(201, 168, 76, 0.12);
+          background: var(--surface-2);
+          border: 1px solid rgba(var(--gold-rgb),0.12);
           border-radius: 14px;
           padding: 12px 14px;
           display: flex;
@@ -397,7 +397,7 @@ export default function ChatWidget() {
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background: #8a8a95;
+          background: var(--muted);
           animation: cbw-bounce 1.2s infinite;
         }
         .cbw-typing span:nth-child(2) { animation-delay: 0.15s; }
@@ -412,50 +412,50 @@ export default function ChatWidget() {
           padding: 8px 12px 0;
         }
         .cbw-model {
-          background: rgba(201, 168, 76, 0.08);
-          color: #d8c37e;
-          border: 1px solid rgba(201, 168, 76, 0.3);
+          background: rgba(var(--gold-rgb),0.08);
+          color: var(--gold-soft);
+          border: 1px solid rgba(var(--gold-rgb),0.3);
           border-radius: 8px;
           padding: 4px 7px;
           font-size: 11px;
           font-family: inherit;
           cursor: pointer;
         }
-        .cbw-model:focus { outline: none; border-color: #c9a84c; }
+        .cbw-model:focus { outline: none; border-color: var(--gold); }
         .cbw-model option {
-          background: #17171f;
-          color: #e5e5ea;
+          background: var(--surface-2);
+          color: var(--text-soft);
         }
         .cbw-inputbar {
           display: flex;
           gap: 8px;
           padding: 12px;
-          border-top: 1px solid rgba(201, 168, 76, 0.2);
-          background: #121218;
+          border-top: 1px solid rgba(var(--gold-rgb),0.2);
+          background: var(--surface);
         }
         .cbw-input {
           flex: 1;
           resize: none;
           max-height: 100px;
-          background: #0a0a0f;
-          color: #e5e5ea;
-          border: 1px solid rgba(201, 168, 76, 0.2);
+          background: var(--bg);
+          color: var(--text-soft);
+          border: 1px solid rgba(var(--gold-rgb),0.2);
           border-radius: 12px;
           padding: 10px 12px;
           font: inherit;
           font-size: 14px;
         }
-        .cbw-input:focus { outline: none; border-color: #c9a84c; }
+        .cbw-input:focus { outline: none; border-color: var(--gold); }
         .cbw-send {
           border: none;
           border-radius: 12px;
           padding: 0 16px;
           cursor: pointer;
-          background: #c9a84c;
-          color: #0a0a0f;
+          background: var(--gold);
+          color: var(--bg);
           font-weight: 600;
         }
-        .cbw-send:hover:not(:disabled) { background: #d4b75e; }
+        .cbw-send:hover:not(:disabled) { background: var(--gold-soft-2); }
         .cbw-send:disabled { opacity: 0.5; cursor: default; }
 
         @media (prefers-reduced-motion: reduce) {

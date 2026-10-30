@@ -1,17 +1,18 @@
 'use client'
 
 import { useState } from 'react'
+import ThemeToggle from './ThemeToggle'
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 border-b bg-[#0a0a0f]/95 backdrop-blur-sm" style={{ borderColor: 'rgba(201,168,76,0.2)' }}>
+      <nav className="fixed top-0 left-0 right-0 z-50 border-b bg-[var(--bg)]/95 backdrop-blur-sm" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
         <div className="flex items-center justify-between px-6 py-4">
           <a href="/" className="flex items-center gap-2">
             <img src="/icon.png" alt="SolanaFeed" className="h-8 w-8 object-contain" />
-            <span className="text-xl font-medium" style={{ color: '#C9A84C' }}>SolanaFeed</span>
+            <span className="text-xl font-medium" style={{ color: 'var(--gold)' }}>SolanaFeed</span>
           </a>
 
           <div className="hidden md:flex gap-6">
@@ -27,7 +28,8 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-3">
-            <a href="/swap" className="hidden md:block text-sm px-4 py-2 rounded-lg font-medium transition-colors" style={{ backgroundColor: '#C9A84C', color: '#0a0a0f' }}>
+            <ThemeToggle />
+            <a href="/swap" className="hidden md:block text-sm px-4 py-2 rounded-lg font-medium transition-colors" style={{ backgroundColor: 'var(--gold)', color: 'var(--bg)' }}>
               Launch Jupiter Swap
             </a>
             <button
@@ -42,7 +44,7 @@ export default function Navbar() {
         </div>
 
         {menuOpen && (
-          <div className="md:hidden border-t px-6 py-4 flex flex-col gap-4" style={{ borderColor: 'rgba(201,168,76,0.2)' }}>
+          <div className="md:hidden border-t px-6 py-4 flex flex-col gap-4" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
             <a href="/" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">Home</a>
             <a href="/projects" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">Projects</a>
             <a href="/lsts" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">LSTs</a>
@@ -52,7 +54,7 @@ export default function Navbar() {
             <a href="/swap" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">Swap</a>
             <a href="/learn" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">Learn</a>
             <a href="/about" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">About</a>
-            <a href="/swap" onClick={() => setMenuOpen(false)} className="text-sm px-4 py-2 rounded-lg text-center font-medium" style={{ backgroundColor: '#C9A84C', color: '#0a0a0f' }}>
+            <a href="/swap" onClick={() => setMenuOpen(false)} className="text-sm px-4 py-2 rounded-lg text-center font-medium" style={{ backgroundColor: 'var(--gold)', color: 'var(--bg)' }}>
               Launch Jupiter Swap
             </a>
           </div>

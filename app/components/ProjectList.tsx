@@ -17,7 +17,7 @@ export default function ProjectList() {
 
   return (
     <div className="px-6 md:px-8 py-10">
-      <div className="text-xs font-medium uppercase tracking-widest mb-6" style={{ color: '#C9A84C' }}>
+      <div className="text-xs font-medium uppercase tracking-widest mb-6" style={{ color: 'var(--gold)' }}>
         Top Projects
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -26,11 +26,11 @@ export default function ProjectList() {
             <div
               key={project.id}
               className="rounded-2xl p-5 flex flex-col gap-3 transition-all duration-200 hover:scale-[1.02]"
-              style={{ backgroundColor: 'rgba(201,168,76,0.05)', border: '1px solid rgba(201,168,76,0.15)' }}
+              style={{ backgroundColor: 'rgba(var(--gold-rgb),0.05)', border: '1px solid rgba(var(--gold-rgb),0.15)' }}
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl flex items-center justify-center text-lg flex-shrink-0 overflow-hidden" style={{ backgroundColor: 'rgba(201,168,76,0.1)' }}>
+                  <div className="w-9 h-9 rounded-xl flex items-center justify-center text-lg flex-shrink-0 overflow-hidden" style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)' }}>
                     {project.logo ? (
                       <img
                         src={project.logo}
@@ -50,7 +50,7 @@ export default function ProjectList() {
                     <div className="text-xs text-gray-600">{project.category}</div>
                   </div>
                 </div>
-                <span className="text-xs px-2 py-0.5 rounded" style={{ backgroundColor: 'rgba(201,168,76,0.1)', color: '#C9A84C' }}>
+                <span className="text-xs px-2 py-0.5 rounded" style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)', color: 'var(--gold)' }}>
                   {project.badge}
                 </span>
               </div>
@@ -66,7 +66,7 @@ export default function ProjectList() {
                 <button
                   onClick={() => openSwap(project)}
                   className="w-full text-xs py-2 rounded-lg transition-all"
-                  style={{ backgroundColor: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)', color: '#C9A84C' }}
+                  style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)', border: '1px solid rgba(var(--gold-rgb),0.3)', color: 'var(--gold)' }}
                 >
                   Swap → {project.symbol || project.name}
                 </button>

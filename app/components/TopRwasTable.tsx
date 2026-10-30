@@ -59,7 +59,7 @@ function Change({ value }: { value: number | null }) {
   if (value == null) return <span className="text-gray-600">—</span>
   const positive = value >= 0
   return (
-    <span style={{ color: positive ? '#22C55E' : '#f87171' }}>
+    <span style={{ color: positive ? 'var(--up)' : 'var(--down)' }}>
       {positive ? '+' : ''}{value.toFixed(2)}%
     </span>
   )
@@ -75,7 +75,7 @@ function Toggle<T extends string>({
   onChange: (v: T) => void
 }) {
   return (
-    <div className="flex flex-wrap gap-1 rounded-lg p-1" style={{ backgroundColor: 'rgba(201,168,76,0.06)' }}>
+    <div className="flex flex-wrap gap-1 rounded-lg p-1" style={{ backgroundColor: 'rgba(var(--gold-rgb),0.06)' }}>
       {options.map((o) => (
         <button
           key={o.key}
@@ -83,7 +83,7 @@ function Toggle<T extends string>({
           className={`text-xs px-3 py-1.5 rounded-md font-medium transition-colors ${
             value === o.key ? '' : 'text-gray-500'
           }`}
-          style={value === o.key ? { backgroundColor: '#C9A84C', color: '#0a0a0f' } : undefined}
+          style={value === o.key ? { backgroundColor: 'var(--gold)', color: 'var(--bg)' } : undefined}
         >
           {o.label}
         </button>
@@ -135,16 +135,16 @@ export default function TopRwasTable() {
     .slice(0, 10)
 
   return (
-    <div className="px-6 py-12 border-b" style={{ borderColor: 'rgba(201,168,76,0.2)' }}>
+    <div className="px-6 py-12 border-b" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between mb-1 flex-wrap gap-3">
           <div className="flex items-center gap-3">
-            <div className="text-xs font-medium uppercase tracking-widest" style={{ color: '#C9A84C' }}>
+            <div className="text-xs font-medium uppercase tracking-widest" style={{ color: 'var(--gold)' }}>
               Top Solana RWAs by Volume
             </div>
             <span
               className="text-[10px] px-2 py-0.5 rounded-full border"
-              style={{ backgroundColor: 'rgba(201,168,76,0.1)', borderColor: 'rgba(201,168,76,0.3)', color: '#C9A84C' }}
+              style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)', borderColor: 'rgba(var(--gold-rgb),0.3)', color: 'var(--gold)' }}
             >
               Live
             </span>
@@ -162,22 +162,22 @@ export default function TopRwasTable() {
         </div>
 
         {loading ? (
-          <div className="rounded-lg border px-6 py-10 text-center text-sm text-gray-500" style={{ borderColor: 'rgba(201,168,76,0.2)' }}>
+          <div className="rounded-lg border px-6 py-10 text-center text-sm text-gray-500" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
             Loading live data…
           </div>
         ) : error || assets.length === 0 ? (
-          <div className="rounded-lg border px-6 py-10 text-center text-sm text-gray-500" style={{ borderColor: 'rgba(201,168,76,0.2)' }}>
+          <div className="rounded-lg border px-6 py-10 text-center text-sm text-gray-500" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
             Live data isn&apos;t available right now. Check back soon.
           </div>
         ) : rows.length === 0 ? (
-          <div className="rounded-lg border px-6 py-10 text-center text-sm text-gray-500" style={{ borderColor: 'rgba(201,168,76,0.2)' }}>
+          <div className="rounded-lg border px-6 py-10 text-center text-sm text-gray-500" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
             No trading volume in this group for this time range.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-xs text-gray-600 border-b" style={{ borderColor: 'rgba(201,168,76,0.15)' }}>
+                <tr className="text-left text-xs text-gray-600 border-b" style={{ borderColor: 'rgba(var(--gold-rgb),0.15)' }}>
                   <th className="py-2 pr-3 font-medium">#</th>
                   <th className="py-2 pr-3 font-medium">Asset</th>
                   <th className="py-2 pr-3 font-medium">Type</th>
@@ -192,8 +192,8 @@ export default function TopRwasTable() {
                 {rows.map((a, i) => (
                   <tr
                     key={a.assetId}
-                    className="border-b transition-colors hover:bg-white/[0.02]"
-                    style={{ borderColor: 'rgba(201,168,76,0.08)' }}
+                    className="border-b transition-colors hover:bg-[rgba(var(--ink-rgb),0.03)]"
+                    style={{ borderColor: 'rgba(var(--gold-rgb),0.08)' }}
                   >
                     <td className="py-2.5 pr-3 text-gray-600">{i + 1}</td>
                     <td className="py-2.5 pr-3 whitespace-nowrap">

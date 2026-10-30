@@ -61,8 +61,14 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Set the theme before first paint: saved choice, else the device setting. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){}})()`,
+          }}
+        />
         <link rel="manifest" href="/manifest.json" />
         <link rel="icon" href="/icons/icon-192.png" type="image/png" />
         <link rel="apple-touch-icon" href="/icons/icon-192.png" />
@@ -88,7 +94,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body style={{ backgroundColor: '#0a0a0f' }}>
+      <body style={{ backgroundColor: 'var(--bg)' }}>
         <ServiceWorker />
         <WalletProviderWrapper>
           {children}

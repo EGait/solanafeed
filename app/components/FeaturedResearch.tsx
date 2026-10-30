@@ -40,9 +40,9 @@ export default function FeaturedResearch() {
   }
 
   const arrowStyle = (disabled: boolean) => ({
-    borderColor: 'rgba(201,168,76,0.6)',
-    backgroundColor: 'rgba(201,168,76,0.12)',
-    color: '#C9A84C',
+    borderColor: 'rgba(var(--gold-rgb),0.6)',
+    backgroundColor: 'rgba(var(--gold-rgb),0.12)',
+    color: 'var(--gold)',
     opacity: disabled ? 0.3 : 1,
   })
 
@@ -53,15 +53,15 @@ export default function FeaturedResearch() {
   )
 
   return (
-    <div className="px-6 py-12 border-b" style={{ borderColor: 'rgba(201,168,76,0.2)' }}>
+    <div className="px-6 py-12 border-b" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center gap-3 mb-5">
-          <div className="text-xs font-medium uppercase tracking-widest" style={{ color: '#C9A84C' }}>
+          <div className="text-xs font-medium uppercase tracking-widest" style={{ color: 'var(--gold)' }}>
             Featured Research
           </div>
           <div
             className="text-[10px] px-2 py-0.5 rounded-full border"
-            style={{ backgroundColor: 'rgba(201,168,76,0.1)', borderColor: 'rgba(201,168,76,0.3)', color: '#C9A84C' }}
+            style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)', borderColor: 'rgba(var(--gold-rgb),0.3)', color: 'var(--gold)' }}
           >
             Written in-house by SolanaFeed
           </div>
@@ -100,7 +100,7 @@ export default function FeaturedResearch() {
               key={a.link}
               onClick={() => router.push(a.link)}
               className="shrink-0 basis-[85%] md:basis-[calc((100%-20px)/2)] lg:basis-[calc((100%-60px)/4)] snap-start cursor-pointer rounded-lg overflow-hidden border transition-colors group"
-              style={{ borderColor: 'rgba(201,168,76,0.2)', backgroundColor: 'rgba(201,168,76,0.04)' }}
+              style={{ borderColor: 'rgba(var(--gold-rgb),0.2)', backgroundColor: 'rgba(var(--gold-rgb),0.04)' }}
             >
               <img
                 src={a.image}
@@ -109,7 +109,7 @@ export default function FeaturedResearch() {
               />
               <div className="p-4">
                 <div className="flex items-center gap-2 mb-2 flex-wrap">
-                  <span className="text-[10px] font-medium uppercase tracking-widest" style={{ color: '#C9A84C' }}>
+                  <span className="text-[10px] font-medium uppercase tracking-widest" style={{ color: 'var(--gold)' }}>
                     Research
                   </span>
                   <span className="text-[10px] text-gray-600">·</span>
@@ -142,7 +142,7 @@ export default function FeaturedResearch() {
               className="h-1.5 rounded-full transition-all"
               style={{
                 width: i === active ? 18 : 6,
-                backgroundColor: i === active ? '#C9A84C' : 'rgba(201,168,76,0.25)',
+                backgroundColor: i === active ? 'var(--gold)' : 'rgba(var(--gold-rgb),0.25)',
               }}
             />
           ))}

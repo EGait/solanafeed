@@ -24,12 +24,12 @@ function timeAgo(dateStr: string): string {
 
 function SkeletonHero() {
   return (
-    <div style={{ borderRadius: 20, overflow: 'hidden', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(201,168,76,0.1)' }}>
-      <div style={{ height: 340, background: 'rgba(255,255,255,0.05)', animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
+    <div style={{ borderRadius: 20, overflow: 'hidden', background: 'rgba(var(--ink-rgb),0.03)', border: '1px solid rgba(var(--gold-rgb),0.1)' }}>
+      <div style={{ height: 340, background: 'rgba(var(--ink-rgb),0.05)', animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
       <div style={{ padding: 32 }}>
-        <div style={{ height: 10, width: 90, borderRadius: 4, background: 'rgba(201,168,76,0.15)', marginBottom: 16, animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
-        <div style={{ height: 22, width: '90%', borderRadius: 4, background: 'rgba(255,255,255,0.07)', marginBottom: 10, animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
-        <div style={{ height: 22, width: '60%', borderRadius: 4, background: 'rgba(255,255,255,0.07)', animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
+        <div style={{ height: 10, width: 90, borderRadius: 4, background: 'rgba(var(--gold-rgb),0.15)', marginBottom: 16, animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
+        <div style={{ height: 22, width: '90%', borderRadius: 4, background: 'rgba(var(--ink-rgb),0.07)', marginBottom: 10, animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
+        <div style={{ height: 22, width: '60%', borderRadius: 4, background: 'rgba(var(--ink-rgb),0.07)', animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
       </div>
     </div>
   )
@@ -37,12 +37,12 @@ function SkeletonHero() {
 
 function SkeletonRow() {
   return (
-    <div style={{ display: 'flex', gap: 14, padding: '16px 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-      <div style={{ width: 64, height: 48, borderRadius: 8, flexShrink: 0, background: 'rgba(255,255,255,0.05)', animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
+    <div style={{ display: 'flex', gap: 14, padding: '16px 0', borderBottom: '1px solid rgba(var(--ink-rgb),0.05)' }}>
+      <div style={{ width: 64, height: 48, borderRadius: 8, flexShrink: 0, background: 'rgba(var(--ink-rgb),0.05)', animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
       <div style={{ flex: 1 }}>
-        <div style={{ height: 9, width: 60, borderRadius: 4, background: 'rgba(201,168,76,0.1)', marginBottom: 9, animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
-        <div style={{ height: 12, width: '100%', borderRadius: 4, background: 'rgba(255,255,255,0.06)', marginBottom: 6, animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
-        <div style={{ height: 12, width: '70%', borderRadius: 4, background: 'rgba(255,255,255,0.06)', animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
+        <div style={{ height: 9, width: 60, borderRadius: 4, background: 'rgba(var(--gold-rgb),0.1)', marginBottom: 9, animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
+        <div style={{ height: 12, width: '100%', borderRadius: 4, background: 'rgba(var(--ink-rgb),0.06)', marginBottom: 6, animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
+        <div style={{ height: 12, width: '70%', borderRadius: 4, background: 'rgba(var(--ink-rgb),0.06)', animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
       </div>
     </div>
   )
@@ -89,17 +89,17 @@ export default function NewsFeed() {
           position: relative;
           border-radius: 20px;
           overflow: hidden;
-          border: 1px solid rgba(201,168,76,0.18);
+          border: 1px solid rgba(var(--gold-rgb),0.18);
           cursor: pointer;
           text-decoration: none;
           display: block;
           transition: border-color .25s ease, box-shadow .25s ease;
-          background: #111118;
+          background: var(--surface);
           margin-bottom: 20px;
         }
         .sf-hero-wrap:hover {
-          border-color: rgba(201,168,76,.55);
-          box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(201,168,76,.1);
+          border-color: rgba(var(--gold-rgb),.55);
+          box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(var(--gold-rgb),.1);
         }
         .sf-hero-img {
           width: 100%; height: 340px;
@@ -109,19 +109,19 @@ export default function NewsFeed() {
         .sf-hero-wrap:hover .sf-hero-img { transform: scale(1.025); }
         .sf-hero-no-img {
           width: 100%; height: 160px;
-          background: linear-gradient(135deg, rgba(201,168,76,.08) 0%, rgba(201,168,76,.02) 100%);
+          background: linear-gradient(135deg, rgba(var(--gold-rgb),.08) 0%, rgba(var(--gold-rgb),.02) 100%);
           position: relative; overflow: hidden;
         }
         .sf-hero-no-img::after {
           content: '';
           position: absolute; inset: 0;
-          background: repeating-linear-gradient(45deg,transparent,transparent 24px,rgba(201,168,76,.04) 24px,rgba(201,168,76,.04) 25px);
+          background: repeating-linear-gradient(45deg,transparent,transparent 24px,rgba(var(--gold-rgb),.04) 24px,rgba(var(--gold-rgb),.04) 25px);
         }
         .sf-hero-gradient {
           position: absolute;
           bottom: 0; left: 0; right: 0;
           height: 65%;
-          background: linear-gradient(to top, #0d0d12 0%, rgba(13,13,18,.75) 50%, transparent 100%);
+          background: linear-gradient(to top, var(--surface) 0%, rgba(var(--surface-rgb),.75) 50%, transparent 100%);
           pointer-events: none;
         }
         .sf-hero-body { position: relative; padding: 26px 30px 30px; }
@@ -129,7 +129,7 @@ export default function NewsFeed() {
           font-family: 'Syne', sans-serif;
           font-size: 22px;
           font-weight: 800;
-          color: #fff;
+          color: var(--fg);
           line-height: 1.25;
           letter-spacing: -.02em;
           margin: 0 0 12px;
@@ -139,11 +139,11 @@ export default function NewsFeed() {
           -webkit-box-orient: vertical;
           overflow: hidden;
         }
-        .sf-hero-wrap:hover .sf-hero-title { color: #C9A84C; }
+        .sf-hero-wrap:hover .sf-hero-title { color: var(--gold); }
         .sf-read-cta {
           display: inline-flex; align-items: center; gap: 5px;
           font-size: 12px; font-weight: 600;
-          color: #C9A84C; letter-spacing: .04em;
+          color: var(--gold); letter-spacing: .04em;
           transition: gap .15s ease;
         }
         .sf-hero-wrap:hover .sf-read-cta { gap: 9px; }
@@ -152,15 +152,15 @@ export default function NewsFeed() {
         .sf-card-wrap {
           border-radius: 14px;
           overflow: hidden;
-          border: 1px solid rgba(255,255,255,0.07);
+          border: 1px solid rgba(var(--ink-rgb),0.07);
           cursor: pointer;
           text-decoration: none;
           display: block;
           transition: border-color .2s ease, transform .2s ease;
-          background: rgba(255,255,255,0.025);
+          background: rgba(var(--ink-rgb),0.025);
         }
         .sf-card-wrap:hover {
-          border-color: rgba(201,168,76,.35);
+          border-color: rgba(var(--gold-rgb),.35);
           transform: translateY(-3px);
         }
         .sf-card-img {
@@ -171,17 +171,17 @@ export default function NewsFeed() {
         .sf-card-wrap:hover .sf-card-img { transform: scale(1.04); }
         .sf-card-no-img {
           width: 100%; height: 70px;
-          background: linear-gradient(135deg, rgba(201,168,76,.06) 0%, transparent 100%);
+          background: linear-gradient(135deg, rgba(var(--gold-rgb),.06) 0%, transparent 100%);
         }
         .sf-card-body { padding: 14px 16px 18px; }
         .sf-card-title {
           font-family: 'Syne', sans-serif;
           font-size: 13px; font-weight: 700;
-          color: rgba(255,255,255,.85);
+          color: rgba(var(--ink-rgb),.85);
           line-height: 1.35; letter-spacing: -.01em;
           transition: color .15s ease;
         }
-        .sf-card-wrap:hover .sf-card-title { color: #C9A84C; }
+        .sf-card-wrap:hover .sf-card-title { color: var(--gold); }
 
         /* Sidebar rows */
         .sf-row {
@@ -192,13 +192,13 @@ export default function NewsFeed() {
           padding: 14px 10px;
           border-radius: 10px;
           margin: 0 -10px;
-          border-bottom: 1px solid rgba(255,255,255,0.05);
+          border-bottom: 1px solid rgba(var(--ink-rgb),0.05);
           text-decoration: none;
           cursor: pointer;
           transition: background .15s ease;
         }
         .sf-row:last-child { border-bottom: none; }
-        .sf-row:hover { background: rgba(255,255,255,.03); }
+        .sf-row:hover { background: rgba(var(--ink-rgb),.03); }
         .sf-row-thumb {
           width: 60px; height: 44px;
           border-radius: 7px;
@@ -209,16 +209,16 @@ export default function NewsFeed() {
         .sf-row-no-thumb {
           width: 60px; height: 44px;
           border-radius: 7px;
-          background: rgba(201,168,76,.06);
+          background: rgba(var(--gold-rgb),.06);
           display: flex; align-items: center; justify-content: center;
         }
         .sf-row-title {
           font-size: 12.5px; font-weight: 500;
-          color: rgba(255,255,255,.78);
+          color: rgba(var(--ink-rgb),.78);
           line-height: 1.4;
           transition: color .15s ease;
         }
-        .sf-row:hover .sf-row-title { color: #C9A84C; }
+        .sf-row:hover .sf-row-title { color: var(--gold); }
 
         /* Source badge */
         .sf-badge {
@@ -233,15 +233,15 @@ export default function NewsFeed() {
           border-radius: 50%;
           background: currentColor;
         }
-        .sf-badge.own { color: #C9A84C; background: rgba(201,168,76,.12); }
-        .sf-badge.ct  { color: rgba(201,168,76,.6); background: rgba(201,168,76,.06); }
+        .sf-badge.own { color: var(--gold); background: rgba(var(--gold-rgb),.12); }
+        .sf-badge.ct  { color: rgba(var(--gold-rgb),.6); background: rgba(var(--gold-rgb),.06); }
 
         .sf-sidebar-label {
           font-size: 10px; font-weight: 700;
           letter-spacing: .14em; text-transform: uppercase;
-          color: rgba(255,255,255,.2);
+          color: rgba(var(--ink-rgb),.2);
           padding-bottom: 12px;
-          border-bottom: 1px solid rgba(255,255,255,.06);
+          border-bottom: 1px solid rgba(var(--ink-rgb),.06);
           margin-bottom: 2px;
         }
 
@@ -258,14 +258,14 @@ export default function NewsFeed() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 36 }}>
           <div style={{
             width: 6, height: 6, borderRadius: '50%',
-            background: '#C9A84C',
-            boxShadow: '0 0 10px rgba(201,168,76,.7)',
+            background: 'var(--gold)',
+            boxShadow: '0 0 10px rgba(var(--gold-rgb),.7)',
             animation: 'sf-shimmer 2s ease-in-out infinite',
           }} />
-          <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase', color: '#C9A84C' }}>
+          <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--gold)' }}>
             Latest News
           </span>
-          <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg,rgba(201,168,76,.2) 0%,transparent 100%)', marginLeft: 8 }} />
+          <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg,rgba(var(--gold-rgb),.2) 0%,transparent 100%)', marginLeft: 8 }} />
         </div>
 
         {loading ? (
@@ -274,19 +274,19 @@ export default function NewsFeed() {
               <SkeletonHero />
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 16, marginTop: 20 }}>
                 {[...Array(3)].map((_,i) => (
-                  <div key={i} style={{ borderRadius: 14, overflow: 'hidden', border: '1px solid rgba(255,255,255,.06)', background: 'rgba(255,255,255,.02)' }}>
-                    <div style={{ height: 110, background: 'rgba(255,255,255,.05)', animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
+                  <div key={i} style={{ borderRadius: 14, overflow: 'hidden', border: '1px solid rgba(var(--ink-rgb),.06)', background: 'rgba(var(--ink-rgb),.02)' }}>
+                    <div style={{ height: 110, background: 'rgba(var(--ink-rgb),.05)', animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
                     <div style={{ padding: 16 }}>
-                      <div style={{ height: 9, width: 60, borderRadius: 4, background: 'rgba(201,168,76,.1)', marginBottom: 10, animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
-                      <div style={{ height: 12, borderRadius: 4, background: 'rgba(255,255,255,.06)', marginBottom: 7, animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
-                      <div style={{ height: 12, width: '70%', borderRadius: 4, background: 'rgba(255,255,255,.06)', animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
+                      <div style={{ height: 9, width: 60, borderRadius: 4, background: 'rgba(var(--gold-rgb),.1)', marginBottom: 10, animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
+                      <div style={{ height: 12, borderRadius: 4, background: 'rgba(var(--ink-rgb),.06)', marginBottom: 7, animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
+                      <div style={{ height: 12, width: '70%', borderRadius: 4, background: 'rgba(var(--ink-rgb),.06)', animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
                     </div>
                   </div>
                 ))}
               </div>
             </div>
             <div>
-              <div style={{ height: 12, width: 80, borderRadius: 4, background: 'rgba(255,255,255,.05)', marginBottom: 20, animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
+              <div style={{ height: 12, width: 80, borderRadius: 4, background: 'rgba(var(--ink-rgb),.05)', marginBottom: 20, animation: 'sf-shimmer 1.6s ease-in-out infinite' }} />
               {[...Array(7)].map((_,i) => <SkeletonRow key={i} />)}
             </div>
           </div>
@@ -312,14 +312,14 @@ export default function NewsFeed() {
                       <span className={`sf-badge ${hero.own ? 'own' : 'ct'}`}>
                         {hero.own ? 'SolanaFeed' : 'Cointelegraph'}
                       </span>
-                      <span style={{ fontSize: 11, color: 'rgba(255,255,255,.25)', fontWeight: 300 }}>
+                      <span style={{ fontSize: 11, color: 'rgba(var(--ink-rgb),.25)', fontWeight: 300 }}>
                         {timeAgo(hero.date)}
                       </span>
                     </div>
                     <h2 className="sf-hero-title">{hero.title}</h2>
                     {hero.summary && (
                       <p style={{
-                        fontSize: 13, color: 'rgba(255,255,255,.4)', lineHeight: 1.65,
+                        fontSize: 13, color: 'rgba(var(--ink-rgb),.4)', lineHeight: 1.65,
                         fontWeight: 300, margin: '0 0 20px',
                         display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
                       } as React.CSSProperties}>
@@ -329,7 +329,7 @@ export default function NewsFeed() {
                     <span className="sf-read-cta">
                       Read article
                       <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-                        <path d="M2.5 10.5L10.5 2.5M10.5 2.5H5.5M10.5 2.5V7.5" stroke="#C9A84C" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
+                        <path d="M2.5 10.5L10.5 2.5M10.5 2.5H5.5M10.5 2.5V7.5" style={{ stroke: 'var(--gold)' }} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
                     </span>
                   </div>
@@ -354,7 +354,7 @@ export default function NewsFeed() {
                           <span className={`sf-badge ${article.own ? 'own' : 'ct'}`}>
                             {article.own ? 'SolanaFeed' : 'Cointelegraph'}
                           </span>
-                          <span style={{ fontSize: 10, color: 'rgba(255,255,255,.2)', fontWeight: 300 }}>
+                          <span style={{ fontSize: 10, color: 'rgba(var(--ink-rgb),.2)', fontWeight: 300 }}>
                             {timeAgo(article.date)}
                           </span>
                         </div>
@@ -385,8 +385,8 @@ export default function NewsFeed() {
                   ) : (
                     <div className="sf-row-no-thumb">
                       <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                        <path d="M2 12L5.5 8L8 10.5L11 7L14 12H2Z" stroke="rgba(201,168,76,0.35)" strokeWidth="1.2" strokeLinejoin="round"/>
-                        <circle cx="5" cy="5" r="1.5" stroke="rgba(201,168,76,0.35)" strokeWidth="1.2"/>
+                        <path d="M2 12L5.5 8L8 10.5L11 7L14 12H2Z" stroke="rgba(var(--gold-rgb),0.35)" strokeWidth="1.2" strokeLinejoin="round"/>
+                        <circle cx="5" cy="5" r="1.5" stroke="rgba(var(--gold-rgb),0.35)" strokeWidth="1.2"/>
                       </svg>
                     </div>
                   )}
@@ -395,7 +395,7 @@ export default function NewsFeed() {
                       <span className={`sf-badge ${article.own ? 'own' : 'ct'}`}>
                         {article.own ? 'SolanaFeed' : 'Cointelegraph'}
                       </span>
-                      <span style={{ fontSize: 10, color: 'rgba(255,255,255,.18)', fontWeight: 300 }}>
+                      <span style={{ fontSize: 10, color: 'rgba(var(--ink-rgb),.18)', fontWeight: 300 }}>
                         {timeAgo(article.date)}
                       </span>
                     </div>
