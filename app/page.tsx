@@ -2,6 +2,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import FeaturedResearch from './components/FeaturedResearch'
 import TopTokensTable from './components/TopTokensTable'
+import TopRwasTable from './components/TopRwasTable'
 import ProjectList from './components/ProjectList'
 import NewsFeed from './components/NewsFeed'
 import Footer from './components/Footer'
@@ -12,6 +13,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <FeaturedResearch />
+      <TopRwasTable />
       <TopTokensTable />
       <ProjectList />
       <NewsFeed />
