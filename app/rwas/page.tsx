@@ -32,7 +32,7 @@ export default function RWAsPage() {
         </h1>
 
         <p className="text-gray-400 text-sm leading-relaxed mb-3 max-w-2xl">
-          Tokenized stocks, Treasuries, and funds are the fastest-growing corner of Solana. The chain has led every other blockchain in tokenized stock trading volume for 54 consecutive weeks, total RWA value on Solana has grown from $1.4B to roughly $3.5B in 2026 alone, and monthly transfer volume recently topped $8.6B. This page tracks the major assets, who issues them, and who can actually access them.
+          Tokenized stocks, Treasuries, and funds are the fastest-growing corner of Solana. The chain has led every other blockchain in tokenized stock trading volume for 54 consecutive weeks. Total RWA value on Solana is now about $4.8B, not counting stablecoins, per the Solana Foundation registry below. Monthly transfer volume recently topped $8.6B. This page tracks the major assets, who issues them, and who can actually access them.
         </p>
 
         <p className="text-xs text-gray-600 leading-relaxed mb-10 max-w-2xl">
