@@ -10,6 +10,7 @@ import {
   SolflareWalletAdapter,
   CoinbaseWalletAdapter,
 } from '@solana/wallet-adapter-wallets'
+import { SEEKER_RELAY_DOMAIN } from '../lib/config'
 
 type Props = {
   children: React.ReactNode
@@ -52,15 +53,12 @@ export default function AppWalletProvider({ children }: Props) {
       )
       .catch((err) => console.error('MWA register failed:', err))
 
-    // One tap "Connect with Seeker". Skipped if the relay domain is not set.
-    const relayDomain = process.env.NEXT_PUBLIC_SEEKER_RELAY_DOMAIN
-    if (relayDomain) {
-      import('@solana-mobile/seeker-connect-wallet-standard')
-        .then(({ registerSeekerConnect }) => {
-          registerSeekerConnect({ identity, relayDomain })
-        })
-        .catch((err) => console.error('Seeker Connect register failed:', err))
-    }
+    // One tap "Connect with Seeker".
+    import('@solana-mobile/seeker-connect-wallet-standard')
+      .then(({ registerSeekerConnect }) => {
+        registerSeekerConnect({ identity, relayDomain: SEEKER_RELAY_DOMAIN })
+      })
+      .catch((err) => console.error('Seeker Connect register failed:', err))
   }, [])
 
   const wallets = useMemo(
