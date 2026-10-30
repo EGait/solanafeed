@@ -8,19 +8,19 @@ export default function WelcomeArticle() {
   const router = useRouter()
 
   return (
-    <main className="bg-[#0a0a0f] min-h-screen text-gray-100">
+    <main className="bg-[var(--bg)] min-h-screen text-gray-100">
       <Navbar />
 
       <div className="max-w-2xl mx-auto px-6 md:px-8 py-12">
         <button
           onClick={() => router.push('/news')}
           className="text-xs mb-8 hover:opacity-80 transition-opacity flex items-center gap-2"
-          style={{ color: '#C9A84C' }}
+          style={{ color: 'var(--gold)' }}
         >
           ← Back to news
         </button>
 
-        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: '#C9A84C' }}>
+        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: 'var(--gold)' }}>
           SolanaFeed
         </div>
 
@@ -46,23 +46,23 @@ export default function WelcomeArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>📰 Read the latest news</span> — We pull daily Solana news from top sources so you never miss an important update. Protocol changes, new project launches, ecosystem developments — it is all here.
+            <span style={{ color: 'var(--gold)' }}>📰 Read the latest news</span> — We pull daily Solana news from top sources so you never miss an important update. Protocol changes, new project launches, ecosystem developments — it is all here.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>🔭 Discover top projects</span> — Browse our curated directory of the best projects building on Solana. From DeFi protocols and NFT marketplaces to wallets and infrastructure — we cover the full ecosystem.
+            <span style={{ color: 'var(--gold)' }}>🔭 Discover top projects</span> — Browse our curated directory of the best projects building on Solana. From DeFi protocols and NFT marketplaces to wallets and infrastructure — we cover the full ecosystem.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>⚡ Swap tokens</span> — Swap any Solana token directly from SolanaFeed using Jupiter routing. Get the best prices across all Solana DEXs without leaving the site.
+            <span style={{ color: 'var(--gold)' }}>⚡ Swap tokens</span> — Swap any Solana token directly from SolanaFeed using Jupiter routing. Get the best prices across all Solana DEXs without leaving the site.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>🏦 Explore LSTs</span> — Learn about and swap into the best liquid staking tokens on Solana. Earn staking rewards while keeping your SOL liquid and productive in DeFi.
+            <span style={{ color: 'var(--gold)' }}>🏦 Explore LSTs</span> — Learn about and swap into the best liquid staking tokens on Solana. Earn staking rewards while keeping your SOL liquid and productive in DeFi.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            <span style={{ color: '#C9A84C' }}>💵 Browse stablecoins</span> — Compare the top stablecoins available on Solana and swap into stability whenever you need it.
+            <span style={{ color: 'var(--gold)' }}>💵 Browse stablecoins</span> — Compare the top stablecoins available on Solana and swap into stability whenever you need it.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -82,7 +82,7 @@ export default function WelcomeArticle() {
             <span
               onClick={() => window.open('https://x.com/SolanaFeedHQ', '_blank', 'noopener,noreferrer')}
               className="cursor-pointer hover:opacity-80 transition-opacity"
-              style={{ color: '#C9A84C' }}
+              style={{ color: 'var(--gold)' }}
             >
               @SolanaFeedHQ
             </span>

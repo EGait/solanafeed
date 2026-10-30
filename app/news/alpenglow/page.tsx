@@ -17,19 +17,19 @@ export default function AlpenglowArticle() {
   ]
 
   return (
-    <main className="bg-[#0a0a0f] min-h-screen text-gray-100">
+    <main className="bg-[var(--bg)] min-h-screen text-gray-100">
       <Navbar />
 
       <div className="max-w-2xl mx-auto px-6 md:px-8 py-12">
         <button
           onClick={() => router.push('/news')}
           className="text-xs mb-8 hover:opacity-80 transition-opacity flex items-center gap-2"
-          style={{ color: '#C9A84C' }}
+          style={{ color: 'var(--gold)' }}
         >
           ← Back to news
         </button>
 
-        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: '#C9A84C' }}>
+        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: 'var(--gold)' }}>
           SolanaFeed Research
         </div>
 
@@ -43,7 +43,7 @@ export default function AlpenglowArticle() {
 
         <div className="prose prose-invert max-w-none">
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            On October 21, Solana activated <span style={{ color: '#C9A84C' }}>Alpenglow</span> on mainnet. It is the largest consensus upgrade since the network launched in 2020. The headline number is a finality target of about 150 milliseconds, down from roughly 12.8 seconds. That is a big change. It is also easy to overstate. Here is what actually went live, and what still needs proof.
+            On October 21, Solana activated <span style={{ color: 'var(--gold)' }}>Alpenglow</span> on mainnet. It is the largest consensus upgrade since the network launched in 2020. The headline number is a finality target of about 150 milliseconds, down from roughly 12.8 seconds. That is a big change. It is also easy to overstate. Here is what actually went live, and what still needs proof.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -59,7 +59,7 @@ export default function AlpenglowArticle() {
                 }`}
               >
                 <span className="text-gray-500">{m.label}</span>
-                <span style={{ color: '#C9A84C' }}>{m.value}</span>
+                <span style={{ color: 'var(--gold)' }}>{m.value}</span>
               </div>
             ))}
           </div>
@@ -69,7 +69,7 @@ export default function AlpenglowArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Alpenglow replaces TowerBFT, the voting system Solana has used since day one. The piece that went live is <span style={{ color: '#C9A84C' }}>Votor</span>. Under the old system, validator votes were sent as regular transactions. They piled up until a block was final. With Votor, validators trade votes directly and bundle them into certificates. A block can finalize in one or two voting rounds.
+            Alpenglow replaces TowerBFT, the voting system Solana has used since day one. The piece that went live is <span style={{ color: 'var(--gold)' }}>Votor</span>. Under the old system, validator votes were sent as regular transactions. They piled up until a block was final. With Votor, validators trade votes directly and bundle them into certificates. A block can finalize in one or two voting rounds.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
@@ -81,15 +81,15 @@ export default function AlpenglowArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>⚡ Faster finality:</span> Finality is the point where a transaction cannot be reversed. The old path took about 12.8 seconds. The target is now about 150 milliseconds, roughly 85 times faster.
+            <span style={{ color: 'var(--gold)' }}>⚡ Faster finality:</span> Finality is the point where a transaction cannot be reversed. The old path took about 12.8 seconds. The target is now about 150 milliseconds, roughly 85 times faster.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>🗳️ Votes move off chain:</span> Voting no longer takes up block space. That frees room for user transactions. It should also lower validator operating costs over time.
+            <span style={{ color: 'var(--gold)' }}>🗳️ Votes move off chain:</span> Voting no longer takes up block space. That frees room for user transactions. It should also lower validator operating costs over time.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            <span style={{ color: '#C9A84C' }}>🛡️ More fault tolerance:</span> The network can now tolerate up to 40% of stake failing or misbehaving. The old limit was 33%.
+            <span style={{ color: 'var(--gold)' }}>🛡️ More fault tolerance:</span> The network can now tolerate up to 40% of stake failing or misbehaving. The old limit was 33%.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -97,7 +97,7 @@ export default function AlpenglowArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            The second big piece, <span style={{ color: '#C9A84C' }}>Rotor</span>, is not live. Rotor replaces Turbine, the system that spreads blocks across validators. It is planned for a later release. Calling October 21 the full Alpenglow launch would overstate it. Transaction execution also did not change. Programs run the same way they did before.
+            The second big piece, <span style={{ color: 'var(--gold)' }}>Rotor</span>, is not live. Rotor replaces Turbine, the system that spreads blocks across validators. It is planned for a later release. Calling October 21 the full Alpenglow launch would overstate it. Transaction execution also did not change. Programs run the same way they did before.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -137,7 +137,7 @@ export default function AlpenglowArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>Proven:</span> Alpenglow is live on mainnet. Votor is running. Anza took it from white paper to mainnet in under 18 months. The migration itself held.
+            <span style={{ color: 'var(--gold)' }}>Proven:</span> Alpenglow is live on mainnet. Votor is running. Anza took it from white paper to mainnet in under 18 months. The migration itself held.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">

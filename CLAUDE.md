@@ -16,9 +16,12 @@ The structure below came from a chat history. Verify it against the real repo be
 - app/news/<slug>/page.tsx for each own article, app/rwas, app/learn
 
 ## Design rules (match exactly)
-- Page background bg-[#0a0a0f]. Gold #C9A84C is always an inline style, never a Tailwind class.
-- Grays are Tailwind classes (text-gray-400 body, text-gray-500 muted, text-gray-600 meta).
-- Borders and cards: rgba(201,168,76,0.2) border, rgba(201,168,76,0.04) background.
+- Light and dark mode. Colors are CSS variables in app/globals.css. Never hard-code a hex color.
+- Page background bg-[var(--bg)]. Gold is always an inline style, color: 'var(--gold)', never a Tailwind class.
+- Grays are Tailwind classes (text-gray-400 body, text-gray-500 muted, text-gray-600 meta). They flip in light mode.
+- Borders and cards: rgba(var(--gold-rgb),0.2) border, rgba(var(--gold-rgb),0.04) background.
+- Price up/down: var(--up) / var(--down). Soft overlays: rgba(var(--ink-rgb),0.05).
+- Cover images stay as they are in both modes.
 - Article page skeleton: copy an existing app/news/<slug>/page.tsx. Back button, eyebrow
   "SolanaFeed Research", h1, date line with "Written by SolanaFeed", metrics box, sections, disclaimer.
 - Cover images: 1200x630 jpg in /public, named <slug>-deepdive.jpg.

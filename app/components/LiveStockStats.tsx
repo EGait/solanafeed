@@ -43,7 +43,7 @@ export default function LiveStockStats({ mint }: { mint: string }) {
 
   if (s.status === 'unlisted') {
     return (
-      <div className="text-[10px] mb-3" style={{ color: '#f87171' }}>
+      <div className="text-[10px] mb-3" style={{ color: 'var(--down)' }}>
         Not found in the Tokens registry. Verify this address before trading.
       </div>
     )
@@ -52,13 +52,13 @@ export default function LiveStockStats({ mint }: { mint: string }) {
   const change = s.change24h
   return (
     <div className="mb-3">
-      <div className="text-[10px] mb-1" style={{ color: '#C9A84C' }}>
+      <div className="text-[10px] mb-1" style={{ color: 'var(--gold)' }}>
         ✓ Listed in the Solana Foundation Tokens registry
       </div>
       <div className="text-[11px] text-gray-500 flex flex-wrap gap-x-3">
         {s.price != null && s.price > 0 && <span>${s.price.toFixed(2)}</span>}
         {change != null && s.price != null && s.price > 0 && (
-          <span style={{ color: change >= 0 ? '#22C55E' : '#f87171' }}>
+          <span style={{ color: change >= 0 ? 'var(--up)' : 'var(--down)' }}>
             {change >= 0 ? '+' : ''}{change.toFixed(2)}% 24h
           </span>
         )}

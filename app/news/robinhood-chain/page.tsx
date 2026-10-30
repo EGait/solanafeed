@@ -16,19 +16,19 @@ export default function RobinhoodChainArticle() {
   ]
 
   return (
-    <main className="bg-[#0a0a0f] min-h-screen text-gray-100">
+    <main className="bg-[var(--bg)] min-h-screen text-gray-100">
       <Navbar />
 
       <div className="max-w-2xl mx-auto px-6 md:px-8 py-12">
         <button
           onClick={() => router.push('/news')}
           className="text-xs mb-8 hover:opacity-80 transition-opacity flex items-center gap-2"
-          style={{ color: '#C9A84C' }}
+          style={{ color: 'var(--gold)' }}
         >
           ← Back to news
         </button>
 
-        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: '#C9A84C' }}>
+        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: 'var(--gold)' }}>
           SolanaFeed Research
         </div>
 
@@ -50,7 +50,7 @@ export default function RobinhoodChainArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Robinhood Chain is a permissionless Ethereum Layer 2 built on Arbitrum&apos;s tech stack, unveiled by CEO Vlad Tenev and crypto head Johann Kerbrat at a London keynote titled &quot;The World Is Flat&quot; and opened to the public on July 1. The stated goal is to be <span style={{ color: '#C9A84C' }}>the best chain for tokenized stocks and real-world assets</span>: around-the-clock trading of Stock Tokens tracking major US equities, a zero-fee stock DEX built by the dYdX team, and a lending product paying roughly 7% APY with smart-contract risk insured through Lloyd&apos;s of London. Day one shipped with Uniswap, Chainlink, Morpho, Alchemy, and BitGo integrated, Robinhood Wallet connected directly, and 10% of protocol fees flowing back to the Arbitrum ecosystem. The longer arc is bigger: moving pieces of Robinhood&apos;s actual brokerage business onchain, with its 28 million funded accounts as the built-in user base. That is the pitch. Week one had other plans.
+            Robinhood Chain is a permissionless Ethereum Layer 2 built on Arbitrum&apos;s tech stack, unveiled by CEO Vlad Tenev and crypto head Johann Kerbrat at a London keynote titled &quot;The World Is Flat&quot; and opened to the public on July 1. The stated goal is to be <span style={{ color: 'var(--gold)' }}>the best chain for tokenized stocks and real-world assets</span>: around-the-clock trading of Stock Tokens tracking major US equities, a zero-fee stock DEX built by the dYdX team, and a lending product paying roughly 7% APY with smart-contract risk insured through Lloyd&apos;s of London. Day one shipped with Uniswap, Chainlink, Morpho, Alchemy, and BitGo integrated, Robinhood Wallet connected directly, and 10% of protocol fees flowing back to the Arbitrum ecosystem. The longer arc is bigger: moving pieces of Robinhood&apos;s actual brokerage business onchain, with its 28 million funded accounts as the built-in user base. That is the pitch. Week one had other plans.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -60,7 +60,7 @@ export default function RobinhoodChainArticle() {
           <div className="mb-4 border border-gray-800 rounded-lg overflow-hidden">
             <div className="flex justify-between items-center px-4 py-2 text-[10px] uppercase tracking-widest text-gray-500 border-b border-gray-800">
               <span className="w-1/3">Metric</span>
-              <span className="w-1/3 text-center" style={{ color: '#C9A84C' }}>Robinhood Chain</span>
+              <span className="w-1/3 text-center" style={{ color: 'var(--gold)' }}>Robinhood Chain</span>
               <span className="w-1/3 text-right">Solana</span>
             </div>
             {comparison.map((row, i) => (
@@ -71,7 +71,7 @@ export default function RobinhoodChainArticle() {
                 }`}
               >
                 <span className="w-1/3 text-gray-500">{row.label}</span>
-                <span className="w-1/3 text-center" style={{ color: '#C9A84C' }}>{row.hood}</span>
+                <span className="w-1/3 text-center" style={{ color: 'var(--gold)' }}>{row.hood}</span>
                 <span className="w-1/3 text-right text-gray-300">{row.sol}</span>
               </div>
             ))}
@@ -86,11 +86,11 @@ export default function RobinhoodChainArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Here is the twist. Robinhood Chain was marketed as the serious home for tokenized stocks and RWAs, and then the week was hijacked by <span style={{ color: '#C9A84C' }}>memecoins</span>. The breakout is CASHCAT, a community token riffing on real company lore: CashCat was Robinhood&apos;s internal working name before the founders settled on Robinhood. The token surged more than 1,400% in days, and at the time of writing sits around a <span style={{ color: '#C9A84C' }}>$175M market cap</span>, making it larger than most of the RWA activity the chain was built for. Per a Dune dashboard, CASHCAT alone accounts for roughly 79% of the market cap and 74% of the volume among the chain&apos;s top 25 memecoins, nearly 12,000 new tokens launched in a single day, and the bulk of that $1B in DEX activity came from WETH pairs and meme speculation rather than tokenized equities. CEO Vlad Tenev, who called memecoins largely a dead end on CNBC on July 2, posted six days later that the chain <span style={{ color: '#C9A84C' }}>&quot;works great for memes too.&quot;</span> Meanwhile the largest single contributor to TVL was not stock tokens either: roughly $90M of early TVL sat in Morpho lending, seeded by an Ethena stablecoin vault.
+            Here is the twist. Robinhood Chain was marketed as the serious home for tokenized stocks and RWAs, and then the week was hijacked by <span style={{ color: 'var(--gold)' }}>memecoins</span>. The breakout is CASHCAT, a community token riffing on real company lore: CashCat was Robinhood&apos;s internal working name before the founders settled on Robinhood. The token surged more than 1,400% in days, and at the time of writing sits around a <span style={{ color: 'var(--gold)' }}>$175M market cap</span>, making it larger than most of the RWA activity the chain was built for. Per a Dune dashboard, CASHCAT alone accounts for roughly 79% of the market cap and 74% of the volume among the chain&apos;s top 25 memecoins, nearly 12,000 new tokens launched in a single day, and the bulk of that $1B in DEX activity came from WETH pairs and meme speculation rather than tokenized equities. CEO Vlad Tenev, who called memecoins largely a dead end on CNBC on July 2, posted six days later that the chain <span style={{ color: 'var(--gold)' }}>&quot;works great for memes too.&quot;</span> Meanwhile the largest single contributor to TVL was not stock tokens either: roughly $90M of early TVL sat in Morpho lending, seeded by an Ethena stablecoin vault.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            A warning if you are even thinking about touching it: CASHCAT has no affiliation with Robinhood, its value is pure attention with no fundamentals, and copycat tokens with the same name are already circulating on other chains, pushed by impersonator accounts including a fake Roaring Kitty shilling a Solana contract. The only genuine CASHCAT lives on Robinhood Chain at contract <span className="font-mono text-xs" style={{ color: '#C9A84C' }}>0x020bfC650A365f8BB26819deAAbF3E21291018b4</span>. Anything else with the name is not it. Verify before you trade, anywhere, always.
+            A warning if you are even thinking about touching it: CASHCAT has no affiliation with Robinhood, its value is pure attention with no fundamentals, and copycat tokens with the same name are already circulating on other chains, pushed by impersonator accounts including a fake Roaring Kitty shilling a Solana contract. The only genuine CASHCAT lives on Robinhood Chain at contract <span className="font-mono text-xs" style={{ color: 'var(--gold)' }}>0x020bfC650A365f8BB26819deAAbF3E21291018b4</span>. Anything else with the name is not it. Verify before you trade, anywhere, always.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
@@ -102,7 +102,7 @@ export default function RobinhoodChainArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            First, <span style={{ color: '#C9A84C' }}>distribution</span>. Robinhood has 28 million funded accounts full of people who have never touched a wallet, and its chain ships inside an app they already trust. No L2 launch has ever had that. If even a small fraction of those users bridge in for yield on stock tokens, the floor under this chain is different from anything that came before it. Second, <span style={{ color: '#C9A84C' }}>ecosystem gravity</span>. The first week already produced a defection: World, the prediction market that launched on Solana inside Phantom on July 1, announced it would migrate to Robinhood Chain a week later. And Pump.fun added support for trading Robinhood Chain tokens with no bridging, which cuts both ways: it keeps Solana traders in Solana apps, but it also normalizes the new chain&apos;s assets for Solana&apos;s most degen audience.
+            First, <span style={{ color: 'var(--gold)' }}>distribution</span>. Robinhood has 28 million funded accounts full of people who have never touched a wallet, and its chain ships inside an app they already trust. No L2 launch has ever had that. If even a small fraction of those users bridge in for yield on stock tokens, the floor under this chain is different from anything that came before it. Second, <span style={{ color: 'var(--gold)' }}>ecosystem gravity</span>. The first week already produced a defection: World, the prediction market that launched on Solana inside Phantom on July 1, announced it would migrate to Robinhood Chain a week later. And Pump.fun added support for trading Robinhood Chain tokens with no bridging, which cuts both ways: it keeps Solana traders in Solana apps, but it also normalizes the new chain&apos;s assets for Solana&apos;s most degen audience.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">

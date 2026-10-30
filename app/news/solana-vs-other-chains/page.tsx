@@ -18,7 +18,7 @@ function BarChart({ title, note, rows }: { title: string; note: string; rows: Ro
           <div key={r.label} className="flex items-center gap-3 text-xs">
             <span
               className="w-24 shrink-0 truncate"
-              style={{ color: r.sol ? '#C9A84C' : '#6b7280', fontWeight: r.sol ? 600 : 400 }}
+              style={{ color: r.sol ? 'var(--gold)' : 'var(--muted-2)', fontWeight: r.sol ? 600 : 400 }}
             >
               {r.label}
             </span>
@@ -27,13 +27,13 @@ function BarChart({ title, note, rows }: { title: string; note: string; rows: Ro
                 className="h-3 rounded-r-sm"
                 style={{
                   width: `${Math.max((r.value / max) * 100, 0.8)}%`,
-                  backgroundColor: r.sol ? '#C9A84C' : '#3a3a48',
+                  backgroundColor: r.sol ? 'var(--gold)' : 'rgba(var(--ink-rgb),0.15)',
                 }}
               />
             </div>
             <span
               className="w-16 shrink-0 text-right font-mono"
-              style={{ color: r.sol ? '#e6d28a' : '#9ca3af' }}
+              style={{ color: r.sol ? 'var(--gold-soft)' : 'var(--muted)' }}
             >
               {r.display}
             </span>
@@ -104,19 +104,19 @@ export default function SolanaVsOtherChainsArticle() {
   const router = useRouter()
 
   return (
-    <main className="bg-[#0a0a0f] min-h-screen text-gray-100">
+    <main className="bg-[var(--bg)] min-h-screen text-gray-100">
       <Navbar />
 
       <div className="max-w-2xl mx-auto px-6 md:px-8 py-12">
         <button
           onClick={() => router.push('/news')}
           className="text-xs mb-8 hover:opacity-80 transition-opacity flex items-center gap-2"
-          style={{ color: '#C9A84C' }}
+          style={{ color: 'var(--gold)' }}
         >
           ← Back to news
         </button>
 
-        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: '#C9A84C' }}>
+        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: 'var(--gold)' }}>
           SolanaFeed Research
         </div>
 
@@ -130,7 +130,7 @@ export default function SolanaVsOtherChainsArticle() {
 
         <div className="prose prose-invert max-w-none">
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Solana is <span style={{ color: '#C9A84C' }}>#1 in DEX volume, #1 in weekly active addresses, and only #3 in stablecoin supply</span>. That mix says a lot about what kind of chain Solana is. It is not where the most dollars are parked. It is where dollars move the fastest. We pulled stablecoin supply and DEX volume from DefiLlama for ten major chains on October 7, 2026, and paired them with the latest multi-chain user snapshots.
+            Solana is <span style={{ color: 'var(--gold)' }}>#1 in DEX volume, #1 in weekly active addresses, and only #3 in stablecoin supply</span>. That mix says a lot about what kind of chain Solana is. It is not where the most dollars are parked. It is where dollars move the fastest. We pulled stablecoin supply and DEX volume from DefiLlama for ten major chains on October 7, 2026, and paired them with the latest multi-chain user snapshots.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -144,7 +144,7 @@ export default function SolanaVsOtherChainsArticle() {
           />
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Ethereum holds about <span style={{ color: '#C9A84C' }}>$146B</span> and Tron about $94B. Solana holds <span style={{ color: '#C9A84C' }}>$16.6B</span>, roughly 6% of the stablecoins across the chains charted above, and a bit more than BNB Chain&apos;s $13.3B. Tron is the surprise for anyone who only watches DeFi: it is the second-largest stablecoin chain by a wide margin because of USDT payment and transfer flows, yet it barely registers in trading. Solana&apos;s lead over the next tier is real, though. It has more than double the supply of Hyperliquid and three times Base. You can compare the individual coins on Solana on our <a href="/stablecoins" className="underline" style={{ color: '#C9A84C' }}>stablecoins page</a>.
+            Ethereum holds about <span style={{ color: 'var(--gold)' }}>$146B</span> and Tron about $94B. Solana holds <span style={{ color: 'var(--gold)' }}>$16.6B</span>, roughly 6% of the stablecoins across the chains charted above, and a bit more than BNB Chain&apos;s $13.3B. Tron is the surprise for anyone who only watches DeFi: it is the second-largest stablecoin chain by a wide margin because of USDT payment and transfer flows, yet it barely registers in trading. Solana&apos;s lead over the next tier is real, though. It has more than double the supply of Hyperliquid and three times Base. You can compare the individual coins on Solana on our <a href="/stablecoins" className="underline" style={{ color: 'var(--gold)' }}>stablecoins page</a>.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -158,7 +158,7 @@ export default function SolanaVsOtherChainsArticle() {
           />
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Over the last 30 days Solana processed about <span style={{ color: '#C9A84C' }}>$77B</span> in DEX volume, roughly 1.9x Ethereum&apos;s $41B and more than double BNB Chain or Base. The trailing year is just as lopsided: about $1.1T on Solana against roughly $599B on Ethereum and $555B on BNB Chain. The picture is consistent over short windows too. On the day we pulled the data Solana did $2.05B, ahead of Ethereum at $1.10B and Base at $1.05B. Single days swing hard (Ethereum was up 88% day over day), which is why we lean on the 30-day figure. Two caveats apply. DEX volume on Solana includes a lot of bot and memecoin trading, so it measures activity more than organic demand. And Hyperliquid looks small here because only its spot volume is counted, while its perpetuals trade far more.
+            Over the last 30 days Solana processed about <span style={{ color: 'var(--gold)' }}>$77B</span> in DEX volume, roughly 1.9x Ethereum&apos;s $41B and more than double BNB Chain or Base. The trailing year is just as lopsided: about $1.1T on Solana against roughly $599B on Ethereum and $555B on BNB Chain. The picture is consistent over short windows too. On the day we pulled the data Solana did $2.05B, ahead of Ethereum at $1.10B and Base at $1.05B. Single days swing hard (Ethereum was up 88% day over day), which is why we lean on the 30-day figure. Two caveats apply. DEX volume on Solana includes a lot of bot and memecoin trading, so it measures activity more than organic demand. And Hyperliquid looks small here because only its spot volume is counted, while its perpetuals trade far more.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -172,7 +172,7 @@ export default function SolanaVsOtherChainsArticle() {
           />
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Divide 30-day DEX volume by stablecoin supply and the chains separate into two camps. Ethereum trades only about <span style={{ color: '#C9A84C' }}>$0.28</span> for every $1 of stablecoins on it, because most of that supply is saved, lent, or held by institutions. Tron is close to zero for the same reason. Solana trades about <span style={{ color: '#C9A84C' }}>$4.64</span> per dollar, second only to Base at $5.76. Stablecoins on Solana are mostly working capital for traders. That also explains why a growing stablecoin base matters so much for the chain: more settled dollars would deepen liquidity without needing any new trading demand.
+            Divide 30-day DEX volume by stablecoin supply and the chains separate into two camps. Ethereum trades only about <span style={{ color: 'var(--gold)' }}>$0.28</span> for every $1 of stablecoins on it, because most of that supply is saved, lent, or held by institutions. Tron is close to zero for the same reason. Solana trades about <span style={{ color: 'var(--gold)' }}>$4.64</span> per dollar, second only to Base at $5.76. Stablecoins on Solana are mostly working capital for traders. That also explains why a growing stablecoin base matters so much for the chain: more settled dollars would deepen liquidity without needing any new trading demand.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -192,7 +192,7 @@ export default function SolanaVsOtherChainsArticle() {
           />
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Nansen&apos;s weekly count put Solana at <span style={{ color: '#C9A84C' }}>29.8M active addresses</span>, more than three times Tron (8.7M) and BNB Chain (8.1M), and about twelve times Ethereum (2.5M). That week was inflated by a memecoin spike around the ANSEM token, which pushed the number up 55% week over week, so treat it as a high-water mark. The daily view tells a different story: on a record day in June, Tron logged 3.9M active addresses and BNB Chain 2.3M, both ahead of Solana&apos;s 1.9M that day. The two numbers are not contradictory, since weekly counts accumulate every address that appears at least once.
+            Nansen&apos;s weekly count put Solana at <span style={{ color: 'var(--gold)' }}>29.8M active addresses</span>, more than three times Tron (8.7M) and BNB Chain (8.1M), and about twelve times Ethereum (2.5M). That week was inflated by a memecoin spike around the ANSEM token, which pushed the number up 55% week over week, so treat it as a high-water mark. The daily view tells a different story: on a record day in June, Tron logged 3.9M active addresses and BNB Chain 2.3M, both ahead of Solana&apos;s 1.9M that day. The two numbers are not contradictory, since weekly counts accumulate every address that appears at least once.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">

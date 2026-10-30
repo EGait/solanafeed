@@ -3,11 +3,11 @@ import Footer from '../components/Footer'
 
 export default function PrivacyPage() {
   return (
-    <main className="bg-[#0a0a0f] min-h-screen text-gray-100">
+    <main className="bg-[var(--bg)] min-h-screen text-gray-100">
       <Navbar />
 
       <div className="max-w-2xl mx-auto px-6 md:px-8 py-12">
-        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: '#C9A84C' }}>
+        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: 'var(--gold)' }}>
           Legal
         </div>
         <h1 className="text-3xl font-medium text-gray-100 mb-2">Privacy Policy</h1>
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
           </div>
           <div>
             <h2 className="text-base font-medium text-gray-200 mb-3">10. Contact Us</h2>
-            <p>If you have any questions about this Privacy Policy please contact us at <span style={{ color: '#C9A84C' }}>SolanaFeedHQ@gmail.com</span></p>
+            <p>If you have any questions about this Privacy Policy please contact us at <span style={{ color: 'var(--gold)' }}>SolanaFeedHQ@gmail.com</span></p>
           </div>
         </div>
       </div>

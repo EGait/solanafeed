@@ -4,7 +4,7 @@ import Footer from '../components/Footer'
 
 export default function NewsPage() {
   return (
-    <main className="bg-[#0a0a0f] min-h-screen text-gray-100">
+    <main className="bg-[var(--bg)] min-h-screen text-gray-100">
       <Navbar />
       <NewsFeed />
       <Footer />

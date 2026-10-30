@@ -81,7 +81,7 @@ export default function RwaSearch() {
         onChange={(e) => onChange(e.target.value)}
         placeholder="Search Solana RWAs by ticker, name, or mint"
         className="w-full rounded-lg border bg-transparent px-4 py-2.5 text-sm text-gray-200 placeholder-gray-600 outline-none"
-        style={{ borderColor: 'rgba(201,168,76,0.3)' }}
+        style={{ borderColor: 'rgba(var(--gold-rgb),0.3)' }}
       />
 
       {loading && <p className="text-xs text-gray-600 mt-3">Searching…</p>}
@@ -99,11 +99,11 @@ export default function RwaSearch() {
             <div
               key={r.mint}
               className="rounded-lg border p-3"
-              style={{ borderColor: 'rgba(201,168,76,0.2)', backgroundColor: 'rgba(201,168,76,0.04)' }}
+              style={{ borderColor: 'rgba(var(--gold-rgb),0.2)', backgroundColor: 'rgba(var(--gold-rgb),0.04)' }}
             >
               <div className="flex items-baseline justify-between gap-2">
                 <div>
-                  <span className="font-medium" style={{ color: '#C9A84C' }}>{r.symbol}</span>
+                  <span className="font-medium" style={{ color: 'var(--gold)' }}>{r.symbol}</span>
                   {r.name && <span className="text-sm text-gray-400"> {r.name}</span>}
                 </div>
                 <span className="text-xs text-gray-500">{usd(r.valueUsd)} on Solana</span>
@@ -113,7 +113,7 @@ export default function RwaSearch() {
               </div>
               <div
                 onClick={() => copy(r.mint)}
-                className="text-[11px] text-gray-500 font-mono bg-black/30 border border-gray-800 rounded px-2 py-1 mt-2 cursor-pointer break-all"
+                className="text-[11px] text-gray-500 font-mono bg-[var(--inset)] border border-gray-800 rounded px-2 py-1 mt-2 cursor-pointer break-all"
                 title="Click to copy"
               >
                 {copied === r.mint ? 'Copied ✓' : r.mint}
@@ -123,7 +123,7 @@ export default function RwaSearch() {
                 <span
                   onClick={() => window.open(`https://solscan.io/token/${r.mint}`, '_blank', 'noopener,noreferrer')}
                   className="cursor-pointer ml-auto"
-                  style={{ color: '#C9A84C' }}
+                  style={{ color: 'var(--gold)' }}
                 >
                   Verify on Solscan ↗
                 </span>

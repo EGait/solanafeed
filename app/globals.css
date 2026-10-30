@@ -16,6 +16,7 @@
   --surface-2: #17171f;
   --surface-rgb: 18, 18, 24;
   --ink-rgb: 255, 255, 255; /* subtle overlays and soft text */
+  --inset: rgba(0, 0, 0, 0.3); /* recessed boxes like mint addresses */
   --up: #22C55E;
   --down: #f87171;
   --err-bg: #3a1a20;
@@ -37,6 +38,7 @@
   --surface-2: #f1eee6;
   --surface-rgb: 255, 255, 255;
   --ink-rgb: 22, 22, 29;
+  --inset: rgba(22, 22, 29, 0.05);
   --up: #15803d;
   --down: #c81e1e;
   --err-bg: #fde8e8;

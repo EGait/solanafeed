@@ -7,8 +7,8 @@ import Footer from '../components/Footer'
 import { projects, categories } from '../data/projects'
 
 const badgeStyles = {
-  backgroundColor: 'rgba(201,168,76,0.1)',
-  color: '#C9A84C',
+  backgroundColor: 'rgba(var(--gold-rgb),0.1)',
+  color: 'var(--gold)',
 }
 
 export default function ProjectsPage() {
@@ -28,16 +28,16 @@ export default function ProjectsPage() {
   const rest = filtered.filter((p) => !p.featured)
 
   return (
-    <main className="bg-[#0a0a0f] min-h-screen text-gray-100">
+    <main className="bg-[var(--bg)] min-h-screen text-gray-100">
       <Navbar />
 
-      <div className="px-6 md:px-8 py-12 border-b text-center" style={{ borderColor: 'rgba(201,168,76,0.2)' }}>
-        <div className="inline-block text-xs px-3 py-1 rounded-full mb-4 border" style={{ backgroundColor: 'rgba(201,168,76,0.1)', borderColor: 'rgba(201,168,76,0.3)', color: '#C9A84C' }}>
+      <div className="px-6 md:px-8 py-12 border-b text-center" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
+        <div className="inline-block text-xs px-3 py-1 rounded-full mb-4 border" style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)', borderColor: 'rgba(var(--gold-rgb),0.3)', color: 'var(--gold)' }}>
           Solana ecosystem
         </div>
         <h1 className="text-3xl md:text-4xl font-medium mb-3">
           Top{' '}
-          <span style={{ color: '#C9A84C' }}>Solana Projects</span>
+          <span style={{ color: 'var(--gold)' }}>Solana Projects</span>
         </h1>
         <p className="text-gray-500 text-sm max-w-md mx-auto">
           Discover the best projects building on Solana — from DeFi to NFTs to infrastructure.
@@ -51,8 +51,8 @@ export default function ProjectsPage() {
             placeholder="Search projects..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="flex-1 rounded-xl px-4 py-2.5 text-sm text-gray-200 outline-none placeholder-gray-600 bg-white/[0.04]"
-            style={{ border: '1px solid rgba(201,168,76,0.2)' }}
+            className="flex-1 rounded-xl px-4 py-2.5 text-sm text-gray-200 outline-none placeholder-gray-600 bg-[rgba(var(--ink-rgb),0.04)]"
+            style={{ border: '1px solid rgba(var(--gold-rgb),0.2)' }}
           />
           <div className="flex gap-2 flex-wrap">
             {categories.map((cat) => (
@@ -61,12 +61,12 @@ export default function ProjectsPage() {
                 onClick={() => setActiveCategory(cat)}
                 className="text-xs px-4 py-2 rounded-lg transition-colors"
                 style={activeCategory === cat ? {
-                  backgroundColor: 'rgba(201,168,76,0.2)',
-                  border: '1px solid rgba(201,168,76,0.5)',
-                  color: '#C9A84C',
+                  backgroundColor: 'rgba(var(--gold-rgb),0.2)',
+                  border: '1px solid rgba(var(--gold-rgb),0.5)',
+                  color: 'var(--gold)',
                 } : {
-                  border: '1px solid rgba(201,168,76,0.15)',
-                  color: '#888888',
+                  border: '1px solid rgba(var(--gold-rgb),0.15)',
+                  color: 'var(--muted)',
                 }}
               >
                 {cat}
@@ -77,7 +77,7 @@ export default function ProjectsPage() {
 
         {featured.length > 0 && (
           <div className="mb-10">
-            <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: '#C9A84C' }}>
+            <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: 'var(--gold)' }}>
               Featured
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -86,10 +86,10 @@ export default function ProjectsPage() {
                   key={project.id}
                   onClick={() => router.push(`/projects/${project.slug}`)}
                   className="rounded-2xl p-5 cursor-pointer transition-all hover:scale-[1.02]"
-                  style={{ backgroundColor: 'rgba(201,168,76,0.05)', border: '1px solid rgba(201,168,76,0.2)' }}
+                  style={{ backgroundColor: 'rgba(var(--gold-rgb),0.05)', border: '1px solid rgba(var(--gold-rgb),0.2)' }}
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl overflow-hidden" style={{ backgroundColor: 'rgba(201,168,76,0.1)' }}>
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl overflow-hidden" style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)' }}>
                       {project.logo ? (
                         <img
                           src={project.logo}
@@ -128,7 +128,7 @@ export default function ProjectsPage() {
 
         {rest.length > 0 && (
           <div>
-            <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: '#C9A84C' }}>
+            <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: 'var(--gold)' }}>
               All Projects
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -137,9 +137,9 @@ export default function ProjectsPage() {
                   key={project.id}
                   onClick={() => router.push(`/projects/${project.slug}`)}
                   className="flex items-center gap-4 rounded-xl px-4 py-3 cursor-pointer transition-all hover:scale-[1.01]"
-                  style={{ backgroundColor: 'rgba(201,168,76,0.03)', border: '1px solid rgba(201,168,76,0.15)' }}
+                  style={{ backgroundColor: 'rgba(var(--gold-rgb),0.03)', border: '1px solid rgba(var(--gold-rgb),0.15)' }}
                 >
-                  <div className="w-9 h-9 rounded-lg flex items-center justify-center text-base flex-shrink-0 overflow-hidden" style={{ backgroundColor: 'rgba(201,168,76,0.1)' }}>
+                  <div className="w-9 h-9 rounded-lg flex items-center justify-center text-base flex-shrink-0 overflow-hidden" style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)' }}>
                     {project.logo ? (
                       <img
                         src={project.logo}

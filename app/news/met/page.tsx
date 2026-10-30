@@ -17,19 +17,19 @@ export default function MeteoraDDArticle() {
   ]
 
   return (
-    <main className="bg-[#0a0a0f] min-h-screen text-gray-100">
+    <main className="bg-[var(--bg)] min-h-screen text-gray-100">
       <Navbar />
 
       <div className="max-w-2xl mx-auto px-6 md:px-8 py-12">
         <button
           onClick={() => router.push('/news')}
           className="text-xs mb-8 hover:opacity-80 transition-opacity flex items-center gap-2"
-          style={{ color: '#C9A84C' }}
+          style={{ color: 'var(--gold)' }}
         >
           ← Back to news
         </button>
 
-        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: '#C9A84C' }}>
+        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: 'var(--gold)' }}>
           SolanaFeed Research
         </div>
 
@@ -59,7 +59,7 @@ export default function MeteoraDDArticle() {
                 }`}
               >
                 <span className="text-gray-500">{m.label}</span>
-                <span style={{ color: '#C9A84C' }}>{m.value}</span>
+                <span style={{ color: 'var(--gold)' }}>{m.value}</span>
               </div>
             ))}
           </div>
@@ -69,7 +69,7 @@ export default function MeteoraDDArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Meteora began life in 2021 as Mercurial Finance before rebranding after the FTX collapse stranded MER tokens on the exchange. Its flagship product is the <span style={{ color: '#C9A84C' }}>Dynamic Liquidity Market Maker (DLMM)</span>: concentrated liquidity pools that focus capital in active price ranges, delivering meaningfully higher capital efficiency than traditional AMMs. Lifetime, the protocol has processed roughly $330B in cumulative swap volume and generated about $1.8B in fees since early 2023.
+            Meteora began life in 2021 as Mercurial Finance before rebranding after the FTX collapse stranded MER tokens on the exchange. Its flagship product is the <span style={{ color: 'var(--gold)' }}>Dynamic Liquidity Market Maker (DLMM)</span>: concentrated liquidity pools that focus capital in active price ranges, delivering meaningfully higher capital efficiency than traditional AMMs. Lifetime, the protocol has processed roughly $330B in cumulative swap volume and generated about $1.8B in fees since early 2023.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
@@ -81,7 +81,7 @@ export default function MeteoraDDArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            $MET launched on October 23, 2025 with a deliberately community-first structure: <span style={{ color: '#C9A84C' }}>48% of the 1B supply hit the market fully unlocked on day one</span>, with the team&apos;s 18% and a 34% ecosystem reserve vesting linearly over six years. Airdrop recipients got auto-staked LP positions that earn fees while gradually selling, a clever attempt to defuse the classic post-airdrop dump. There are no cliff unlocks ahead. The next scheduled release (July 23) is a modest ~0.73% of supply.
+            $MET launched on October 23, 2025 with a deliberately community-first structure: <span style={{ color: 'var(--gold)' }}>48% of the 1B supply hit the market fully unlocked on day one</span>, with the team&apos;s 18% and a 34% ecosystem reserve vesting linearly over six years. Airdrop recipients got auto-staked LP positions that earn fees while gradually selling, a clever attempt to defuse the classic post-airdrop dump. There are no cliff unlocks ahead. The next scheduled release (July 23) is a modest ~0.73% of supply.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
@@ -93,7 +93,7 @@ export default function MeteoraDDArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            In June 2026, Solana-wide weekly DEX volume collapsed roughly 82% as the memecoin cycle stalled. Meteora, the most memecoin-exposed major venue, saw weekly volume fall <span style={{ color: '#C9A84C' }}>over 90%, from ~$93B to ~$9B</span>. Yet over a recent 30-day window, DLMM fee revenue actually rose ~64%, outperforming other major Solana DeFi protocols. The speculative flow left; what remains is higher-value and fee-productive. Whether that resilience survives a prolonged memecoin winter is the single most important question in the MET thesis.
+            In June 2026, Solana-wide weekly DEX volume collapsed roughly 82% as the memecoin cycle stalled. Meteora, the most memecoin-exposed major venue, saw weekly volume fall <span style={{ color: 'var(--gold)' }}>over 90%, from ~$93B to ~$9B</span>. Yet over a recent 30-day window, DLMM fee revenue actually rose ~64%, outperforming other major Solana DeFi protocols. The speculative flow left; what remains is higher-value and fee-productive. Whether that resilience survives a prolonged memecoin winter is the single most important question in the MET thesis.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
@@ -125,7 +125,7 @@ export default function MeteoraDDArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>Bull:</span> Best-in-class DLMM tech with a major v2 upgrade live, honest high-float tokenomics with no cliff bombs, resilient fee generation even in a volume drought, and a ~$90M market cap against ~$1.8B in lifetime fees. Any memecoin revival flows straight through Meteora.
+            <span style={{ color: 'var(--gold)' }}>Bull:</span> Best-in-class DLMM tech with a major v2 upgrade live, honest high-float tokenomics with no cliff bombs, resilient fee generation even in a volume drought, and a ~$90M market cap against ~$1.8B in lifetime fees. Any memecoin revival flows straight through Meteora.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">

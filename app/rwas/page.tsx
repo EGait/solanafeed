@@ -19,16 +19,16 @@ export default function RWAsPage() {
   }
 
   return (
-    <main className="bg-[#0a0a0f] min-h-screen text-gray-100">
+    <main className="bg-[var(--bg)] min-h-screen text-gray-100">
       <Navbar />
 
       <div className="max-w-4xl mx-auto px-6 md:px-8 py-12">
-        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: '#C9A84C' }}>
+        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: 'var(--gold)' }}>
           SolanaFeed
         </div>
 
         <h1 className="text-3xl font-medium text-gray-100 leading-snug mb-4">
-          Real-World Assets on <span style={{ color: '#C9A84C' }}>Solana</span>
+          Real-World Assets on <span style={{ color: 'var(--gold)' }}>Solana</span>
         </h1>
 
         <p className="text-gray-400 text-sm leading-relaxed mb-3 max-w-2xl">
@@ -48,7 +48,7 @@ export default function RWAsPage() {
             <h2 className="text-lg font-medium text-gray-200">Popular Tokenized Stocks</h2>
             <div
               className="text-[10px] px-2 py-0.5 rounded-full border"
-              style={{ backgroundColor: 'rgba(201,168,76,0.1)', borderColor: 'rgba(201,168,76,0.3)', color: '#C9A84C' }}
+              style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)', borderColor: 'rgba(var(--gold-rgb),0.3)', color: 'var(--gold)' }}
             >
               Verified addresses
             </div>
@@ -58,7 +58,7 @@ export default function RWAsPage() {
             <span
               onClick={() => window.open('https://xstocks.com', '_blank', 'noopener,noreferrer')}
               className="cursor-pointer hover:opacity-80 transition-opacity"
-              style={{ color: '#C9A84C' }}
+              style={{ color: 'var(--gold)' }}
             >
               xstocks.com ↗
             </span>
@@ -70,10 +70,10 @@ export default function RWAsPage() {
               <div
                 key={s.mint}
                 className="rounded-lg border p-5"
-                style={{ borderColor: 'rgba(201,168,76,0.2)', backgroundColor: 'rgba(201,168,76,0.04)' }}
+                style={{ borderColor: 'rgba(var(--gold-rgb),0.2)', backgroundColor: 'rgba(var(--gold-rgb),0.04)' }}
               >
                 <div className="flex items-baseline justify-between gap-2 mb-1">
-                  <span className="font-medium" style={{ color: '#C9A84C' }}>{s.ticker}</span>
+                  <span className="font-medium" style={{ color: 'var(--gold)' }}>{s.ticker}</span>
                   <span className="text-xs text-gray-500">{s.underlying}</span>
                 </div>
 
@@ -81,7 +81,7 @@ export default function RWAsPage() {
 
                 <div
                   onClick={() => copyMint(s.mint)}
-                  className="text-[11px] text-gray-500 font-mono bg-black/30 border border-gray-800 rounded px-2 py-1.5 mb-4 cursor-pointer hover:border-gray-700 transition-colors break-all"
+                  className="text-[11px] text-gray-500 font-mono bg-[var(--inset)] border border-gray-800 rounded px-2 py-1.5 mb-4 cursor-pointer hover:border-gray-700 transition-colors break-all"
                   title="Click to copy"
                 >
                   {copied === s.mint ? 'Copied ✓' : s.mint}
@@ -93,14 +93,14 @@ export default function RWAsPage() {
                   <span
                     onClick={() => window.open(`https://jup.ag/swap/USDC-${s.mint}`, '_blank', 'noopener,noreferrer')}
                     className="text-[10px] cursor-pointer hover:opacity-80 transition-opacity"
-                    style={{ color: '#C9A84C' }}
+                    style={{ color: 'var(--gold)' }}
                   >
                     Trade on Jupiter ↗
                   </span>
                   <span
                     onClick={() => window.open(`https://solscan.io/token/${s.mint}`, '_blank', 'noopener,noreferrer')}
                     className="text-[10px] cursor-pointer hover:opacity-80 transition-opacity ml-auto"
-                    style={{ color: '#C9A84C' }}
+                    style={{ color: 'var(--gold)' }}
                   >
                     Verify on Solscan ↗
                   </span>
@@ -121,7 +121,7 @@ export default function RWAsPage() {
                   <div
                     key={r.name}
                     className="rounded-lg border p-5"
-                    style={{ borderColor: 'rgba(201,168,76,0.2)', backgroundColor: 'rgba(201,168,76,0.04)' }}
+                    style={{ borderColor: 'rgba(var(--gold-rgb),0.2)', backgroundColor: 'rgba(var(--gold-rgb),0.04)' }}
                   >
                     <div className="flex items-baseline justify-between gap-2 mb-1">
                       <span className="text-gray-100 font-medium">{r.name}</span>
@@ -130,7 +130,7 @@ export default function RWAsPage() {
                       </span>
                     </div>
 
-                    <div className="text-xs mb-3" style={{ color: '#C9A84C' }}>
+                    <div className="text-xs mb-3" style={{ color: 'var(--gold)' }}>
                       {r.ticker}
                     </div>
 
@@ -141,7 +141,7 @@ export default function RWAsPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className="text-[10px] px-2 py-0.5 rounded-full border"
-                        style={{ backgroundColor: 'rgba(201,168,76,0.1)', borderColor: 'rgba(201,168,76,0.3)', color: '#C9A84C' }}
+                        style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)', borderColor: 'rgba(var(--gold-rgb),0.3)', color: 'var(--gold)' }}
                       >
                         {r.access}
                       </span>
@@ -153,7 +153,7 @@ export default function RWAsPage() {
                       <span
                         onClick={() => window.open(r.link, '_blank', 'noopener,noreferrer')}
                         className="text-[10px] cursor-pointer hover:opacity-80 transition-opacity ml-auto"
-                        style={{ color: '#C9A84C' }}
+                        style={{ color: 'var(--gold)' }}
                       >
                         Website ↗
                       </span>

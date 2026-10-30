@@ -48,14 +48,14 @@ export default function RwaRegistryTable() {
         <h2 className="text-lg font-medium text-gray-200">Solana RWA Registry</h2>
         <span
           className="text-[10px] px-2 py-0.5 rounded-full border"
-          style={{ backgroundColor: 'rgba(201,168,76,0.1)', borderColor: 'rgba(201,168,76,0.3)', color: '#C9A84C' }}
+          style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)', borderColor: 'rgba(var(--gold-rgb),0.3)', color: 'var(--gold)' }}
         >
           Live
         </span>
       </div>
 
       <p className="text-sm text-gray-400 mb-4">
-        <span style={{ color: '#C9A84C' }}>{usd(data.totalValueUsd)}</span> in tokenized real world assets
+        <span style={{ color: 'var(--gold)' }}>{usd(data.totalValueUsd)}</span> in tokenized real world assets
         across {data.count} registered assets, not counting stablecoins.
       </p>
 
@@ -73,7 +73,7 @@ export default function RwaRegistryTable() {
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-xs text-gray-600 border-b" style={{ borderColor: 'rgba(201,168,76,0.15)' }}>
+            <tr className="text-left text-xs text-gray-600 border-b" style={{ borderColor: 'rgba(var(--gold-rgb),0.15)' }}>
               <th className="py-2 pr-3 font-medium">#</th>
               <th className="py-2 pr-3 font-medium">Asset</th>
               <th className="py-2 pr-3 font-medium">Category</th>
@@ -83,7 +83,7 @@ export default function RwaRegistryTable() {
           </thead>
           <tbody>
             {data.top.map((r, i) => (
-              <tr key={r.mint} className="border-b" style={{ borderColor: 'rgba(201,168,76,0.08)' }}>
+              <tr key={r.mint} className="border-b" style={{ borderColor: 'rgba(var(--gold-rgb),0.08)' }}>
                 <td className="py-2.5 pr-3 text-gray-600">{i + 1}</td>
                 <td className="py-2.5 pr-3">
                   <span className="font-medium text-gray-200">{r.symbol}</span>

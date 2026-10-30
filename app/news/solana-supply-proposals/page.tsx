@@ -17,19 +17,19 @@ export default function SolanaProposalsArticle() {
   ]
 
   return (
-    <main className="bg-[#0a0a0f] min-h-screen text-gray-100">
+    <main className="bg-[var(--bg)] min-h-screen text-gray-100">
       <Navbar />
 
       <div className="max-w-2xl mx-auto px-6 md:px-8 py-12">
         <button
           onClick={() => router.push('/news')}
           className="text-xs mb-8 hover:opacity-80 transition-opacity flex items-center gap-2"
-          style={{ color: '#C9A84C' }}
+          style={{ color: 'var(--gold)' }}
         >
           ← Back to news
         </button>
 
-        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: '#C9A84C' }}>
+        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: 'var(--gold)' }}>
           SolanaFeed Research
         </div>
 
@@ -43,7 +43,7 @@ export default function SolanaProposalsArticle() {
 
         <div className="prose prose-invert max-w-none">
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Solana validators started signaling support this week for two linked governance proposals that would change how much SOL enters and leaves circulation. Together, <span style={{ color: '#C9A84C' }}>SIMD-0550 and SIMD-0553</span> attack supply from both ends: one slows down how much new SOL gets created, the other speeds up how much existing SOL gets destroyed. Neither is close to passing yet, but the mechanics are worth understanding now, because if this clears the bar, it changes the supply math behind every SOL holding on Solana, including the ones sitting in your wallet.
+            Solana validators started signaling support this week for two linked governance proposals that would change how much SOL enters and leaves circulation. Together, <span style={{ color: 'var(--gold)' }}>SIMD-0550 and SIMD-0553</span> attack supply from both ends: one slows down how much new SOL gets created, the other speeds up how much existing SOL gets destroyed. Neither is close to passing yet, but the mechanics are worth understanding now, because if this clears the bar, it changes the supply math behind every SOL holding on Solana, including the ones sitting in your wallet.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -59,7 +59,7 @@ export default function SolanaProposalsArticle() {
                 }`}
               >
                 <span className="text-gray-500">{m.label}</span>
-                <span style={{ color: '#C9A84C' }}>{m.value}</span>
+                <span style={{ color: 'var(--gold)' }}>{m.value}</span>
               </div>
             ))}
           </div>
@@ -69,7 +69,7 @@ export default function SolanaProposalsArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            SIMD-0553 introduces <span style={{ color: '#C9A84C' }}>resource-based transaction fees</span>, meaning a transaction gets charged according to the actual network resources it consumes rather than a flat rate. Today, Solana burns roughly 650 SOL a day this way, worth about $47,000 at current prices. Under the new fee structure, that climbs to somewhere between 7,500 and 9,000 SOL a day, or up to roughly $650,000. That is more than a 10x jump in daily burn.
+            SIMD-0553 introduces <span style={{ color: 'var(--gold)' }}>resource-based transaction fees</span>, meaning a transaction gets charged according to the actual network resources it consumes rather than a flat rate. Today, Solana burns roughly 650 SOL a day this way, worth about $47,000 at current prices. Under the new fee structure, that climbs to somewhere between 7,500 and 9,000 SOL a day, or up to roughly $650,000. That is more than a 10x jump in daily burn.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -77,7 +77,7 @@ export default function SolanaProposalsArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            SIMD-0550 works the supply side from the other direction. Solana&apos;s inflation currently sits near 3.8%, down from an 8% starting rate under a schedule that cuts issuance by 15% every year until it reaches a permanent 1.5% terminal rate. This proposal doubles the annual disinflation rate to 30%, which would pull that 1.5% floor forward from 2032 to <span style={{ color: '#C9A84C' }}>2029</span>. The practical effect is roughly 18.9 million fewer SOL issued over six years, worth an estimated $1.36 billion at today&apos;s prices.
+            SIMD-0550 works the supply side from the other direction. Solana&apos;s inflation currently sits near 3.8%, down from an 8% starting rate under a schedule that cuts issuance by 15% every year until it reaches a permanent 1.5% terminal rate. This proposal doubles the annual disinflation rate to 30%, which would pull that 1.5% floor forward from 2032 to <span style={{ color: 'var(--gold)' }}>2029</span>. The practical effect is roughly 18.9 million fewer SOL issued over six years, worth an estimated $1.36 billion at today&apos;s prices.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -93,7 +93,7 @@ export default function SolanaProposalsArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            SIMD stands for Solana Improvement Document, the standard technical proposal process. SGP, Solana Governance Proposal, is a newer stake-weighted vote that sits above it, reserved for questions the Solana Foundation considers significant enough to need broad validator buy-in rather than routine technical review. This one, tracked as SGP-0003, needs signaling support from 15% of staked SOL before it even reaches a formal vote. As of this week, backing sits at 24.94 million SOL, about 5.8% of the 432.65 million SOL staked, roughly 38% of the way to threshold. Sixteen validators have signaled, just 2.3% of the validator set, but one name dominates the total: <span style={{ color: '#C9A84C' }}>Helius alone supplied 16.03 million SOL</span>, nearly two-thirds of everything gathered so far. Worth knowing: Helius employs the engineer who authored SIMD-0550. Blueshift and Temporal Emerald follow at a fraction of that size. The proposal needs roughly 40 million more SOL in support, about $2.9 billion worth, before signaling closes on August 18.
+            SIMD stands for Solana Improvement Document, the standard technical proposal process. SGP, Solana Governance Proposal, is a newer stake-weighted vote that sits above it, reserved for questions the Solana Foundation considers significant enough to need broad validator buy-in rather than routine technical review. This one, tracked as SGP-0003, needs signaling support from 15% of staked SOL before it even reaches a formal vote. As of this week, backing sits at 24.94 million SOL, about 5.8% of the 432.65 million SOL staked, roughly 38% of the way to threshold. Sixteen validators have signaled, just 2.3% of the validator set, but one name dominates the total: <span style={{ color: 'var(--gold)' }}>Helius alone supplied 16.03 million SOL</span>, nearly two-thirds of everything gathered so far. Worth knowing: Helius employs the engineer who authored SIMD-0550. Blueshift and Temporal Emerald follow at a fraction of that size. The proposal needs roughly 40 million more SOL in support, about $2.9 billion worth, before signaling closes on August 18.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">

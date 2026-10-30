@@ -17,19 +17,19 @@ export default function GoogleMpcArticle() {
   ]
 
   return (
-    <main className="bg-[#0a0a0f] min-h-screen text-gray-100">
+    <main className="bg-[var(--bg)] min-h-screen text-gray-100">
       <Navbar />
 
       <div className="max-w-2xl mx-auto px-6 md:px-8 py-12">
         <button
           onClick={() => router.push('/news')}
           className="text-xs mb-8 hover:opacity-80 transition-opacity flex items-center gap-2"
-          style={{ color: '#C9A84C' }}
+          style={{ color: 'var(--gold)' }}
         >
           ← Back to news
         </button>
 
-        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: '#C9A84C' }}>
+        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: 'var(--gold)' }}>
           SolanaFeed Research
         </div>
 
@@ -43,7 +43,7 @@ export default function GoogleMpcArticle() {
 
         <div className="prose prose-invert max-w-none">
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Google is entering crypto custody. On October 28, Google Cloud showed <span style={{ color: '#C9A84C' }}>Google Multi-Party Compute</span> at its first digital assets symposium in New York. It is a service for banks and other institutions to store and move crypto without any single machine holding the full private key. It is still in private preview. But one detail matters for this site: Alphabet, Google&apos;s parent company, is already using it to secure its own assets on Ethereum and Solana.
+            Google is entering crypto custody. On October 28, Google Cloud showed <span style={{ color: 'var(--gold)' }}>Google Multi-Party Compute</span> at its first digital assets symposium in New York. It is a service for banks and other institutions to store and move crypto without any single machine holding the full private key. It is still in private preview. But one detail matters for this site: Alphabet, Google&apos;s parent company, is already using it to secure its own assets on Ethereum and Solana.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -59,7 +59,7 @@ export default function GoogleMpcArticle() {
                 }`}
               >
                 <span className="text-gray-500">{m.label}</span>
-                <span style={{ color: '#C9A84C' }}>{m.value}</span>
+                <span style={{ color: 'var(--gold)' }}>{m.value}</span>
               </div>
             ))}
           </div>
@@ -85,7 +85,7 @@ export default function GoogleMpcArticle() {
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Multiparty computation, or MPC, splits the key into <span style={{ color: '#C9A84C' }}>shares</span>. Each share lives in a separate environment. To sign a transaction, the parties work together to produce the signature. The full key is never put back together in one place. Google says institutions can spread the shares across Google Cloud, their own hardware, and other cloud providers.
+            Multiparty computation, or MPC, splits the key into <span style={{ color: 'var(--gold)' }}>shares</span>. Each share lives in a separate environment. To sign a transaction, the parties work together to produce the signature. The full key is never put back together in one place. Google says institutions can spread the shares across Google Cloud, their own hardware, and other cloud providers.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -93,15 +93,15 @@ export default function GoogleMpcArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>🔐 Split signing:</span> No single system can approve a transfer alone.
+            <span style={{ color: 'var(--gold)' }}>🔐 Split signing:</span> No single system can approve a transfer alone.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>📋 Policy checks:</span> Transactions are checked against rules before they are signed, such as spending limits, allowed destinations, and multiple approvers.
+            <span style={{ color: 'var(--gold)' }}>📋 Policy checks:</span> Transactions are checked against rules before they are signed, such as spending limits, allowed destinations, and multiple approvers.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            <span style={{ color: '#C9A84C' }}>♻️ Key recovery:</span> The service includes a way to recover keys, which is a common fear for institutions that cannot afford to lose access.
+            <span style={{ color: 'var(--gold)' }}>♻️ Key recovery:</span> The service includes a way to recover keys, which is a common fear for institutions that cannot afford to lose access.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -109,7 +109,7 @@ export default function GoogleMpcArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            The service supports two signing schemes. ECDSA is used by Bitcoin and Ethereum wallets. <span style={{ color: '#C9A84C' }}>Ed25519</span> is the scheme Solana uses. So Solana support is built in at the cryptography level.
+            The service supports two signing schemes. ECDSA is used by Bitcoin and Ethereum wallets. <span style={{ color: 'var(--gold)' }}>Ed25519</span> is the scheme Solana uses. So Solana support is built in at the cryptography level.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
@@ -117,7 +117,7 @@ export default function GoogleMpcArticle() {
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            For Solana, the bigger point is who this is built for. Banks that custody tokenized assets, stablecoins, and RWAs need infrastructure like this. A Big Tech custody option that already handles SOL makes it easier for those institutions to hold Solana assets. We track those assets on our <a href="/rwas" className="underline" style={{ color: '#C9A84C' }}>RWA page</a>.
+            For Solana, the bigger point is who this is built for. Banks that custody tokenized assets, stablecoins, and RWAs need infrastructure like this. A Big Tech custody option that already handles SOL makes it easier for those institutions to hold Solana assets. We track those assets on our <a href="/rwas" className="underline" style={{ color: 'var(--gold)' }}>RWA page</a>.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -145,7 +145,7 @@ export default function GoogleMpcArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Nothing changes for you this year. This is an institutional product, and it is not available yet. But the idea is useful at any size: do not rely on one point of failure. For individuals, that looks like a hardware wallet, a separate vault wallet, and never sharing your seed phrase. Our <a href="/learn/wallet-security" className="underline" style={{ color: '#C9A84C' }}>wallet security guide</a> covers the habits that matter most.
+            Nothing changes for you this year. This is an institutional product, and it is not available yet. But the idea is useful at any size: do not rely on one point of failure. For individuals, that looks like a hardware wallet, a separate vault wallet, and never sharing your seed phrase. Our <a href="/learn/wallet-security" className="underline" style={{ color: 'var(--gold)' }}>wallet security guide</a> covers the habits that matter most.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -153,7 +153,7 @@ export default function GoogleMpcArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>Known:</span> The service exists, it is in private preview, Alphabet uses it on Ethereum and Solana, it supports ECDSA and Ed25519, and commercial launch is planned for early 2027.
+            <span style={{ color: 'var(--gold)' }}>Known:</span> The service exists, it is in private preview, Alphabet uses it on Ethereum and Solana, it supports ECDSA and Ed25519, and commercial launch is planned for early 2027.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">

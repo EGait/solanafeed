@@ -17,19 +17,19 @@ export default function JupiterDDArticle() {
   ]
 
   return (
-    <main className="bg-[#0a0a0f] min-h-screen text-gray-100">
+    <main className="bg-[var(--bg)] min-h-screen text-gray-100">
       <Navbar />
 
       <div className="max-w-2xl mx-auto px-6 md:px-8 py-12">
         <button
           onClick={() => router.push('/news')}
           className="text-xs mb-8 hover:opacity-80 transition-opacity flex items-center gap-2"
-          style={{ color: '#C9A84C' }}
+          style={{ color: 'var(--gold)' }}
         >
           ← Back to news
         </button>
 
-        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: '#C9A84C' }}>
+        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: 'var(--gold)' }}>
           SolanaFeed Research
         </div>
 
@@ -59,7 +59,7 @@ export default function JupiterDDArticle() {
                 }`}
               >
                 <span className="text-gray-500">{m.label}</span>
-                <span style={{ color: '#C9A84C' }}>{m.value}</span>
+                <span style={{ color: 'var(--gold)' }}>{m.value}</span>
               </div>
             ))}
           </div>
@@ -69,31 +69,31 @@ export default function JupiterDDArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>⚡ Swap aggregator</span> — The core engine. Jupiter routes trades across 50+ Solana DEXs, holds roughly 95% of aggregator market share, and handles over half of all Solana DEX volume. Competitors route through Jupiter&apos;s APIs rather than compete with it. Gasless swaps went live in Jupiter Wallet in June 2026.
+            <span style={{ color: 'var(--gold)' }}>⚡ Swap aggregator</span> — The core engine. Jupiter routes trades across 50+ Solana DEXs, holds roughly 95% of aggregator market share, and handles over half of all Solana DEX volume. Competitors route through Jupiter&apos;s APIs rather than compete with it. Gasless swaps went live in Jupiter Wallet in June 2026.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>📈 Perps</span> — Up to 100x leverage against the JLP liquidity pool, ranking top-10 among perp DEXs. Solana perps volume is reportedly growing faster than Hyperliquid year over year. Worth knowing: over 80% of JLP supply sits in about 10 wallets, and the April 2026 Drift exploit drained ~41.7M JLP. Jupiter says JLP stayed fully backed, but the concentration is real.
+            <span style={{ color: 'var(--gold)' }}>📈 Perps</span> — Up to 100x leverage against the JLP liquidity pool, ranking top-10 among perp DEXs. Solana perps volume is reportedly growing faster than Hyperliquid year over year. Worth knowing: over 80% of JLP supply sits in about 10 wallets, and the April 2026 Drift exploit drained ~41.7M JLP. Jupiter says JLP stayed fully backed, but the concentration is real.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>🏦 Lending</span> — Jupiter Lend (built with Fluid) hit $1B supplied within eight days of launch, the fastest-growing protocol in Solana history, with LTVs up to 95%. Jupiter Offerbook adds P2P lending against any on-chain asset, including RWAs, with no price-based liquidations. Caveat: early growth was incentive-fueled.
+            <span style={{ color: 'var(--gold)' }}>🏦 Lending</span> — Jupiter Lend (built with Fluid) hit $1B supplied within eight days of launch, the fastest-growing protocol in Solana history, with LTVs up to 95%. Jupiter Offerbook adds P2P lending against any on-chain asset, including RWAs, with no price-based liquidations. Caveat: early growth was incentive-fueled.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>🔮 Prediction markets</span> — A three-layer play. A Kalshi partnership (October 2025), a Polymarket integration (February 2026) making Jupiter the only Polymarket venue on Solana, and the Jupiter Forecast beta (June 2026) with fast-cycle markets like 15-minute Bitcoin price bets, settled in JupUSD. Note that the API is geo-restricted from US and South Korean IPs, a reminder of the regulatory sensitivity here.
+            <span style={{ color: 'var(--gold)' }}>🔮 Prediction markets</span> — A three-layer play. A Kalshi partnership (October 2025), a Polymarket integration (February 2026) making Jupiter the only Polymarket venue on Solana, and the Jupiter Forecast beta (June 2026) with fast-cycle markets like 15-minute Bitcoin price bets, settled in JupUSD. Note that the API is geo-restricted from US and South Korean IPs, a reminder of the regulatory sensitivity here.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>💵 JupUSD</span> — A native stablecoin launched January 2026 with Ethena, backed in part by BlackRock-affiliated assets. Jupiter plans to convert ~$750M of stablecoins in the JLP pool into JupUSD, making it the ecosystem&apos;s default collateral.
+            <span style={{ color: 'var(--gold)' }}>💵 JupUSD</span> — A native stablecoin launched January 2026 with Ethena, backed in part by BlackRock-affiliated assets. Jupiter plans to convert ~$750M of stablecoins in the JLP pool into JupUSD, making it the ecosystem&apos;s default collateral.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>🌐 GUM, the Giant Unified Market</span> — Jupiter&apos;s most ambitious bet: one atomic market indexing memecoins, tokenized stocks, forex, and RWAs on Solana, backed by a partner alliance including Wintermute and DWF Labs, with tokenized equities going live via Securitize and Jump Trading. The Unified Market API entered private beta in early 2026. Critically for holders, <span style={{ color: '#C9A84C' }}>GUM is powered by the JUP token</span>, and anticipation of the beta has already driven double-digit JUP rallies.
+            <span style={{ color: 'var(--gold)' }}>🌐 GUM, the Giant Unified Market</span> — Jupiter&apos;s most ambitious bet: one atomic market indexing memecoins, tokenized stocks, forex, and RWAs on Solana, backed by a partner alliance including Wintermute and DWF Labs, with tokenized equities going live via Securitize and Jump Trading. The Unified Market API entered private beta in early 2026. Critically for holders, <span style={{ color: 'var(--gold)' }}>GUM is powered by the JUP token</span>, and anticipation of the beta has already driven double-digit JUP rallies.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            <span style={{ color: '#C9A84C' }}>💳 Jupiter Global</span> — Real-world payments: zero-fee QR payments for APAC merchants, USD transfers to 200+ countries, and a physical USDC card, alongside mobile apps, Jupiter Portfolio, and the JupNet omnichain network. Over 40 launches were unveiled at the CatLumpurr conference alone.
+            <span style={{ color: 'var(--gold)' }}>💳 Jupiter Global</span> — Real-world payments: zero-fee QR payments for APAC merchants, USD transfers to 200+ countries, and a physical USDC card, alongside mobile apps, Jupiter Portfolio, and the JupNet omnichain network. Over 40 launches were unveiled at the CatLumpurr conference alone.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -101,7 +101,7 @@ export default function JupiterDDArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            For two years, dilution was the JUP bear case. Then governance killed it. In February 2026, the <span style={{ color: '#C9A84C' }}>&quot;Jupiter Goes Green&quot; proposal passed with 75% approval, cutting net JUP emissions to zero</span>. The Jupuary airdrop was postponed indefinitely, with its 700M JUP returned to the community multisig and the eligibility snapshot preserved for a possible future distribution. Team unlocks were converted into claims against Jupiter&apos;s balance sheet instead of tokens hitting the market, and Mercurial stakeholder vesting was accelerated with Jupiter buying back an equivalent amount to absorb the sell pressure. The final unlock landed on February 25, 2026. After that, nothing. Stacked on the earlier 30% supply burn (10B to 7B) and the Litterbox burns, JUP went from one of DeFi&apos;s heaviest emission schedules to effectively zero net new supply in the span of a single governance vote.
+            For two years, dilution was the JUP bear case. Then governance killed it. In February 2026, the <span style={{ color: 'var(--gold)' }}>&quot;Jupiter Goes Green&quot; proposal passed with 75% approval, cutting net JUP emissions to zero</span>. The Jupuary airdrop was postponed indefinitely, with its 700M JUP returned to the community multisig and the eligibility snapshot preserved for a possible future distribution. Team unlocks were converted into claims against Jupiter&apos;s balance sheet instead of tokens hitting the market, and Mercurial stakeholder vesting was accelerated with Jupiter buying back an equivalent amount to absorb the sell pressure. The final unlock landed on February 25, 2026. After that, nothing. Stacked on the earlier 30% supply burn (10B to 7B) and the Litterbox burns, JUP went from one of DeFi&apos;s heaviest emission schedules to effectively zero net new supply in the span of a single governance vote.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -109,7 +109,7 @@ export default function JupiterDDArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Jupiter processed roughly $1 trillion in trading volume over the past year, generates annualized fees near $650M and protocol revenue around $150M, holds $2.4B+ in TVL, and in February 2026 took its first-ever outside investment of $35M from ParaFi Capital after years of being bootstrapped and profitable. At a ~$795M market cap, that is roughly <span style={{ color: '#C9A84C' }}>5x revenue for one of the top-15 revenue protocols in all of crypto</span>. Yet JUP sits ~88% below its 2024 ATH of $2.00 and printed its all-time low earlier this year. The market is still pricing JUP off its old emission-heavy reputation and weak historical value capture, but the dilution half of that story ended in February. What remains unresolved is value accrual: how much of that $150M actually reaches tokenholders.
+            Jupiter processed roughly $1 trillion in trading volume over the past year, generates annualized fees near $650M and protocol revenue around $150M, holds $2.4B+ in TVL, and in February 2026 took its first-ever outside investment of $35M from ParaFi Capital after years of being bootstrapped and profitable. At a ~$795M market cap, that is roughly <span style={{ color: 'var(--gold)' }}>5x revenue for one of the top-15 revenue protocols in all of crypto</span>. Yet JUP sits ~88% below its 2024 ATH of $2.00 and printed its all-time low earlier this year. The market is still pricing JUP off its old emission-heavy reputation and weak historical value capture, but the dilution half of that story ended in February. What remains unresolved is value accrual: how much of that $150M actually reaches tokenholders.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -125,7 +125,7 @@ export default function JupiterDDArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>Bull:</span> Near-monopoly aggregation position, ~$150M in real revenue at a sub-$1B cap, relentless product velocity, net emissions cut to zero with unlocks fully concluded, and institutional validation from ParaFi, Securitize, Jump, Bitwise, and Ethena. GUM gives JUP a demand driver it never had, and for the first time there is no supply headwind working against it.
+            <span style={{ color: 'var(--gold)' }}>Bull:</span> Near-monopoly aggregation position, ~$150M in real revenue at a sub-$1B cap, relentless product velocity, net emissions cut to zero with unlocks fully concluded, and institutional validation from ParaFi, Securitize, Jump, Bitwise, and Ethena. GUM gives JUP a demand driver it never had, and for the first time there is no supply headwind working against it.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">

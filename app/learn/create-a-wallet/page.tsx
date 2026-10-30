@@ -8,19 +8,19 @@ export default function CreateWalletGuide() {
   const router = useRouter()
 
   return (
-    <main className="bg-[#0a0a0f] min-h-screen text-gray-100">
+    <main className="bg-[var(--bg)] min-h-screen text-gray-100">
       <Navbar />
 
       <div className="max-w-2xl mx-auto px-6 md:px-8 py-12">
         <button
           onClick={() => router.push('/learn')}
           className="text-xs mb-8 hover:opacity-80 transition-opacity flex items-center gap-2"
-          style={{ color: '#C9A84C' }}
+          style={{ color: 'var(--gold)' }}
         >
           ← Back to Solana 101
         </button>
 
-        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: '#C9A84C' }}>
+        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: 'var(--gold)' }}>
           Solana 101
         </div>
 
@@ -42,7 +42,7 @@ export default function CreateWalletGuide() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            The two most popular Solana wallets are <span style={{ color: '#C9A84C' }}>Phantom</span> and <span style={{ color: '#C9A84C' }}>Solflare</span>. Both are free, both work as a browser extension and a mobile app, and both are good. Phantom is the most widely used and the most beginner-friendly. Solflare is Solana-native with deep staking features. You cannot go wrong with either; pick one and move on.
+            The two most popular Solana wallets are <span style={{ color: 'var(--gold)' }}>Phantom</span> and <span style={{ color: 'var(--gold)' }}>Solflare</span>. Both are free, both work as a browser extension and a mobile app, and both are good. Phantom is the most widely used and the most beginner-friendly. Solflare is Solana-native with deep staking features. You cannot go wrong with either; pick one and move on.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
@@ -54,11 +54,11 @@ export default function CreateWalletGuide() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            When you tap &quot;Create new wallet,&quot; the app will show you a list of 12 or 24 random words. This is your <span style={{ color: '#C9A84C' }}>seed phrase</span> (also called a recovery phrase), and it is the single most important thing in this entire guide. Those words ARE your wallet. Anyone who has them has your money, from anywhere in the world, instantly and irreversibly. There is no bank to call, no password reset, no undo.
+            When you tap &quot;Create new wallet,&quot; the app will show you a list of 12 or 24 random words. This is your <span style={{ color: 'var(--gold)' }}>seed phrase</span> (also called a recovery phrase), and it is the single most important thing in this entire guide. Those words ARE your wallet. Anyone who has them has your money, from anywhere in the world, instantly and irreversibly. There is no bank to call, no password reset, no undo.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            So here is the one rule you can never break: <span style={{ color: '#C9A84C' }}>never share your seed phrase with anyone, ever, for any reason</span>. No app needs it after setup. No support agent will ever legitimately ask for it. No airdrop, validation, or verification requires it. One hundred percent of the people who ask for your seed phrase are trying to rob you. This is not an exaggeration; it is the literal truth.
+            So here is the one rule you can never break: <span style={{ color: 'var(--gold)' }}>never share your seed phrase with anyone, ever, for any reason</span>. No app needs it after setup. No support agent will ever legitimately ask for it. No airdrop, validation, or verification requires it. One hundred percent of the people who ask for your seed phrase are trying to rob you. This is not an exaggeration; it is the literal truth.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">

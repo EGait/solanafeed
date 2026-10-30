@@ -5,16 +5,16 @@ import Footer from '../components/Footer'
 
 export default function AboutPage() {
   return (
-    <main className="bg-[#0a0a0f] min-h-screen text-gray-100">
+    <main className="bg-[var(--bg)] min-h-screen text-gray-100">
       <Navbar />
 
-      <div className="px-6 md:px-8 py-12 border-b text-center" style={{ borderColor: 'rgba(201,168,76,0.2)' }}>
-        <div className="inline-block text-xs px-3 py-1 rounded-full mb-4 border" style={{ backgroundColor: 'rgba(201,168,76,0.1)', borderColor: 'rgba(201,168,76,0.3)', color: '#C9A84C' }}>
+      <div className="px-6 md:px-8 py-12 border-b text-center" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
+        <div className="inline-block text-xs px-3 py-1 rounded-full mb-4 border" style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)', borderColor: 'rgba(var(--gold-rgb),0.3)', color: 'var(--gold)' }}>
           About
         </div>
         <h1 className="text-3xl md:text-4xl font-medium mb-3">
           About{' '}
-          <span style={{ color: '#C9A84C' }}>SolanaFeed</span>
+          <span style={{ color: 'var(--gold)' }}>SolanaFeed</span>
         </h1>
         <p className="text-gray-500 text-sm max-w-md mx-auto">
           Your go-to hub for everything happening in the Solana ecosystem.
@@ -49,7 +49,7 @@ export default function AboutPage() {
             <button
               onClick={() => window.location.href = 'mailto:SolanaFeedHQ@gmail.com'}
               className="mt-3 text-xs px-4 py-2 rounded-lg transition-colors"
-              style={{ backgroundColor: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)', color: '#C9A84C' }}
+              style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)', border: '1px solid rgba(var(--gold-rgb),0.3)', color: 'var(--gold)' }}
             >
               SolanaFeedHQ@gmail.com
             </button>
@@ -60,7 +60,7 @@ export default function AboutPage() {
             <button
               onClick={() => window.open('https://x.com/SolanaFeedHQ', '_blank', 'noopener,noreferrer')}
               className="text-xs px-4 py-2 rounded-lg transition-colors"
-              style={{ backgroundColor: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)', color: '#C9A84C' }}
+              style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)', border: '1px solid rgba(var(--gold-rgb),0.3)', color: 'var(--gold)' }}
             >
               𝕏 @SolanaFeedHQ
             </button>

@@ -17,19 +17,19 @@ export default function CircleDDArticle() {
   ]
 
   return (
-    <main className="bg-[#0a0a0f] min-h-screen text-gray-100">
+    <main className="bg-[var(--bg)] min-h-screen text-gray-100">
       <Navbar />
 
       <div className="max-w-2xl mx-auto px-6 md:px-8 py-12">
         <button
           onClick={() => router.push('/news')}
           className="text-xs mb-8 hover:opacity-80 transition-opacity flex items-center gap-2"
-          style={{ color: '#C9A84C' }}
+          style={{ color: 'var(--gold)' }}
         >
           ← Back to news
         </button>
 
-        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: '#C9A84C' }}>
+        <div className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: 'var(--gold)' }}>
           SolanaFeed Research
         </div>
 
@@ -43,7 +43,7 @@ export default function CircleDDArticle() {
 
         <div className="prose prose-invert max-w-none">
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            This morning, Circle received final approval from the US Office of the Comptroller of the Currency to establish <span style={{ color: '#C9A84C' }}>First National Digital Currency Bank, N.A.</span>, a national trust bank that will operate as Circle National Trust. Read that again: the company behind USDC, the stablecoin that powers most of the dollar liquidity you touch on Solana, is now a federally chartered bank. It is one of the most significant regulatory milestones in stablecoin history, and it lands at a moment when Circle badly needed a win. This deep dive covers what the charter actually does, and the two fights Circle is still in.
+            This morning, Circle received final approval from the US Office of the Comptroller of the Currency to establish <span style={{ color: 'var(--gold)' }}>First National Digital Currency Bank, N.A.</span>, a national trust bank that will operate as Circle National Trust. Read that again: the company behind USDC, the stablecoin that powers most of the dollar liquidity you touch on Solana, is now a federally chartered bank. It is one of the most significant regulatory milestones in stablecoin history, and it lands at a moment when Circle badly needed a win. This deep dive covers what the charter actually does, and the two fights Circle is still in.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -59,7 +59,7 @@ export default function CircleDDArticle() {
                 }`}
               >
                 <span className="text-gray-500">{m.label}</span>
-                <span style={{ color: '#C9A84C' }}>{m.value}</span>
+                <span style={{ color: 'var(--gold)' }}>{m.value}</span>
               </div>
             ))}
           </div>
@@ -73,7 +73,7 @@ export default function CircleDDArticle() {
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            The bigger unlock is what the charter is designed to enable next: <span style={{ color: '#C9A84C' }}>management of the USDC Reserve itself under federal oversight</span>. Today those reserves are managed through arrangements with outside institutions. Bringing them inside a federally regulated trust bank would put the assets backing every USDC under the strictest fiduciary framework available in US banking, and it aligns Circle with the requirements of the GENIUS Act, the stablecoin law passed in July 2025. CEO Jeremy Allaire called the approval a defining step in bringing digital assets into the core of the US financial system, saying federal oversight <span style={{ color: '#C9A84C' }}>&quot;sets a new standard for transparency, governance, and scale&quot;</span> and opens a phase where major financial institutions can build on public blockchains with confidence.
+            The bigger unlock is what the charter is designed to enable next: <span style={{ color: 'var(--gold)' }}>management of the USDC Reserve itself under federal oversight</span>. Today those reserves are managed through arrangements with outside institutions. Bringing them inside a federally regulated trust bank would put the assets backing every USDC under the strictest fiduciary framework available in US banking, and it aligns Circle with the requirements of the GENIUS Act, the stablecoin law passed in July 2025. CEO Jeremy Allaire called the approval a defining step in bringing digital assets into the core of the US financial system, saying federal oversight <span style={{ color: 'var(--gold)' }}>&quot;sets a new standard for transparency, governance, and scale&quot;</span> and opens a phase where major financial institutions can build on public blockchains with confidence.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -89,7 +89,7 @@ export default function CircleDDArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Founded in 2013, Circle issues <span style={{ color: '#C9A84C' }}>USDC</span>, the second-largest dollar stablecoin, along with EURC and the tokenized yield fund USYC. The business model is simple and brutal: Circle holds the reserves backing USDC in cash and short-term Treasuries and keeps most of the interest. Revenue soars when rates are high and circulation grows, and the model is exposed when rates fall or growth stalls. Around that core, Circle has built Circle Mint, the Circle Payments Network, StableFX, and its biggest bet, a purpose-built layer-1 blockchain called Arc.
+            Founded in 2013, Circle issues <span style={{ color: 'var(--gold)' }}>USDC</span>, the second-largest dollar stablecoin, along with EURC and the tokenized yield fund USYC. The business model is simple and brutal: Circle holds the reserves backing USDC in cash and short-term Treasuries and keeps most of the interest. Revenue soars when rates are high and circulation grows, and the model is exposed when rates fall or growth stalls. Around that core, Circle has built Circle Mint, the Circle Payments Network, StableFX, and its biggest bet, a purpose-built layer-1 blockchain called Arc.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -105,11 +105,11 @@ export default function CircleDDArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            <span style={{ color: '#C9A84C' }}>Open USD.</span> On June 30, a consortium including Stripe, Visa, and BlackRock announced a rival stablecoin, and CRCL crashed 17% in the aftermath. It is the most credible distribution threat USDC has ever faced, even after an early stumble in which some firms listed as partners reportedly said they never signed on. The bull counter is that stablecoin liquidity compounds: USDC dominates DeFi and crypto trading, and today&apos;s charter widens the regulatory moat that a new entrant must cross. Analyst reaction remains split, with targets ranging from $55 to $106 and beyond.
+            <span style={{ color: 'var(--gold)' }}>Open USD.</span> On June 30, a consortium including Stripe, Visa, and BlackRock announced a rival stablecoin, and CRCL crashed 17% in the aftermath. It is the most credible distribution threat USDC has ever faced, even after an early stumble in which some firms listed as partners reportedly said they never signed on. The bull counter is that stablecoin liquidity compounds: USDC dominates DeFi and crypto trading, and today&apos;s charter widens the regulatory moat that a new entrant must cross. Analyst reaction remains split, with targets ranging from $55 to $106 and beyond.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            <span style={{ color: '#C9A84C' }}>The Coinbase renewal.</span> Circle&apos;s revenue-sharing deal with Coinbase, which takes a large cut of USDC reserve income, comes up for renewal around August. The market treats it as a binary catalyst: better terms would meaningfully improve Circle&apos;s economics, while drama would compound competitive fear. Morgan Stanley considers it very unlikely Coinbase walks away. Meanwhile Circle keeps widening its institutional footprint on its own, including a partnership with Nomura targeting instant FX settlement in Japan around 2027.
+            <span style={{ color: 'var(--gold)' }}>The Coinbase renewal.</span> Circle&apos;s revenue-sharing deal with Coinbase, which takes a large cut of USDC reserve income, comes up for renewal around August. The market treats it as a binary catalyst: better terms would meaningfully improve Circle&apos;s economics, while drama would compound competitive fear. Morgan Stanley considers it very unlikely Coinbase walks away. Meanwhile Circle keeps widening its institutional footprint on its own, including a partnership with Nomura targeting instant FX settlement in Japan around 2027.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -125,7 +125,7 @@ export default function CircleDDArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: '#C9A84C' }}>Bull:</span> A federal trust bank charter no competitor of scale can match yet, USDC handling roughly 80% of dollar digital-currency transaction volume, revenue growing 60%+ year over year, GENIUS Act compliance positioning Circle as the regulated winner, a Coinbase renewal that could remove a major overhang, and Arc plus payments partnerships opening revenue beyond reserve interest.
+            <span style={{ color: 'var(--gold)' }}>Bull:</span> A federal trust bank charter no competitor of scale can match yet, USDC handling roughly 80% of dollar digital-currency transaction volume, revenue growing 60%+ year over year, GENIUS Act compliance positioning Circle as the regulated winner, a Coinbase renewal that could remove a major overhang, and Arc plus payments partnerships opening revenue beyond reserve interest.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
