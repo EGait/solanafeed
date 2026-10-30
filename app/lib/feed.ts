@@ -13,6 +13,7 @@ import { projects } from "../data/projects";
 import { tokenizedStocks } from "../data/rwas";
 import { guides } from "../data/guides";
 import { fetchTopVolumePools } from "./geckoterminal";
+import { tokensGet } from "./tokens";
 // ──────────────────────────────────────────────────────────────────────────────
 
 const NEWS_ITEMS = 15;
@@ -104,6 +105,47 @@ async function tokenVolumeSection(): Promise<string> {
   );
 }
 
+// ── Live RWA registry section (Solana Foundation Tokens registry) ─────────────
+type RegistryItem = {
+  symbol: string;
+  name: string | null;
+  category: string | null;
+  alliumValueUsd: number | null;
+  rwaValueUsd: number | null;
+};
+
+async function registrySection(): Promise<string> {
+  try {
+    const data = await tokensGet<{ items?: RegistryItem[] }>("/registry?group=RWA&limit=5000", 600, "v2");
+    const items = data.items ?? [];
+    if (items.length === 0) return "";
+
+    const val = (i: RegistryItem) => i.alliumValueUsd ?? i.rwaValueUsd ?? 0;
+    const fmt = (n: number) =>
+      n >= 1e9 ? `$${(n / 1e9).toFixed(2)}B` : n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : `$${(n / 1e3).toFixed(0)}K`;
+
+    const total = items.reduce((sum, i) => sum + val(i), 0);
+    const top = [...items].sort((a, b) => val(b) - val(a)).slice(0, 10);
+
+    const lines = [
+      `Total: ${fmt(total)} across ${items.length} registered assets, not counting stablecoins.`,
+      ...top.map(
+        (x, i) =>
+          `${i + 1}. ${x.symbol}${x.name ? ` (${x.name})` : ""}, ${x.category ?? "RWA"}, ${fmt(val(x))} on Solana`
+      ),
+    ];
+
+    return section(
+      "Solana RWA Registry (Solana Foundation Tokens registry, values from Allium and RWA.xyz)",
+      lines,
+      "(Search and details at /rwas)"
+    );
+  } catch {
+    // key missing or API unreachable, omit the section rather than block the reply
+    return "";
+  }
+}
+
 // ── News section (live — fetched from /api/news, merged with your own) ────────
 async function newsSection(baseUrl: string): Promise<string> {
   let fetched: any[] = [];
@@ -139,11 +181,12 @@ async function newsSection(baseUrl: string): Promise<string> {
 export async function getFeedContext(baseUrl: string): Promise<string> {
   if (cache && Date.now() - cache.at < CACHE_MS) return cache.text;
 
-  const [news, liveVolume] = await Promise.all([
+  const [news, liveVolume, registry] = await Promise.all([
     newsSection(baseUrl),
     tokenVolumeSection(),
+    registrySection(),
   ]);
-  const text = [news, liveVolume, STATIC_SECTIONS].filter(Boolean).join("\n");
+  const text = [news, liveVolume, registry, STATIC_SECTIONS].filter(Boolean).join("\n");
 
   cache = { at: Date.now(), text };
   return text;
