@@ -1,5 +1,13 @@
 export const ownArticles = [
   {
+  title: "The Binance Hack Is the Largest Ever. The Bigger Story Is What Happened Next.",
+  link: "/news/binance-hack",
+  date: "2026-10-30",
+  summary: "Binance says about $6.3 billion was taken from a hot wallet, the largest crypto theft on record. But nearly $3 billion was frozen within hours, and Binance has pledged to cover every user loss. We explain how the freeze worked, why it cuts both ways, and why where you store your coins matters more than any single headline.",
+  image: "/binance-hack-deepdive.jpg",
+  own: true,
+},
+  {
   title: "Google Previews a Crypto Custody System for Banks, and Alphabet Already Runs It on Solana",
   link: "/news/google-mpc",
   date: "2026-10-29",
