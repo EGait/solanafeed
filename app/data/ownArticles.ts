@@ -1,5 +1,13 @@
 export const ownArticles = [
   {
+  title: "Google Previews a Crypto Custody System for Banks, and Alphabet Already Runs It on Solana",
+  link: "/news/google-mpc",
+  date: "2026-10-29",
+  summary: "Google Cloud showed Multi-Party Compute, a custody service that splits private keys so no single machine holds the whole thing. It is in private preview, launches commercially in early 2027, and Alphabet already uses it on Ethereum and Solana. We explain how it works, what it does not solve, and what it means for Solana.",
+  image: "/google-mpc-deepdive.jpg",
+  own: true,
+},
+  {
   title: "Alpenglow Is Live: What Solana's Biggest Upgrade Changed, and What It Did Not",
   link: "/news/alpenglow",
   date: "2026-10-23",
