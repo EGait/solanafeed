@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { ownArticles } from '../data/ownArticles'
+import { track } from '../lib/analytics'
 
 type Article = {
   title: string
@@ -10,6 +11,11 @@ type Article = {
   summary: string
   image: string | null
   own?: boolean
+}
+
+// Which story was opened. Titles are public headlines, never user data.
+function trackNews(a: Article, slot: string) {
+  track('news_click', { source: a.own ? 'solanafeed' : 'cointelegraph', slot, title: a.title.slice(0, 100) })
 }
 
 function timeAgo(dateStr: string): string {
@@ -297,7 +303,7 @@ export default function NewsFeed() {
             <div>
               {/* Hero */}
               {hero && (
-                <a href={hero.link} target="_blank" rel="noopener noreferrer" className="sf-hero-wrap">
+                <a href={hero.link} target="_blank" rel="noopener noreferrer" className="sf-hero-wrap" onClick={() => trackNews(hero, 'hero')}>
                   {hero.image ? (
                     <div style={{ overflow: 'hidden', position: 'relative' }}>
                       <img src={hero.image} alt={hero.title} className="sf-hero-img"
@@ -340,7 +346,7 @@ export default function NewsFeed() {
               {featured.length > 0 && (
                 <div className="sf-featured" style={{ display: 'grid', gridTemplateColumns: `repeat(${featured.length},1fr)`, gap: 14 }}>
                   {featured.map((article, i) => (
-                    <a key={i} href={article.link} target="_blank" rel="noopener noreferrer" className="sf-card-wrap">
+                    <a key={i} href={article.link} target="_blank" rel="noopener noreferrer" className="sf-card-wrap" onClick={() => trackNews(article, 'featured')}>
                       {article.image ? (
                         <div style={{ overflow: 'hidden' }}>
                           <img src={article.image} alt={article.title} className="sf-card-img"
@@ -376,6 +382,7 @@ export default function NewsFeed() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="sf-row"
+                  onClick={() => trackNews(article, 'list')}
                   onMouseEnter={() => setHovered(i)}
                   onMouseLeave={() => setHovered(null)}
                 >

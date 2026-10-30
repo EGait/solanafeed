@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CHAT_MODELS, DEFAULT_MODEL_KEY } from "../lib/models";
 import { safeChatHref } from "../lib/links";
+import { track } from '../lib/analytics'
 
 const API_URL = "/api/chat";
 const GREETING =
@@ -79,6 +80,7 @@ export default function ChatWidget() {
 
   function openChat() {
     setOpen(true);
+    track('chat_open', { placement: 'widget' });
     setMessages((m) => (m.length === 0 ? [{ role: "assistant", content: GREETING }] : m));
     setTimeout(() => inputRef.current?.focus(), 50);
   }
@@ -87,6 +89,7 @@ export default function ChatWidget() {
     const text = input.trim();
     if (!text || loading) return;
 
+    track('chat_ask', { placement: 'widget', model });
     const next: Msg[] = [...messages, { role: "user", content: text }];
     setMessages(next);
     setInput("");

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { track } from '../lib/analytics'
 
 type Props = {
   isOpen: boolean
@@ -11,7 +12,9 @@ type Props = {
 
 export default function SwapModal({ isOpen, onClose, defaultToMint, defaultToSymbol }: Props) {
   useEffect(() => {
-    if (!isOpen || !window.Jupiter) return
+    if (!isOpen) return
+    track('swap_click', { token: defaultToSymbol ?? 'default', page: window.location.pathname })
+    if (!window.Jupiter) return
 
     window.Jupiter.init({
       displayMode: 'integrated',
@@ -27,7 +30,7 @@ export default function SwapModal({ isOpen, onClose, defaultToMint, defaultToSym
     return () => {
       if (window.Jupiter?.close) window.Jupiter.close()
     }
-  }, [isOpen, defaultToMint])
+  }, [isOpen, defaultToMint, defaultToSymbol])
 
   if (!isOpen) return null
 

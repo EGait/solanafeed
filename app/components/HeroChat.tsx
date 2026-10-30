@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CHAT_MODELS, DEFAULT_MODEL_KEY } from "../lib/models";
 import { safeChatHref } from "../lib/links";
+import { track } from '../lib/analytics'
 
 const API_URL = "/api/chat";
 
@@ -88,6 +89,7 @@ export default function HeroChat({ compact = false }: { compact?: boolean }) {
     const q = text.trim();
     if (!q || loading) return;
 
+    track('chat_ask', { placement: 'hero', model });
     const next: Msg[] = [...messages, { role: "user", content: q }];
     setMessages(next);
     setInput("");

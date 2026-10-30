@@ -1,6 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
+import { track } from '../lib/analytics'
 
 // The theme lives on <html data-theme>. A tiny script in layout.tsx sets it before
 // the page paints (saved choice, else dark), so there is no flash.
@@ -20,6 +21,7 @@ export default function ThemeToggle() {
 
   const toggle = () => {
     document.documentElement.dataset.theme = next
+    track('theme_toggle', { theme: next })
     try {
       localStorage.setItem('theme', next)
     } catch {

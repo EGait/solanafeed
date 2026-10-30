@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import ThemeToggle from './ThemeToggle'
+import { track } from '../lib/analytics'
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -29,7 +30,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3">
             <ThemeToggle />
-            <a href="/swap" className="hidden lg:block whitespace-nowrap text-sm px-4 py-2 rounded-lg font-medium transition-colors" style={{ backgroundColor: 'var(--gold)', color: 'var(--bg)' }}>
+            <a href="/swap" onClick={() => track('swap_click', { token: 'none', placement: 'navbar' })} className="hidden lg:block whitespace-nowrap text-sm px-4 py-2 rounded-lg font-medium transition-colors" style={{ backgroundColor: 'var(--gold)', color: 'var(--bg)' }}>
               Launch Jupiter Swap
             </a>
             <button
@@ -54,7 +55,7 @@ export default function Navbar() {
             <a href="/swap" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">Swap</a>
             <a href="/learn" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">Learn</a>
             <a href="/about" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">About</a>
-            <a href="/swap" onClick={() => setMenuOpen(false)} className="text-sm px-4 py-2 rounded-lg text-center font-medium" style={{ backgroundColor: 'var(--gold)', color: 'var(--bg)' }}>
+            <a href="/swap" onClick={() => { setMenuOpen(false); track('swap_click', { token: 'none', placement: 'mobile_menu' }) }} className="text-sm px-4 py-2 rounded-lg text-center font-medium" style={{ backgroundColor: 'var(--gold)', color: 'var(--bg)' }}>
               Launch Jupiter Swap
             </a>
           </div>

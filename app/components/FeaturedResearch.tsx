@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ownArticles } from '../data/ownArticles'
+import { track } from '../lib/analytics'
 
 const MAX_CARDS = 8
 
@@ -95,10 +96,13 @@ export default function FeaturedResearch() {
           className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-1 [&::-webkit-scrollbar]:hidden"
           style={{ scrollbarWidth: 'none' }}
         >
-          {featured.map((a) => (
+          {featured.map((a, i) => (
             <div
               key={a.link}
-              onClick={() => router.push(a.link)}
+              onClick={() => {
+                track('featured_click', { article: a.link, position: i + 1 })
+                router.push(a.link)
+              }}
               className="shrink-0 basis-[85%] md:basis-[calc((100%-20px)/2)] lg:basis-[calc((100%-60px)/4)] snap-start cursor-pointer rounded-lg overflow-hidden border transition-colors group"
               style={{ borderColor: 'rgba(var(--gold-rgb),0.2)', backgroundColor: 'rgba(var(--gold-rgb),0.04)' }}
             >

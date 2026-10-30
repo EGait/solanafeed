@@ -3,6 +3,7 @@
 // components/RwaSearch.tsx
 // Search box for the /rwas page. Add <RwaSearch /> above the stock cards.
 import { useEffect, useState } from 'react'
+import { track } from '../lib/analytics'
 
 type Result = {
   mint: string
@@ -68,8 +69,9 @@ export default function RwaSearch() {
     }
   }, [q])
 
-  const copy = (mint: string) => {
+  const copy = (mint: string, symbol: string) => {
     navigator.clipboard.writeText(mint)
+    track('copy_mint', { token: symbol, placement: 'rwa_search' })
     setCopied(mint)
     setTimeout(() => setCopied(''), 1500)
   }
@@ -112,7 +114,7 @@ export default function RwaSearch() {
                 {[r.group, r.category, r.assetClass].filter(Boolean).join(' / ')}
               </div>
               <div
-                onClick={() => copy(r.mint)}
+                onClick={() => copy(r.mint, r.symbol)}
                 className="text-[11px] text-gray-500 font-mono bg-[var(--inset)] border border-gray-800 rounded px-2 py-1 mt-2 cursor-pointer break-all"
                 title="Click to copy"
               >

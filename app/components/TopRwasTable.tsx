@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { track } from '../lib/analytics'
 
 type Filter = 'all' | 'stocks' | 'etfs' | 'metals' | 'rwas'
 type Timeframe = 'volume24h' | 'volume30d'
@@ -149,7 +150,14 @@ export default function TopRwasTable() {
               Live
             </span>
           </div>
-          <Toggle options={TIMEFRAMES} value={timeframe} onChange={setTimeframe} />
+          <Toggle
+            options={TIMEFRAMES}
+            value={timeframe}
+            onChange={(v) => {
+              setTimeframe(v)
+              track('rwa_table_filter', { timeframe: v })
+            }}
+          />
         </div>
 
         <p className="text-xs text-gray-600 mb-4">
@@ -158,7 +166,14 @@ export default function TopRwasTable() {
         </p>
 
         <div className="mb-5">
-          <Toggle options={FILTERS} value={filter} onChange={setFilter} />
+          <Toggle
+            options={FILTERS}
+            value={filter}
+            onChange={(v) => {
+              setFilter(v)
+              track('rwa_table_filter', { filter: v })
+            }}
+          />
         </div>
 
         {loading ? (

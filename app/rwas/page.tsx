@@ -7,13 +7,15 @@ import RwaSearch from '../components/RwaSearch'
 import RwaRegistryTable from '../components/RwaRegistryTable'
 import LiveStockStats from '../components/LiveStockStats'
 import { rwas, tokenizedStocks } from '../data/rwas'
+import { track } from '../lib/analytics'
 
 export default function RWAsPage() {
   const [copied, setCopied] = useState('')
   const categories = Array.from(new Set(rwas.map((r) => r.category)))
 
-  const copyMint = (mint: string) => {
+  const copyMint = (mint: string, symbol: string) => {
     navigator.clipboard.writeText(mint)
+    track('copy_mint', { token: symbol, placement: 'stock_card' })
     setCopied(mint)
     setTimeout(() => setCopied(''), 1500)
   }
@@ -80,7 +82,7 @@ export default function RWAsPage() {
                 <div className="text-sm text-gray-200 mb-3">{s.name}</div>
 
                 <div
-                  onClick={() => copyMint(s.mint)}
+                  onClick={() => copyMint(s.mint, s.ticker)}
                   className="text-[11px] text-gray-500 font-mono bg-[var(--inset)] border border-gray-800 rounded px-2 py-1.5 mb-4 cursor-pointer hover:border-gray-700 transition-colors break-all"
                   title="Click to copy"
                 >
@@ -91,7 +93,10 @@ export default function RWAsPage() {
 
                 <div className="flex items-center gap-3">
                   <span
-                    onClick={() => window.open(`https://jup.ag/swap/USDC-${s.mint}`, '_blank', 'noopener,noreferrer')}
+                    onClick={() => {
+                      track('outbound_trade', { token: s.ticker, destination: 'jupiter' })
+                      window.open(`https://jup.ag/swap/USDC-${s.mint}`, '_blank', 'noopener,noreferrer')
+                    }}
                     className="text-[10px] cursor-pointer hover:opacity-80 transition-opacity"
                     style={{ color: 'var(--gold)' }}
                   >
