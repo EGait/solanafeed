@@ -3,6 +3,9 @@
 import { useState } from 'react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import RwaSearch from '../components/RwaSearch'
+import RwaRegistryTable from '../components/RwaRegistryTable'
+import LiveStockStats from '../components/LiveStockStats'
 import { rwas, tokenizedStocks } from '../data/rwas'
 
 export default function RWAsPage() {
@@ -35,6 +38,9 @@ export default function RWAsPage() {
         <p className="text-xs text-gray-600 leading-relaxed mb-10 max-w-2xl">
           Disclaimer: This directory is for informational purposes only and is not financial, legal, or investment advice. Tokenized securities carry issuer, structural, and regulatory risks, and most are unavailable to US persons or require KYC. Access rules change frequently; always verify eligibility with the issuer before interacting with any asset. External trading links go to third-party platforms with their own terms and restrictions. SolanaFeed is not affiliated with the issuers listed and does not recommend any asset.
         </p>
+
+        <RwaSearch />
+        <RwaRegistryTable />
 
         {/* Popular tokenized stocks with verified mints */}
         <div className="mb-12">
@@ -80,6 +86,8 @@ export default function RWAsPage() {
                 >
                   {copied === s.mint ? 'Copied ✓' : s.mint}
                 </div>
+
+                <LiveStockStats mint={s.mint} />
 
                 <div className="flex items-center gap-3">
                   <span
