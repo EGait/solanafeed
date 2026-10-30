@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react'
 
 // The theme lives on <html data-theme>. A tiny script in layout.tsx sets it before
-// the page paints (saved choice, else the device setting), so there is no flash.
+// the page paints (saved choice, else dark), so there is no flash.
 type Theme = 'light' | 'dark'
 
 function subscribe(onChange: () => void) {
