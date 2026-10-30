@@ -22,14 +22,6 @@
   --err-bg: #3a1a20;
   --err-fg: #ffb4b4;
   color-scheme: dark;
-
-  /* Jupiter swap widget. RGB triplets, per developers.jup.ag plugin customization docs. */
-  --jupiter-plugin-primary: 201, 168, 76;
-  --jupiter-plugin-background: 13, 13, 18;
-  --jupiter-plugin-primaryText: 241, 241, 241;
-  --jupiter-plugin-warning: 251, 191, 36;
-  --jupiter-plugin-interactive: 34, 34, 44;
-  --jupiter-plugin-module: 23, 23, 31;
 }
 
 :root[data-theme="light"] {
@@ -52,7 +44,6 @@
   --err-bg: #fde8e8;
   --err-fg: #9b1c1c;
   color-scheme: light;
-  /* The Jupiter widget keeps its dark colors here: some of its text is hard-coded white. */
 
   /* Flip the Tailwind gray scale so text-gray-400 etc. stay readable on a light page. */
   --color-gray-100: #111827;
