@@ -6,6 +6,7 @@ import Footer from '../components/Footer'
 import RwaSearch from '../components/RwaSearch'
 import RwaRegistryTable from '../components/RwaRegistryTable'
 import LiveStockStats from '../components/LiveStockStats'
+import RwaHeatmap from '../components/RwaHeatmap'
 import { rwas, tokenizedStocks } from '../data/rwas'
 import { track } from '../lib/analytics'
 
@@ -41,6 +42,7 @@ export default function RWAsPage() {
           Disclaimer: This directory is for informational purposes only and is not financial, legal, or investment advice. Tokenized securities carry issuer, structural, and regulatory risks, and most are unavailable to US persons or require KYC. Access rules change frequently; always verify eligibility with the issuer before interacting with any asset. External trading links go to third-party platforms with their own terms and restrictions. SolanaFeed is not affiliated with the issuers listed and does not recommend any asset.
         </p>
 
+        <RwaHeatmap />
         <RwaSearch />
         <RwaRegistryTable />
 
