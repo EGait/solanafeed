@@ -1,7 +1,7 @@
 'use client'
 
 import '@solana/wallet-adapter-react-ui/styles.css'
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { ConnectionProvider, WalletProvider } from '@solana/wallet-adapter-react'
 import { WalletAdapterNetwork } from '@solana/wallet-adapter-base'
 import { WalletModalProvider } from '@solana/wallet-adapter-react-ui'
@@ -10,33 +10,61 @@ import {
   SolflareWalletAdapter,
   CoinbaseWalletAdapter,
 } from '@solana/wallet-adapter-wallets'
-import {
-  createDefaultAddressSelector,
-  createDefaultAuthorizationResultCache,
-  createDefaultWalletNotFoundHandler,
-  SolanaMobileWalletAdapter,
-} from '@solana-mobile/wallet-adapter-mobile'
 
 type Props = {
   children: React.ReactNode
 }
 
+// Guard so React strict mode or re-renders never register twice.
+let walletsRegistered = false
+
 export default function AppWalletProvider({ children }: Props) {
   const network = WalletAdapterNetwork.Mainnet
 
+  // Register the mobile wallet options once, in the browser only.
+  useEffect(() => {
+    if (walletsRegistered) return
+    walletsRegistered = true
+
+    const identity = {
+      name: 'SolanaFeed',
+      uri: window.location.origin,
+      icon: '/icon.png',
+    }
+
+    // Generic Mobile Wallet Adapter for any Android wallet.
+    import('@solana-mobile/wallet-standard-mobile')
+      .then(
+        ({
+          registerMwa,
+          createDefaultAuthorizationCache,
+          createDefaultChainSelector,
+          createDefaultWalletNotFoundHandler,
+        }) => {
+          registerMwa({
+            appIdentity: identity,
+            authorizationCache: createDefaultAuthorizationCache(),
+            chains: ['solana:mainnet'],
+            chainSelector: createDefaultChainSelector(),
+            onWalletNotFound: createDefaultWalletNotFoundHandler(),
+          })
+        }
+      )
+      .catch((err) => console.error('MWA register failed:', err))
+
+    // One tap "Connect with Seeker". Skipped if the relay domain is not set.
+    const relayDomain = process.env.NEXT_PUBLIC_SEEKER_RELAY_DOMAIN
+    if (relayDomain) {
+      import('@solana-mobile/seeker-connect-wallet-standard')
+        .then(({ registerSeekerConnect }) => {
+          registerSeekerConnect({ identity, relayDomain })
+        })
+        .catch((err) => console.error('Seeker Connect register failed:', err))
+    }
+  }, [])
+
   const wallets = useMemo(
     () => [
-      new SolanaMobileWalletAdapter({
-        addressSelector: createDefaultAddressSelector(),
-        appIdentity: {
-          name: 'SolanaFeed',
-          uri: 'https://solanafeed.com',
-          icon: '/favicon.ico',
-        },
-        authorizationResultCache: createDefaultAuthorizationResultCache(),
-        cluster: WalletAdapterNetwork.Mainnet,
-        onWalletNotFound: createDefaultWalletNotFoundHandler(),
-      }),
       new PhantomWalletAdapter(),
       new SolflareWalletAdapter(),
       new CoinbaseWalletAdapter(),
