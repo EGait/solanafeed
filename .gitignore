@@ -52,3 +52,5 @@ local.properties
 .gradle
 gradle/
 app/build/
+# Claude handoff drafts (local only)
+/handoff/
