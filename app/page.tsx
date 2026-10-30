@@ -2,6 +2,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import FeaturedResearch from './components/FeaturedResearch'
 import TopTokensTable from './components/TopTokensTable'
+import RwaHeatmap from './components/RwaHeatmap'
 import TopRwasTable from './components/TopRwasTable'
 import ProjectList from './components/ProjectList'
 import NewsFeed from './components/NewsFeed'
@@ -13,6 +14,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <FeaturedResearch />
+      <RwaHeatmap home />
       <TopRwasTable />
       <TopTokensTable />
       <ProjectList />

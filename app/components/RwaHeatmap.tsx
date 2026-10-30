@@ -154,7 +154,8 @@ function Toggle<T extends string>({
   )
 }
 
-export default function RwaHeatmap() {
+// home: full-width section styling to match the other home page blocks.
+export default function RwaHeatmap({ home = false }: { home?: boolean }) {
   const [filter, setFilter] = useState<Filter>('all')
   const [timeframe, setTimeframe] = useState<Timeframe>('volume24h')
   const [assets, setAssets] = useState<RwaRow[]>([])
@@ -234,10 +235,20 @@ export default function RwaHeatmap() {
   )
 
   return (
-    <div ref={boxRef} className="mb-12">
+    <div
+      className={home ? 'px-6 py-12 border-b' : 'mb-12'}
+      style={home ? { borderColor: 'rgba(var(--gold-rgb),0.2)' } : undefined}
+    >
+    <div ref={boxRef} className={home ? 'max-w-7xl mx-auto' : undefined}>
       <div className="flex items-center justify-between gap-3 flex-wrap mb-1">
         <div className="flex items-center gap-3">
-          <h2 className="text-lg font-medium text-gray-200">RWA Market Heatmap</h2>
+          {home ? (
+            <h2 className="text-xs font-medium uppercase tracking-widest" style={{ color: 'var(--gold)' }}>
+              Solana RWA Heatmap
+            </h2>
+          ) : (
+            <h2 className="text-lg font-medium text-gray-200">RWA Market Heatmap</h2>
+          )}
           <span
             className="text-[10px] px-2 py-0.5 rounded-full border"
             style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)', borderColor: 'rgba(var(--gold-rgb),0.3)', color: 'var(--gold)' }}
@@ -377,6 +388,7 @@ export default function RwaHeatmap() {
       <p className="text-[10px] text-gray-700 mt-4">
         Data from Tokens.xyz (Solana Foundation). Volume adds up every token version of an asset. Not financial advice.
       </p>
+    </div>
     </div>
   )
 }
