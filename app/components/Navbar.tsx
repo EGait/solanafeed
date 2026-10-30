@@ -15,7 +15,7 @@ export default function Navbar() {
             <span className="text-xl font-medium" style={{ color: 'var(--gold)' }}>SolanaFeed</span>
           </a>
 
-          <div className="hidden md:flex gap-6">
+          <div className="hidden lg:flex gap-6">
             <a href="/" className="text-sm text-gray-500 hover:text-yellow-400 transition-colors">Home</a>
             <a href="/projects" className="text-sm text-gray-500 hover:text-yellow-400 transition-colors">Projects</a>
             <a href="/lsts" className="text-sm text-gray-500 hover:text-yellow-400 transition-colors">LSTs</a>
@@ -29,12 +29,12 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3">
             <ThemeToggle />
-            <a href="/swap" className="hidden md:block text-sm px-4 py-2 rounded-lg font-medium transition-colors" style={{ backgroundColor: 'var(--gold)', color: 'var(--bg)' }}>
+            <a href="/swap" className="hidden lg:block whitespace-nowrap text-sm px-4 py-2 rounded-lg font-medium transition-colors" style={{ backgroundColor: 'var(--gold)', color: 'var(--bg)' }}>
               Launch Jupiter Swap
             </a>
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="md:hidden flex flex-col gap-1.5 p-2"
+              className="lg:hidden flex flex-col gap-1.5 p-2"
             >
               <span className={`block w-6 h-0.5 bg-gray-400 transition-all ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
               <span className={`block w-6 h-0.5 bg-gray-400 transition-all ${menuOpen ? 'opacity-0' : ''}`} />
@@ -44,7 +44,7 @@ export default function Navbar() {
         </div>
 
         {menuOpen && (
-          <div className="md:hidden border-t px-6 py-4 flex flex-col gap-4" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
+          <div className="lg:hidden border-t px-6 py-4 flex flex-col gap-4" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
             <a href="/" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">Home</a>
             <a href="/projects" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">Projects</a>
             <a href="/lsts" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">LSTs</a>
