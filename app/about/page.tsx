@@ -58,7 +58,7 @@ export default function AboutPage() {
           <div>
             <h2 className="text-base font-medium text-gray-200 mb-3">Follow Us</h2>
             <button
-              onClick={() => window.open('https://x.com/SolanaFeedHQ', '_blank')}
+              onClick={() => window.open('https://x.com/SolanaFeedHQ', '_blank', 'noopener,noreferrer')}
               className="text-xs px-4 py-2 rounded-lg transition-colors"
               style={{ backgroundColor: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)', color: '#C9A84C' }}
             >

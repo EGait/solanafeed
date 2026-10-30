@@ -121,7 +121,7 @@ export default function RwaSearch() {
               <div className="flex gap-3 mt-2 text-[10px]">
                 <span className="text-gray-600">{r.registered ? 'Registered asset' : 'In registry list only'}</span>
                 <span
-                  onClick={() => window.open(`https://solscan.io/token/${r.mint}`, '_blank')}
+                  onClick={() => window.open(`https://solscan.io/token/${r.mint}`, '_blank', 'noopener,noreferrer')}
                   className="cursor-pointer ml-auto"
                   style={{ color: '#C9A84C' }}
                 >

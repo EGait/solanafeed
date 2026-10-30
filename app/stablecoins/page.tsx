@@ -16,7 +16,7 @@ export default function StablecoinsPage() {
   }
 
   const visitSite = (url: string) => {
-    window.open(url, '_blank')
+    window.open(url, '_blank', 'noopener,noreferrer')
   }
 
   return (
@@ -86,13 +86,16 @@ export default function StablecoinsPage() {
                 <span className="text-xs text-gray-300">{coin.supply}</span>
               </div>
               <div className="col-span-3 flex items-center justify-end gap-2">
-                <button
-                  onClick={() => openSwap(coin)}
-                  className="text-xs px-3 py-1.5 rounded-lg transition-all"
-                  style={{ backgroundColor: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)', color: '#C9A84C' }}
-                >
-                  Swap
-                </button>
+                {/* Only offer a swap when the coin has a verified mint address */}
+                {coin.mintAddress && (
+                  <button
+                    onClick={() => openSwap(coin)}
+                    className="text-xs px-3 py-1.5 rounded-lg transition-all"
+                    style={{ backgroundColor: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)', color: '#C9A84C' }}
+                  >
+                    Swap
+                  </button>
+                )}
                 <button
                   onClick={() => visitSite(coin.website)}
                   className="text-xs px-3 py-1.5 rounded-lg transition-colors text-gray-500 hover:text-gray-300"

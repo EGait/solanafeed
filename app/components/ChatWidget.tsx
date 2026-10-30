@@ -7,6 +7,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CHAT_MODELS, DEFAULT_MODEL_KEY } from "../lib/models";
+import { safeChatHref } from "../lib/links";
 
 const API_URL = "/api/chat";
 const GREETING =
@@ -20,7 +21,8 @@ type Msg = {
 };
 
 // Handles Markdown links [label](url), bare URLs, and internal paths like /lsts.
-// All links open in a new tab so the conversation stays put.
+// All links open in a new tab so the conversation stays put. Only trusted
+// hosts become clickable (see app/lib/links.ts); others stay plain text.
 function renderContent(text: string) {
   const regex =
     /(\[[^\]]+\]\([^)]+\))|(https?:\/\/[^\s)]+)|(\/[a-zA-Z][a-zA-Z0-9-]*(?:\/[a-zA-Z0-9-]+)*)/g;
@@ -30,13 +32,16 @@ function renderContent(text: string) {
     .map((part, i) => {
       const md = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
       if (md) {
+        const href = safeChatHref(md[2]);
+        if (!href) return `${md[1]} (${md[2]})`;
         return (
-          <a key={i} href={md[2]} target="_blank" rel="noopener noreferrer" className="cbw-link">
+          <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="cbw-link">
             {md[1]}
           </a>
         );
       }
       if (/^https?:\/\//.test(part)) {
+        if (!safeChatHref(part)) return part;
         return (
           <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="cbw-link">
             {part}

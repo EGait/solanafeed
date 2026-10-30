@@ -80,13 +80,15 @@ export default function ProjectPage() {
                 </div>
               </div>
             </div>
-            <button
-              onClick={() => setModalOpen(true)}
-              className="text-sm px-4 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity flex-shrink-0"
-              style={{ backgroundColor: '#C9A84C', color: '#0a0a0f' }}
-            >
-              Swap → {project.symbol}
-            </button>
+            {project.mintAddress && (
+              <button
+                onClick={() => setModalOpen(true)}
+                className="text-sm px-4 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity flex-shrink-0"
+                style={{ backgroundColor: '#C9A84C', color: '#0a0a0f' }}
+              >
+                Swap → {project.symbol}
+              </button>
+            )}
           </div>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
@@ -128,7 +130,7 @@ export default function ProjectPage() {
 
           <div className="flex flex-wrap gap-3">
             <button
-              onClick={() => window.open(project.website, '_blank')}
+              onClick={() => window.open(project.website, '_blank', 'noopener,noreferrer')}
               className="text-xs px-4 py-2 rounded-lg transition-colors"
               style={{ backgroundColor: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)', color: '#C9A84C' }}
             >
@@ -136,7 +138,7 @@ export default function ProjectPage() {
             </button>
             {project.twitter && (
               <button
-                onClick={() => window.open(project.twitter, '_blank')}
+                onClick={() => window.open(project.twitter, '_blank', 'noopener,noreferrer')}
                 className="text-xs px-4 py-2 rounded-lg transition-colors"
                 style={{ backgroundColor: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)', color: '#C9A84C' }}
               >
@@ -145,7 +147,7 @@ export default function ProjectPage() {
             )}
             {project.discord && (
               <button
-                onClick={() => window.open(project.discord, '_blank')}
+                onClick={() => window.open(project.discord, '_blank', 'noopener,noreferrer')}
                 className="text-xs px-4 py-2 rounded-lg transition-colors"
                 style={{ backgroundColor: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)', color: '#C9A84C' }}
               >
@@ -154,7 +156,7 @@ export default function ProjectPage() {
             )}
             {project.docs && (
               <button
-                onClick={() => window.open(project.docs, '_blank')}
+                onClick={() => window.open(project.docs, '_blank', 'noopener,noreferrer')}
                 className="text-xs px-4 py-2 rounded-lg transition-colors"
                 style={{ backgroundColor: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)', color: '#C9A84C' }}
               >

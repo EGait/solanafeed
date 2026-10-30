@@ -56,7 +56,7 @@ export default function RWAsPage() {
           <p className="text-xs text-gray-600 mb-4">
             The 9 most traded xStocks, with addresses cross-verified against multiple exchange listings. xStocks offers 60+ assets in total; see the full catalog at{' '}
             <span
-              onClick={() => window.open('https://xstocks.com', '_blank')}
+              onClick={() => window.open('https://xstocks.com', '_blank', 'noopener,noreferrer')}
               className="cursor-pointer hover:opacity-80 transition-opacity"
               style={{ color: '#C9A84C' }}
             >
@@ -91,14 +91,14 @@ export default function RWAsPage() {
 
                 <div className="flex items-center gap-3">
                   <span
-                    onClick={() => window.open(`https://jup.ag/swap/USDC-${s.mint}`, '_blank')}
+                    onClick={() => window.open(`https://jup.ag/swap/USDC-${s.mint}`, '_blank', 'noopener,noreferrer')}
                     className="text-[10px] cursor-pointer hover:opacity-80 transition-opacity"
                     style={{ color: '#C9A84C' }}
                   >
                     Trade on Jupiter ↗
                   </span>
                   <span
-                    onClick={() => window.open(`https://solscan.io/token/${s.mint}`, '_blank')}
+                    onClick={() => window.open(`https://solscan.io/token/${s.mint}`, '_blank', 'noopener,noreferrer')}
                     className="text-[10px] cursor-pointer hover:opacity-80 transition-opacity ml-auto"
                     style={{ color: '#C9A84C' }}
                   >
@@ -151,7 +151,7 @@ export default function RWAsPage() {
                         </span>
                       )}
                       <span
-                        onClick={() => window.open(r.link, '_blank')}
+                        onClick={() => window.open(r.link, '_blank', 'noopener,noreferrer')}
                         className="text-[10px] cursor-pointer hover:opacity-80 transition-opacity ml-auto"
                         style={{ color: '#C9A84C' }}
                       >

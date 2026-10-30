@@ -16,7 +16,7 @@ export default function LSTsPage() {
   }
 
   const visitSite = (url: string) => {
-    window.open(url, '_blank')
+    window.open(url, '_blank', 'noopener,noreferrer')
   }
 
   return (

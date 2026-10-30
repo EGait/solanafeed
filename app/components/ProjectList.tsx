@@ -62,13 +62,15 @@ export default function ProjectList() {
                   TVL <span className="text-gray-400">{project.tvl}</span>
                 </div>
               )}
-              <button
-                onClick={() => openSwap(project)}
-                className="w-full text-xs py-2 rounded-lg transition-all"
-                style={{ backgroundColor: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)', color: '#C9A84C' }}
-              >
-                Swap → {project.symbol || project.name}
-              </button>
+              {project.mintAddress && (
+                <button
+                  onClick={() => openSwap(project)}
+                  className="w-full text-xs py-2 rounded-lg transition-all"
+                  style={{ backgroundColor: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)', color: '#C9A84C' }}
+                >
+                  Swap → {project.symbol || project.name}
+                </button>
+              )}
             </div>
           )
         })}

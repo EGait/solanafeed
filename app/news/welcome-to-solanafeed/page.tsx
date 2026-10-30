@@ -80,7 +80,7 @@ export default function WelcomeArticle() {
           <p className="text-gray-400 text-sm leading-relaxed">
             Follow us on X at{' '}
             <span
-              onClick={() => window.open('https://x.com/SolanaFeedHQ', '_blank')}
+              onClick={() => window.open('https://x.com/SolanaFeedHQ', '_blank', 'noopener,noreferrer')}
               className="cursor-pointer hover:opacity-80 transition-opacity"
               style={{ color: '#C9A84C' }}
             >
