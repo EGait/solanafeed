@@ -40,10 +40,17 @@ export default function FeaturedResearch() {
   }
 
   const arrowStyle = (disabled: boolean) => ({
-    borderColor: 'rgba(201,168,76,0.3)',
+    borderColor: 'rgba(201,168,76,0.6)',
+    backgroundColor: 'rgba(201,168,76,0.12)',
     color: '#C9A84C',
     opacity: disabled ? 0.3 : 1,
   })
+
+  const chevron = (d: string) => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  )
 
   return (
     <div className="px-6 py-12 border-b" style={{ borderColor: 'rgba(201,168,76,0.2)' }}>
@@ -65,19 +72,19 @@ export default function FeaturedResearch() {
               onClick={() => scrollByPage(-1)}
               disabled={atStart}
               aria-label="Previous articles"
-              className="w-8 h-8 rounded-full border flex items-center justify-center hover:opacity-80 transition-opacity disabled:cursor-default"
+              className="w-10 h-10 rounded-full border flex items-center justify-center hover:brightness-125 transition disabled:cursor-default"
               style={arrowStyle(atStart)}
             >
-              ←
+              {chevron('M15 18l-6-6 6-6')}
             </button>
             <button
               onClick={() => scrollByPage(1)}
               disabled={atEnd}
               aria-label="Next articles"
-              className="w-8 h-8 rounded-full border flex items-center justify-center hover:opacity-80 transition-opacity disabled:cursor-default"
+              className="w-10 h-10 rounded-full border flex items-center justify-center hover:brightness-125 transition disabled:cursor-default"
               style={arrowStyle(atEnd)}
             >
-              →
+              {chevron('M9 18l6-6-6-6')}
             </button>
           </div>
         </div>
