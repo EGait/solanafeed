@@ -43,8 +43,8 @@ Problem: on a Solana Seeker in Chrome, the old "Mobile Wallet Adapter" option sh
 - Keep Phantom, Solflare, Coinbase adapters. Do not remove them.
 - Draft: handoff/wallet/WalletProvider.tsx. Destination: app/components/WalletProvider.tsx.
 - Install: npm install @solana-mobile/wallet-standard-mobile @solana-mobile/seeker-connect-wallet-standard @wallet-standard/app @wallet-standard/features
-- Seeker Connect needs env NEXT_PUBLIC_SEEKER_RELAY_DOMAIN. E gets it from the Seeker Connect quickstart
-  on docs.solanamobile.com after agreeing to Solana Mobile's relay terms. If unset, code skips it. Do not guess it.
+- Seeker Connect relay domain is the SEEKER_RELAY_DOMAIN constant in app/lib/config.ts. Do not change it
+  without E confirming the new value.
 - Registration must run in the browser only. WalletProviderWrapper already loads this with ssr:false.
 - Needs a test on a real Seeker. Tell E what to check.
 
