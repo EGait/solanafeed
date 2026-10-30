@@ -1,5 +1,6 @@
 'use client'
 
+import { useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ownArticles } from '../data/ownArticles'
 
@@ -7,10 +8,42 @@ const MAX_CARDS = 8
 
 export default function FeaturedResearch() {
   const router = useRouter()
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
+  const [atStart, setAtStart] = useState(true)
+  const [atEnd, setAtEnd] = useState(false)
 
   const featured = [...ownArticles]
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, MAX_CARDS)
+
+  // Track which card is first in view, and whether we can scroll further.
+  const onScroll = () => {
+    const el = trackRef.current
+    if (!el) return
+    const card = el.firstElementChild as HTMLElement | null
+    const step = card ? card.offsetWidth + 20 : el.clientWidth
+    setActive(Math.min(featured.length - 1, Math.round(el.scrollLeft / step)))
+    setAtStart(el.scrollLeft <= 4)
+    setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4)
+  }
+
+  const scrollByPage = (dir: 1 | -1) => {
+    const el = trackRef.current
+    if (el) el.scrollBy({ left: dir * el.clientWidth, behavior: 'smooth' })
+  }
+
+  const scrollToCard = (i: number) => {
+    const el = trackRef.current
+    const card = el?.children[i] as HTMLElement | undefined
+    if (el && card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: 'smooth' })
+  }
+
+  const arrowStyle = (disabled: boolean) => ({
+    borderColor: 'rgba(201,168,76,0.3)',
+    color: '#C9A84C',
+    opacity: disabled ? 0.3 : 1,
+  })
 
   return (
     <div className="px-6 py-12 border-b" style={{ borderColor: 'rgba(201,168,76,0.2)' }}>
@@ -25,14 +58,41 @@ export default function FeaturedResearch() {
           >
             Written in-house by SolanaFeed
           </div>
+
+          {/* Arrows on tablet and desktop. Phones swipe. */}
+          <div className="hidden md:flex items-center gap-2 ml-auto">
+            <button
+              onClick={() => scrollByPage(-1)}
+              disabled={atStart}
+              aria-label="Previous articles"
+              className="w-8 h-8 rounded-full border flex items-center justify-center hover:opacity-80 transition-opacity disabled:cursor-default"
+              style={arrowStyle(atStart)}
+            >
+              ←
+            </button>
+            <button
+              onClick={() => scrollByPage(1)}
+              disabled={atEnd}
+              aria-label="Next articles"
+              className="w-8 h-8 rounded-full border flex items-center justify-center hover:opacity-80 transition-opacity disabled:cursor-default"
+              style={arrowStyle(atEnd)}
+            >
+              →
+            </button>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div
+          ref={trackRef}
+          onScroll={onScroll}
+          className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-1 [&::-webkit-scrollbar]:hidden"
+          style={{ scrollbarWidth: 'none' }}
+        >
           {featured.map((a) => (
             <div
               key={a.link}
               onClick={() => router.push(a.link)}
-              className="cursor-pointer rounded-lg overflow-hidden border transition-colors group"
+              className="shrink-0 basis-[85%] md:basis-[calc((100%-20px)/2)] lg:basis-[calc((100%-60px)/4)] snap-start cursor-pointer rounded-lg overflow-hidden border transition-colors group"
               style={{ borderColor: 'rgba(201,168,76,0.2)', backgroundColor: 'rgba(201,168,76,0.04)' }}
             >
               <img
@@ -63,6 +123,21 @@ export default function FeaturedResearch() {
                 </div>
               </div>
             </div>
+          ))}
+        </div>
+
+        <div className="flex justify-center gap-2 mt-5">
+          {featured.map((a, i) => (
+            <button
+              key={a.link}
+              onClick={() => scrollToCard(i)}
+              aria-label={`Go to article ${i + 1}`}
+              className="h-1.5 rounded-full transition-all"
+              style={{
+                width: i === active ? 18 : 6,
+                backgroundColor: i === active ? '#C9A84C' : 'rgba(201,168,76,0.25)',
+              }}
+            />
           ))}
         </div>
       </div>
