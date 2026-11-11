@@ -1,5 +1,13 @@
 export const ownArticles = [
   {
+  title: "A 24/7 Stock Market on Solana? Formation Just Told the SEC It Plans One.",
+  link: "/news/formation",
+  date: "2026-11-11",
+  summary: "Formation Securities notified the SEC that it plans to run a tokenized stock venue on Solana, built on Orca's technology and targeting early 2027. Galaxy, Exodus, and Forward Industries are the first names. We explain the SEC rule behind it, how permissioned trading pools would work, and what is still unknown.",
+  image: "/formation-deepdive.jpg",
+  own: true,
+},
+  {
   title: "The Binance Hack Is the Largest Ever. The Bigger Story Is What Happened Next.",
   link: "/news/binance-hack",
   date: "2026-10-30",
