@@ -3,7 +3,7 @@ export const ownArticles = [
   title: "What Is Scout Finance? An AI Research App for Any Ticker, Stock or Crypto",
   link: "/news/scout-finance",
   date: "2026-11-13",
-  summary: "Type $BONK, $JUP, $AAPL, $TSLA, or $PENGU and Scout AI answers questions about it, backed by live financial data. SCOUT also tracks Congress and fund trades, screens tokens for scams, and verifies crypto trades on Solana through Helius. We explain what it does and what we could not verify.",
+  summary: "Type $BONK, $JUP, $AAPL, $TSLA, or $PENGU and Scout AI answers questions about it, backed by live financial data. SCOUT also tracks Congress and fund trades, screens tokens for scams, and verifies crypto trades on Solana through Helius. We explain what it does and how it works on Solana.",
   image: "/scout-finance-deepdive.jpg",
   own: true,
 },

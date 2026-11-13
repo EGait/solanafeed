@@ -58,7 +58,7 @@ export default function ScoutFinanceArticle() {
 
         <div className="prose prose-invert max-w-none">
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Type <span style={{ color: 'var(--gold)' }}>$BONK</span>. Then $JUP, $AAPL, $TSLA, or $PENGU. <span style={{ color: 'var(--gold)' }}>Scout AI</span> answers questions about any of them, stock or crypto, in one chat. That is the headline feature of SCOUT, a mobile app from Scout Finance. It also tracks Congress trades, checks tokens for scams, and verifies crypto trades on Solana. Here is what it does, what is Solana-native about it, and what we could not check.
+            Type <span style={{ color: 'var(--gold)' }}>$BONK</span>. Then $JUP, $AAPL, $TSLA, or $PENGU. <span style={{ color: 'var(--gold)' }}>Scout AI</span> answers questions about any of them, stock or crypto, in one chat. That is the headline feature of SCOUT, a mobile app from Scout Finance. It also tracks Congress trades, checks tokens for scams, and verifies crypto trades on Solana. Here is what it does, and what is Solana-native about it.
           </p>
 
           {shot(
@@ -174,26 +174,6 @@ export default function ScoutFinanceArticle() {
             'SCOUT crypto features: verified on-chain trades, crypto AI reports, portfolio tracking, non-custodial swaps',
             'SCOUT’s crypto features, as listed on its website.'
           )}
-
-          <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
-            A naming note
-          </h2>
-
-          <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            A different company used the name &quot;Scout Finance&quot; about ten years ago. It was a New York stock research app. It has nothing to do with this one. The SCOUT in this article is from Scout Finance, Corp. Its site is <span style={{ color: 'var(--gold)' }}>scoutfinance.io</span>.
-          </p>
-
-          <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
-            Known vs. unknown
-          </h2>
-
-          <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: 'var(--gold)' }}>Known:</span> SCOUT is live on iOS and Android with a free tier. Scout AI covers both stocks and crypto by ticker. Crypto trades are verified on Solana through Helius. The wallet is non-custodial.
-          </p>
-
-          <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            <span className="text-gray-200">Unknown:</span> We found no public funding, user numbers, or independent reviews yet. The features above come from SCOUT&apos;s own website and app listings. How accurate the AI answers are is still to be tested by users. Judge each report on its own merits.
-          </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
             As with any app that asks for a wallet connection, check that you are on the real domain. Read what you are approving before you sign.
