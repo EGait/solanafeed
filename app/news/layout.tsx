@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Top Solana Projects — SolanaFeed',
-  description: 'Discover the best projects building on Solana — DeFi, NFTs, staking, and more.',
+  title: 'Solana News and Research — SolanaFeed',
+  description: 'Solana news and SolanaFeed research: upgrades, tokenized stocks, stablecoins, and the apps building on Solana.',
 }
 
-export default function ProjectsLayout({ children }: { children: React.ReactNode }) {
+export default function NewsLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>
 }
