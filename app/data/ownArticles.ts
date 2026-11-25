@@ -3,7 +3,7 @@ export const ownArticles = [
   title: "The Solana Foundation Now Backs CoinGecko. Here Is What Changes, and What Does Not.",
   link: "/news/coingecko",
   date: "2026-11-25",
-  summary: "The Solana Foundation says it now holds a majority stake in CoinGecko, the crypto price site with about 18 million registered users and 180,000 apps on its API. The price was not disclosed. We explain what CoinGecko says stays the same, the trading and RWA plans, and the neutrality questions.",
+  summary: "CoinGecko, the crypto price site with about 18 million registered users and 180,000 apps on its API, is now backed by the Solana Foundation. The size and price of the deal were not disclosed. We explain what CoinGecko says stays the same, the trading and RWA plans, and the neutrality questions.",
   image: "/coingecko-deepdive.jpg",
   own: true,
 },

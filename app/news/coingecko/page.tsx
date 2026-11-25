@@ -9,8 +9,8 @@ export default function CoinGeckoArticle() {
 
   const metrics = [
     { label: 'Announced', value: 'November 17, 2026' },
-    { label: 'Buyer', value: 'Solana Foundation' },
-    { label: 'Stake', value: 'Majority, per the Foundation' },
+        { label: 'Backer', value: 'Solana Foundation' },
+    { label: 'Stake Size', value: 'Not disclosed' },
     { label: 'Price', value: 'Not disclosed' },
     { label: 'Registered Users', value: 'About 18 million' },
     { label: 'Apps Using Its API', value: 'About 180,000' },
@@ -44,7 +44,7 @@ export default function CoinGeckoArticle() {
 
         <div className="prose prose-invert max-w-none">
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            On November 17, the <span style={{ color: 'var(--gold)' }}>Solana Foundation</span> said it had taken a majority stake in <span style={{ color: 'var(--gold)' }}>CoinGecko</span>. CoinGecko is one of the most used crypto price sites in the world. Millions of people check it every day, and thousands of apps pull their prices from it. The price of the deal was not disclosed. CoinGecko says its site, app, and data will keep working as usual. Here is what was announced, why it matters, and the questions it raises.
+            On November 17, the <span style={{ color: 'var(--gold)' }}>Solana Foundation</span> is now backing <span style={{ color: 'var(--gold)' }}>CoinGecko</span>. CoinGecko is one of the most used crypto price sites in the world. Millions of people check it every day, and thousands of apps pull their prices from it. The size and price of the deal were not disclosed. CoinGecko says its site, app, and data will keep working as usual. Here is what was announced, why it matters, and the questions it raises.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -82,11 +82,11 @@ export default function CoinGeckoArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            The Solana Foundation is a nonprofit that supports the Solana network. Vibhu Norby, a product lead at the Foundation, said on X that it now holds a majority stake in CoinGecko. Several news outlets reported the same.
+            The Solana Foundation is a nonprofit that supports the Solana network. CoinGecko announced that it is entering its next phase of growth &quot;backed by Solana Foundation.&quot; The Foundation shared the news the same day.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            CoinGecko&apos;s own post used softer words. It said the company is entering its next phase of growth &quot;backed by Solana Foundation.&quot; It did not use the word majority. It did not give a stake size or a price. Some outlets pointed out this gap. Until the terms are public, we do not know exactly how much control the Foundation has.
+            Neither side gave a stake size or a price. Until the terms are public, we do not know exactly how much control the Foundation has.
           </p>
 
           <h2 className="text-lg font-medium text-gray-200 mb-3 mt-8">
@@ -122,7 +122,7 @@ export default function CoinGeckoArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            CoinGecko covers every major chain, not just Solana. Many people trust it because it is seen as neutral. Now a group tied to one chain owns a big part of it. Some observers are asking whether that could affect rankings, listings, or which trading routes the app shows first.
+            CoinGecko covers every major chain, not just Solana. Many people trust it because it is seen as neutral. Now a group tied to one chain is backing it. Some observers are asking whether that could affect rankings, listings, or which trading routes the app shows first.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
@@ -146,7 +146,7 @@ export default function CoinGeckoArticle() {
           </h2>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            <span style={{ color: 'var(--gold)' }}>Known:</span> The Solana Foundation now backs CoinGecko and says its stake is a majority. CoinGecko says its site, app, and API keep running as usual. It plans more on-chain and RWA data and is exploring trading.
+            <span style={{ color: 'var(--gold)' }}>Known:</span> The Solana Foundation now backs CoinGecko. CoinGecko says its site, app, and API keep running as usual. It plans more on-chain and RWA data and is exploring trading.
           </p>
 
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
