@@ -19,6 +19,7 @@ export default function Navbar() {
           <div className="hidden lg:flex gap-6">
             <a href="/" className="text-sm text-gray-500 hover:text-yellow-400 transition-colors">Home</a>
             <a href="/projects" className="text-sm text-gray-500 hover:text-yellow-400 transition-colors">Projects</a>
+            <a href="/discovery" className="text-sm text-gray-500 hover:text-yellow-400 transition-colors whitespace-nowrap">Discovery</a>
             <a href="/lsts" className="text-sm text-gray-500 hover:text-yellow-400 transition-colors">LSTs</a>
             <a href="/stablecoins" className="text-sm text-gray-500 hover:text-yellow-400 transition-colors">Stablecoins</a>
             <a href="/rwas" className="text-sm text-gray-500 hover:text-yellow-400 transition-colors">RWAs</a>
@@ -48,6 +49,7 @@ export default function Navbar() {
           <div className="lg:hidden border-t px-6 py-4 flex flex-col gap-4" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
             <a href="/" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">Home</a>
             <a href="/projects" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">Projects</a>
+            <a href="/discovery" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">Startup Discovery</a>
             <a href="/lsts" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">LSTs</a>
             <a href="/stablecoins" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">Stablecoins</a>
             <a href="/rwas" onClick={() => setMenuOpen(false)} className="text-sm text-gray-400 hover:text-yellow-400 transition-colors">RWAs</a>
