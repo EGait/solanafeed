@@ -27,21 +27,21 @@ export default function Hero() {
       </p>
       <div className="flex flex-wrap gap-2 justify-center">
         <button
-          onClick={() => router.push('/projects')}
-          className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg font-medium hover:opacity-90 transition-opacity"
-          style={{ backgroundColor: 'var(--gold)', color: 'var(--bg)' }}
-        >
-          Projects
-        </button>
-        <button
           onClick={() => router.push('/discovery')}
-          className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg hover:opacity-80 transition-opacity border flex items-center gap-2"
-          style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
+          className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg font-medium hover:opacity-90 transition-opacity border flex items-center gap-2"
+          style={{ backgroundColor: 'var(--gold)', borderColor: 'var(--gold)', color: 'var(--bg)' }}
         >
           Startup Discovery
-          <span className="text-[10px] px-1.5 py-0.5 rounded font-medium" style={{ backgroundColor: 'var(--gold)', color: 'var(--bg)' }}>
+          <span className="text-[10px] px-1.5 py-0.5 rounded font-medium" style={{ backgroundColor: 'var(--bg)', color: 'var(--gold)' }}>
             NEW
           </span>
+        </button>
+        <button
+          onClick={() => router.push('/projects')}
+          className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg hover:opacity-80 transition-opacity border"
+          style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
+        >
+          Projects
         </button>
         <button
           onClick={() => router.push('/news')}
@@ -51,39 +51,11 @@ export default function Hero() {
           News
         </button>
         <button
-          onClick={() => router.push('/lsts')}
-          className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg hover:opacity-80 transition-opacity border"
-          style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
-        >
-          LSTs
-        </button>
-        <button
-          onClick={() => router.push('/stablecoins')}
-          className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg hover:opacity-80 transition-opacity border"
-          style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
-        >
-          Stablecoins
-        </button>
-        <button
-          onClick={() => router.push('/rwas')}
-          className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg hover:opacity-80 transition-opacity border"
-          style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
-        >
-          RWAs
-        </button>
-        <button
           onClick={() => router.push('/swap')}
           className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg hover:opacity-80 transition-opacity border"
           style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
         >
           Swap
-        </button>
-        <button
-          onClick={() => router.push('/learn')}
-          className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg hover:opacity-80 transition-opacity border"
-          style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
-        >
-          Learn
         </button>
       </div>
 
