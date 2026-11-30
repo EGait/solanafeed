@@ -34,6 +34,16 @@ export default function Hero() {
           Projects
         </button>
         <button
+          onClick={() => router.push('/discovery')}
+          className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg hover:opacity-80 transition-opacity border flex items-center gap-2"
+          style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
+        >
+          Startup Discovery
+          <span className="text-[10px] px-1.5 py-0.5 rounded font-medium" style={{ backgroundColor: 'var(--gold)', color: 'var(--bg)' }}>
+            NEW
+          </span>
+        </button>
+        <button
           onClick={() => router.push('/news')}
           className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg hover:opacity-80 transition-opacity border"
           style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
