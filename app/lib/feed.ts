@@ -14,6 +14,8 @@ import { tokenizedStocks } from "../data/rwas";
 import { guides } from "../data/guides";
 import { fetchTopVolumePools } from "./geckoterminal";
 import { tokensGet } from "./tokens";
+import { getRotation, headline } from "./rotation";
+import { quadrantOf } from "./rotation-math";
 // ──────────────────────────────────────────────────────────────────────────────
 
 const NEWS_ITEMS = 15;
@@ -178,15 +180,41 @@ async function newsSection(baseUrl: string): Promise<string> {
   return section("Latest News (most recent first)", lines, "(Full feed at /news)");
 }
 
+// ── Sector rotation section (CoinGecko API, same 24h cache as /rotation) ──────
+async function rotationSection(): Promise<string> {
+  try {
+    const r = await getRotation();
+    if ("error" in r) return "";
+    const week = r.weeks[r.weeks.length - 1];
+    const q = r.quadrant[r.quadrant.length - 1];
+    const signed = (n: number) => `${n >= 0 ? "+" : ""}${n.toFixed(1)}`;
+    const rows = [...r.rows].sort((a, b) => b.shareNow - a.shareNow);
+    const lines = [
+      `Week ending ${week.end}. ${headline(r)}`,
+      ...rows.map((row) => {
+        const p = q?.points[row.id];
+        return `${row.name}: ${(row.shareNow * 100).toFixed(1)}% share, ${signed(row.change1w)} pts in 1 week, ${signed(
+          row.change4w
+        )} pts in 4 weeks${p ? `, quadrant ${quadrantOf(p)}` : ""}`;
+      }),
+      "Share = sector market cap / total of these 7 sectors (SOL and stablecoins excluded). Top 15 Solana-native coins per sector; tokenized stocks count only their Solana part.",
+    ];
+    return section("Solana Sector Rotation (CoinGecko API data, weekly)", lines, "(Charts and method at /rotation)");
+  } catch {
+    return "";
+  }
+}
+
 export async function getFeedContext(baseUrl: string): Promise<string> {
   if (cache && Date.now() - cache.at < CACHE_MS) return cache.text;
 
-  const [news, liveVolume, registry] = await Promise.all([
+  const [news, liveVolume, registry, rotation] = await Promise.all([
     newsSection(baseUrl),
     tokenVolumeSection(),
     registrySection(),
+    rotationSection(),
   ]);
-  const text = [news, liveVolume, registry, STATIC_SECTIONS].filter(Boolean).join("\n");
+  const text = [news, liveVolume, registry, rotation, STATIC_SECTIONS].filter(Boolean).join("\n");
 
   cache = { at: Date.now(), text };
   return text;
