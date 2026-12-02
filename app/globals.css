@@ -33,6 +33,12 @@
   color-scheme: dark;
 }
 
+/* Logo swap: dark tile in dark mode, transparent dark-gold mark (icon-light.png) in light mode.
+   Uses the same data-theme the layout sets before paint, so there is no flicker. */
+.logo-light { display: none; }
+:root[data-theme="light"] .logo-dark { display: none; }
+:root[data-theme="light"] .logo-light { display: block; }
+
 :root[data-theme="light"] {
   --bg: #f7f5ef;
   --fg: #16161d;

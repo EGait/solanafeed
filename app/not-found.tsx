@@ -11,7 +11,12 @@ export default function NotFound() {
         <img
           src="/icon.png"
           alt="SolanaFeed"
-          className="w-16 h-16 mx-auto mb-6 object-contain opacity-50"
+          className="logo-dark w-16 h-16 mx-auto mb-6 object-contain opacity-50"
+        />
+        <img
+          src="/icon-light.png"
+          alt="SolanaFeed"
+          className="logo-light w-16 h-16 mx-auto mb-6 object-contain opacity-50"
         />
         <div className="text-6xl font-medium mb-4" style={{ color: 'var(--gold)' }}>
           404

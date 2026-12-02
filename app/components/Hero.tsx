@@ -11,7 +11,12 @@ export default function Hero() {
       <img
         src="/icon.png"
         alt="SolanaFeed"
-        className="w-14 h-14 md:w-16 md:h-16 mx-auto mb-3 object-contain"
+        className="logo-dark w-14 h-14 md:w-16 md:h-16 mx-auto mb-3 object-contain"
+      />
+      <img
+        src="/icon-light.png"
+        alt="SolanaFeed"
+        className="logo-light w-14 h-14 md:w-16 md:h-16 mx-auto mb-3 object-contain"
       />
       <div className="inline-block text-xs md:text-sm px-3 py-1 rounded-full mb-4 border" style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)', borderColor: 'rgba(var(--gold-rgb),0.3)', color: 'var(--gold)' }}>
         Your Solana universe,  all in one place

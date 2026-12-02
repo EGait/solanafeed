@@ -39,7 +39,8 @@ export default function Navbar() {
       <nav className="fixed top-0 left-0 right-0 z-50 border-b bg-[var(--bg)]/95 backdrop-blur-sm" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
         <div className="flex items-center justify-between px-6 py-4">
           <a href="/" className="flex items-center gap-2">
-            <img src="/icon.png" alt="SolanaFeed" className="h-8 w-8 object-contain" />
+            <img src="/icon.png" alt="SolanaFeed" className="logo-dark h-8 w-8 object-contain" />
+            <img src="/icon-light.png" alt="SolanaFeed" className="logo-light h-8 w-8 object-contain" />
             <span className="text-xl font-medium" style={{ color: 'var(--gold)' }}>SolanaFeed</span>
           </a>
 

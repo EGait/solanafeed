@@ -27,9 +27,18 @@ export default async function RotationHome() {
               Weekly
             </span>
           </div>
-          <a href="/rotation" className="text-sm hover:opacity-80 transition-opacity" style={{ color: 'var(--gold)' }}>
-            Full map →
-          </a>
+          <div className="flex items-center gap-4">
+            <a
+              href="/rotation#wallet"
+              className="text-sm px-3 py-1.5 rounded-lg font-medium hover:opacity-90 transition-opacity"
+              style={{ backgroundColor: 'var(--gold)', color: 'var(--bg)' }}
+            >
+              Compare your wallet
+            </a>
+            <a href="/rotation" className="text-sm hover:opacity-80 transition-opacity" style={{ color: 'var(--gold)' }}>
+              Full map →
+            </a>
+          </div>
         </div>
         <p className="text-lg md:text-xl font-medium mt-3 mb-5">{headline(res)}</p>
         <div className="grid lg:grid-cols-2 gap-4">
