@@ -1,0 +1,809 @@
+{
+  "builtAt": "2026-12-02T16:38:36.727Z",
+  "topN": 15,
+  "sectors": [
+    {
+      "id": "meme",
+      "name": "Meme",
+      "categories": [
+        "solana-meme-coins"
+      ],
+      "coins": [
+        {
+          "id": "pudgy-penguins",
+          "symbol": "PENGU",
+          "name": "Pudgy Penguins",
+          "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+          "solanaShare": 1
+        },
+        {
+          "id": "official-trump",
+          "symbol": "TRUMP",
+          "name": "Official Trump",
+          "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+          "solanaShare": 1
+        },
+        {
+          "id": "bonk",
+          "symbol": "BONK",
+          "name": "Bonk",
+          "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+          "solanaShare": 1
+        },
+        {
+          "id": "dogwifcoin",
+          "symbol": "WIF",
+          "name": "dogwifhat",
+          "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+          "solanaShare": 1
+        },
+        {
+          "id": "useless-3",
+          "symbol": "USELESS",
+          "name": "Useless Coin",
+          "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+          "solanaShare": 1
+        },
+        {
+          "id": "fartcoin",
+          "symbol": "FARTCOIN",
+          "name": "Fartcoin",
+          "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+          "solanaShare": 1
+        },
+        {
+          "id": "comedian",
+          "symbol": "BAN",
+          "name": "Comedian",
+          "mint": "9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump",
+          "solanaShare": 1
+        },
+        {
+          "id": "melania-meme",
+          "symbol": "MELANIA",
+          "name": "Melania Meme",
+          "mint": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+          "solanaShare": 1
+        },
+        {
+          "id": "book-of-meme",
+          "symbol": "BOME",
+          "name": "BOOK OF MEME",
+          "mint": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+          "solanaShare": 1
+        },
+        {
+          "id": "moo-deng",
+          "symbol": "MOODENG",
+          "name": "Moo Deng",
+          "mint": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+          "solanaShare": 1
+        },
+        {
+          "id": "peanut-the-squirrel",
+          "symbol": "PNUT",
+          "name": "Peanut the Squirrel",
+          "mint": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+          "solanaShare": 1
+        },
+        {
+          "id": "popcat",
+          "symbol": "POPCAT",
+          "name": "Popcat",
+          "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+          "solanaShare": 1
+        },
+        {
+          "id": "cat-in-a-dogs-world",
+          "symbol": "MEW",
+          "name": "cat in a dogs world",
+          "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+          "solanaShare": 1
+        },
+        {
+          "id": "troll-2",
+          "symbol": "TROLL",
+          "name": "TROLL",
+          "mint": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
+          "solanaShare": 1
+        },
+        {
+          "id": "neet",
+          "symbol": "NEET",
+          "name": "Not in Employment, Education, or Training",
+          "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
+          "solanaShare": 1
+        }
+      ]
+    },
+    {
+      "id": "liquid-staking",
+      "name": "Liquid staking",
+      "categories": [
+        "liquid-staking-tokens"
+      ],
+      "coins": [
+        {
+          "id": "jito-staked-sol",
+          "symbol": "JITOSOL",
+          "name": "Jito Staked SOL",
+          "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+          "solanaShare": 1
+        },
+        {
+          "id": "binance-staked-sol",
+          "symbol": "BNSOL",
+          "name": "Binance Staked SOL",
+          "mint": "BNso1VUJnh4zcfpZa6986Ea66P6TCp59hvtNJ8b1X85",
+          "solanaShare": 1
+        },
+        {
+          "id": "hastra-prime",
+          "symbol": "PRIME",
+          "name": "Hastra PRIME",
+          "mint": "3b8X44fLF9ooXaUm3hhSgjpmVs6rZZ3pPoGnGahc3Uu7",
+          "solanaShare": 1
+        },
+        {
+          "id": "jupiter-staked-sol",
+          "symbol": "JUPSOL",
+          "name": "Jupiter Staked SOL",
+          "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+          "solanaShare": 1
+        },
+        {
+          "id": "drift-staked-sol",
+          "symbol": "DSOL",
+          "name": "Drift Staked SOL",
+          "mint": "Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ",
+          "solanaShare": 1
+        },
+        {
+          "id": "dfdv-staked-sol",
+          "symbol": "DFDVSOL",
+          "name": "DFDV Staked SOL",
+          "mint": "sctmB7GPi5L2Q5G9tUSzXvhZ4YiDMEGcRov9KfArQpx",
+          "solanaShare": 1
+        },
+        {
+          "id": "msol",
+          "symbol": "MSOL",
+          "name": "Marinade Staked SOL",
+          "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+          "solanaShare": 1
+        },
+        {
+          "id": "socean-staked-sol",
+          "symbol": "INF",
+          "name": "Sanctum Infinity",
+          "mint": "5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm",
+          "solanaShare": 1
+        },
+        {
+          "id": "phantom-staked-sol",
+          "symbol": "PSOL",
+          "name": "Phantom Staked SOL",
+          "mint": "pSo1f9nQXWgXibFtKf7NWYxb5enAM4qfP6UJSiXRQfL",
+          "solanaShare": 1
+        },
+        {
+          "id": "the-vault-staked-sol",
+          "symbol": "VSOL",
+          "name": "The Vault Staked SOL",
+          "mint": "vSoLxydx6akxyMD9XEcPvGYNGq6Nn66oqVb3UkGkei7",
+          "solanaShare": 1
+        },
+        {
+          "id": "jpool",
+          "symbol": "JSOL",
+          "name": "JPool Staked SOL",
+          "mint": "7Q2afV64in6N6SeZsAAB81TJzwDoD6zpqmHkzi9Dcavn",
+          "solanaShare": 1
+        },
+        {
+          "id": "bybit-staked-sol",
+          "symbol": "BBSOL",
+          "name": "Bybit Staked SOL",
+          "mint": "Bybit2vBJGhPF52GBdNaQfUJ6ZpThSgHBobjWZpLPb4B",
+          "solanaShare": 1
+        },
+        {
+          "id": "blazestake-staked-sol",
+          "symbol": "BSOL",
+          "name": "BlazeStake Staked SOL",
+          "mint": "bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1",
+          "solanaShare": 1
+        },
+        {
+          "id": "gate-staked-sol",
+          "symbol": "GTSOL",
+          "name": "Gate Staked SOL",
+          "mint": "gateMurAxe4YFoUR6J63gXGKtkbTfdkMdLjZrCmThFP",
+          "solanaShare": 1
+        },
+        {
+          "id": "helius-staked-sol",
+          "symbol": "HSOL",
+          "name": "Helius Staked SOL",
+          "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+          "solanaShare": 1
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "name": "DeFi",
+      "categories": [
+        "decentralized-finance-defi",
+        "decentralized-exchange",
+        "lending-borrowing",
+        "decentralized-perpetuals"
+      ],
+      "coins": [
+        {
+          "id": "pump-fun",
+          "symbol": "PUMP",
+          "name": "Pump.fun",
+          "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+          "solanaShare": 1
+        },
+        {
+          "id": "jupiter-exchange-solana",
+          "symbol": "JUP",
+          "name": "Jupiter",
+          "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "solanaShare": 1
+        },
+        {
+          "id": "jupiter-perpetuals-liquidity-provider-token",
+          "symbol": "JLP",
+          "name": "Jupiter Perpetuals Liquidity Provider Token",
+          "mint": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
+          "solanaShare": 1
+        },
+        {
+          "id": "pyth-network",
+          "symbol": "PYTH",
+          "name": "Pyth Network",
+          "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+          "solanaShare": 1
+        },
+        {
+          "id": "raydium",
+          "symbol": "RAY",
+          "name": "Raydium",
+          "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+          "solanaShare": 1
+        },
+        {
+          "id": "zebec-network",
+          "symbol": "ZBCN",
+          "name": "Zebec Network",
+          "mint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+          "solanaShare": 1
+        },
+        {
+          "id": "kamino",
+          "symbol": "KMNO",
+          "name": "Kamino",
+          "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+          "solanaShare": 1
+        },
+        {
+          "id": "jito-governance-token",
+          "symbol": "JTO",
+          "name": "Jito",
+          "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+          "solanaShare": 1
+        },
+        {
+          "id": "hastra-auto",
+          "symbol": "AUTO",
+          "name": "Hastra AUTO",
+          "mint": "GNE6oDS6jHrfaV3GQVVCCp37fDnT7PiPuewMKBj2bqNm",
+          "solanaShare": 1
+        },
+        {
+          "id": "meteora",
+          "symbol": "MET",
+          "name": "Meteora",
+          "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+          "solanaShare": 1
+        },
+        {
+          "id": "orca",
+          "symbol": "ORCA",
+          "name": "Orca",
+          "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+          "solanaShare": 1
+        },
+        {
+          "id": "ore",
+          "symbol": "ORE",
+          "name": "ORE",
+          "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+          "solanaShare": 1
+        },
+        {
+          "id": "mango-markets",
+          "symbol": "MNGO",
+          "name": "Mango",
+          "mint": "MangoCzJ36AjZyKwVj3VnYU4GTonjfVEnJmvvWaxLac",
+          "solanaShare": 1
+        },
+        {
+          "id": "sanctum-2",
+          "symbol": "SANC",
+          "name": "Sanctum",
+          "mint": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu",
+          "solanaShare": 1
+        },
+        {
+          "id": "solstice",
+          "symbol": "SLX",
+          "name": "Solstice",
+          "mint": "SLXdx4BUt2v9uJQNzWqSfzTJ9UKLUDsvxHFMEEdrfgq",
+          "solanaShare": 1
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI and agents",
+      "categories": [
+        "artificial-intelligence",
+        "ai-agents"
+      ],
+      "coins": [
+        {
+          "id": "grass",
+          "symbol": "GRASS",
+          "name": "Grass",
+          "mint": "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
+          "solanaShare": 1
+        },
+        {
+          "id": "io",
+          "symbol": "IO",
+          "name": "io.net",
+          "mint": "BZLbGTNCSFfoth2GYDtwr7e4imWzpR5jqcUuGEwr646K",
+          "solanaShare": 1
+        },
+        {
+          "id": "nosana",
+          "symbol": "NOS",
+          "name": "Nosana",
+          "mint": "nosXBVoaCTtYdLvKY6Csb4AC8JCdQKKAaWYtx2ZMoo7",
+          "solanaShare": 1
+        },
+        {
+          "id": "alchemist-ai",
+          "symbol": "ALCH",
+          "name": "Alchemist AI",
+          "mint": "HNg5PYJmtqcmzXrv6S9zP1CDKk5BgDuyFBxbvNApump",
+          "solanaShare": 1
+        },
+        {
+          "id": "ai-rig-complex",
+          "symbol": "ARC",
+          "name": "AI Rig Complex",
+          "mint": "61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump",
+          "solanaShare": 1
+        },
+        {
+          "id": "pippin",
+          "symbol": "PIPPIN",
+          "name": "pippin",
+          "mint": "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
+          "solanaShare": 1
+        },
+        {
+          "id": "claudia-2",
+          "symbol": "CLAUDIA",
+          "name": "Claudia",
+          "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+          "solanaShare": 1
+        },
+        {
+          "id": "perle",
+          "symbol": "PRL",
+          "name": "Perle",
+          "mint": "PERLEQKUNUp1dgFZ8EvyXHdN9d6ZQqfGxALDvfs6pDs",
+          "solanaShare": 1
+        },
+        {
+          "id": "kled-ai",
+          "symbol": "KLED",
+          "name": "Kled AI",
+          "mint": "1zJX5gRnjLgmTpq5sVwkq69mNDQkCemqoasyjaPW6jm",
+          "solanaShare": 1
+        },
+        {
+          "id": "griffain",
+          "symbol": "GRIFFAIN",
+          "name": "GRIFFAIN",
+          "mint": "KENJSUYLASHUMfHyy5o4Hp2FdNqZg1AsUPhfH2kYvEP",
+          "solanaShare": 1
+        },
+        {
+          "id": "natix-network",
+          "symbol": "NATIX",
+          "name": "NATIX Network",
+          "mint": "FRySi8LPkuByB7VPSCCggxpewFUeeJiwEGRKKuhwpKcX",
+          "solanaShare": 1
+        },
+        {
+          "id": "swarms",
+          "symbol": "SWARMS",
+          "name": "Swarms",
+          "mint": "74SBV4zDXxTRgv1pEMoECskKBkZHc2yGPnc7GYVepump",
+          "solanaShare": 1
+        },
+        {
+          "id": "ava-ai",
+          "symbol": "AVA",
+          "name": "Ava AI",
+          "mint": "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump",
+          "solanaShare": 1
+        },
+        {
+          "id": "o-intelligence-coin",
+          "symbol": "OI",
+          "name": "O Intelligence Coin",
+          "mint": "AKzAhPPLMH5NG35kGbgkwtrTLeGyVrfCtApjnvqAATcm",
+          "solanaShare": 1
+        },
+        {
+          "id": "clawpump-tech",
+          "symbol": "CLAW",
+          "name": "clawpump.tech",
+          "mint": "739dnZEG4yaBWFsY8L8ZwrfhGG6dhtCSercW8Umspump",
+          "solanaShare": 1
+        }
+      ]
+    },
+    {
+      "id": "depin",
+      "name": "DePIN",
+      "categories": [
+        "depin"
+      ],
+      "coins": [
+        {
+          "id": "helium",
+          "symbol": "HNT",
+          "name": "Helium",
+          "mint": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+          "solanaShare": 1
+        },
+        {
+          "id": "bless-2",
+          "symbol": "BLESS",
+          "name": "Bless",
+          "mint": "A1t2UviBYwyfYZDJyKY2W6Td8ritgsCriUDuNaAQN49S",
+          "solanaShare": 1
+        },
+        {
+          "id": "starpower",
+          "symbol": "STAR",
+          "name": "Starpower",
+          "mint": "STARqri3xhy6Pyv1EpgdjkPDVcs9FncKcaEP6527krs",
+          "solanaShare": 1
+        },
+        {
+          "id": "tina",
+          "symbol": "TINA",
+          "name": "TINA",
+          "mint": "BJUP7hZoN8GFunH3ucrdBjuphyz2Ryg1R8pt3D4tm6wZ",
+          "solanaShare": 1
+        },
+        {
+          "id": "roam-token",
+          "symbol": "ROAM",
+          "name": "ROAM Token",
+          "mint": "RoamA1USA8xjvpTJZ6RvvxyDRzNh6GCA1zVGKSiMVkn",
+          "solanaShare": 1
+        },
+        {
+          "id": "genesysgo-shadow",
+          "symbol": "SHDW",
+          "name": "Shadow Token",
+          "mint": "SHDWyBxihqiCj6YekG2GUr7wqKLeLAMK1gHZck9pL6y",
+          "solanaShare": 1
+        },
+        {
+          "id": "helium-mobile",
+          "symbol": "MOBILE",
+          "name": "Helium Mobile",
+          "mint": "mb1eu7TzEc71KxDpsmsKoucSSuuoGLv1drys1oP2jh6",
+          "solanaShare": 1
+        },
+        {
+          "id": "hivemapper",
+          "symbol": "HONEY",
+          "name": "Hivemapper",
+          "mint": "4vMsoUT2BWatFweudnQM1xedRLfJgJ7hswhcpz4xgBTy",
+          "solanaShare": 1
+        },
+        {
+          "id": "loopin-network",
+          "symbol": "LOOPIN",
+          "name": "LooPIN Network",
+          "mint": "CHX3FSxGYSJ2LHeQTcGp2oMAoBNngtJ73jsuamMUnZQx",
+          "solanaShare": 1
+        },
+        {
+          "id": "onocoy-token",
+          "symbol": "ONO",
+          "name": "Onocoy Token",
+          "mint": "onoyC1ZjHNtT2tShqvVSg5WEcQDbu5zht6sdU9Nwjrc",
+          "solanaShare": 1
+        },
+        {
+          "id": "wingbits",
+          "symbol": "WINGS",
+          "name": "Wingbits",
+          "mint": "WingsAYbfs4qnEgcw8jpSvetqp8XHM3GkKvow54WLcd",
+          "solanaShare": 1
+        },
+        {
+          "id": "375ai",
+          "symbol": "EAT",
+          "name": "375ai",
+          "mint": "375aiUqZERLrB9sHtsArKr4nuWCgBrtqibUDBMGeLvZC",
+          "solanaShare": 1
+        },
+        {
+          "id": "helium-iot",
+          "symbol": "IOT",
+          "name": "Helium IOT",
+          "mint": "iotEVVZLEywoTn1QdwNPddxPWszn3zFhEot3MfL9fns",
+          "solanaShare": 1
+        },
+        {
+          "id": "pipe-network",
+          "symbol": "PIPE",
+          "name": "Pipe Network",
+          "mint": "7s9MoSt7VV1J3jVNnw2AyocsQDBdCkPYz5apQDPKy9i5",
+          "solanaShare": 1
+        },
+        {
+          "id": "ar-io-network",
+          "symbol": "ARIO",
+          "name": "AR.IO Network",
+          "mint": "DcNnMuFxwhgV4WY1HVSaSEgr92bv2b1vUvEKiNxWqHdF",
+          "solanaShare": 1
+        }
+      ]
+    },
+    {
+      "id": "rwa",
+      "name": "RWA and tokenized stocks",
+      "categories": [
+        "real-world-assets-rwa",
+        "tokenized-stock"
+      ],
+      "coins": [
+        {
+          "id": "onyc",
+          "symbol": "ONYC",
+          "name": "OnRe Tokenized Reinsurance",
+          "mint": "5Y8NV33Vv7WbnLfq3zBcKSdYPrk7g2KoiQoe7M2tcxp5",
+          "solanaShare": 1
+        },
+        {
+          "id": "collector-crypt",
+          "symbol": "CARDS",
+          "name": "Collector Crypt",
+          "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+          "solanaShare": 1
+        },
+        {
+          "id": "nvidia-xstock",
+          "symbol": "NVDAX",
+          "name": "NVIDIA xStock",
+          "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+          "solanaShare": 0.5044
+        },
+        {
+          "id": "tesla-xstock",
+          "symbol": "TSLAX",
+          "name": "Tesla xStock",
+          "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "solanaShare": 0.8727
+        },
+        {
+          "id": "microstrategy-xstock",
+          "symbol": "MSTRX",
+          "name": "MicroStrategy xStock",
+          "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+          "solanaShare": 0.6177
+        },
+        {
+          "id": "spacex-xstocks",
+          "symbol": "SPCXX",
+          "name": "SpaceX xStock",
+          "mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
+          "solanaShare": 0.6291
+        },
+        {
+          "id": "circle-xstock",
+          "symbol": "CRCLX",
+          "name": "Circle xStock",
+          "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+          "solanaShare": 0.4789
+        },
+        {
+          "id": "alphabet-xstock",
+          "symbol": "GOOGLX",
+          "name": "Alphabet xStock",
+          "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+          "solanaShare": 0.5664
+        },
+        {
+          "id": "obligate-trade-finance-yield",
+          "symbol": "OTFY",
+          "name": "Obligate Trade Finance Yield",
+          "mint": "BwB3tNH92jKw6naNGDYDbDwRo8bvYxZVvZjRZRcoWR2h",
+          "solanaShare": 1
+        },
+        {
+          "id": "anthropic-xstock",
+          "symbol": "ANTX",
+          "name": "Anthropic xStock",
+          "mint": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
+          "solanaShare": 0.9321
+        },
+        {
+          "id": "openai-republic-pre-ipo",
+          "symbol": "PREOPAI",
+          "name": "OpenAI (Republic Pre-IPO)",
+          "mint": "8jo8yuaQj2t48rKKUy5V7txxVihDo1Ayb2HvuBwSisS3",
+          "solanaShare": 1
+        },
+        {
+          "id": "intel-xstock",
+          "symbol": "INTCX",
+          "name": "Intel xStock",
+          "mint": "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM",
+          "solanaShare": 0.5997
+        },
+        {
+          "id": "sandisk-corporation-xstock",
+          "symbol": "SNDKX",
+          "name": "Sandisk Corporation xStock",
+          "mint": "Xswbpc8UqU6e1j9QZEWCjBMjyvz4twqD7PCy6j2e7jj",
+          "solanaShare": 0.7741
+        },
+        {
+          "id": "spacex-backpack-securities",
+          "symbol": "SPCX",
+          "name": "SpaceX (Backpack Securities)",
+          "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+          "solanaShare": 0.9975
+        },
+        {
+          "id": "spacex-republic-pre-ipo",
+          "symbol": "PRESPCX",
+          "name": "SpaceX (Republic Pre-IPO)",
+          "mint": "4HtfQVWujUfTmZJbtDjSjdJPmqYyri4BpnipjqsD9HLS",
+          "solanaShare": 1
+        }
+      ]
+    },
+    {
+      "id": "gaming",
+      "name": "Gaming",
+      "categories": [
+        "gaming"
+      ],
+      "coins": [
+        {
+          "id": "infinity-gaming",
+          "symbol": "$INF8",
+          "name": "Infinity Gaming",
+          "mint": "J6MZ299GjaeEXMk7easK9NkpiRHKsmxnQDr2ZqiqVYUL",
+          "solanaShare": 1
+        },
+        {
+          "id": "metaplex",
+          "symbol": "MPLX",
+          "name": "Metaplex",
+          "mint": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
+          "solanaShare": 1
+        },
+        {
+          "id": "zylo-ecosystem",
+          "symbol": "ZYLO",
+          "name": "Zylo Ecosystem",
+          "mint": "HnGCbLLonRzNRAFHqv5AbvZ4FixMkUQztE2egh4sAmqZ",
+          "solanaShare": 1
+        },
+        {
+          "id": "stepn",
+          "symbol": "GMT",
+          "name": "GMT",
+          "mint": "7i5KKsX2weiTkry7jA4ZwSuXGhs5eJBEjY8vVxR4pfRx",
+          "solanaShare": 1
+        },
+        {
+          "id": "idlemine",
+          "symbol": "IDLE",
+          "name": "IdleMine",
+          "mint": "BjcRmwm8e25RgjkyaFE56fc7bxRgGPw96JUkXRJFEroT",
+          "solanaShare": 1
+        },
+        {
+          "id": "verse-world",
+          "symbol": "VERSE",
+          "name": "Verse World",
+          "mint": "vRseBFqTy9QLmmo5qGiwo74AVpdqqMTnxPqWoWMpump",
+          "solanaShare": 1
+        },
+        {
+          "id": "sonic-svm",
+          "symbol": "SONIC",
+          "name": "Sonic SVM",
+          "mint": "SonicxvLud67EceaEzCLRnMTBqzYUUYNr93DBkBdDES",
+          "solanaShare": 1
+        },
+        {
+          "id": "crypto-of-thrones",
+          "symbol": "COT",
+          "name": "Crypto of Thrones",
+          "mint": "5kqi4kDq56H9UfHq14jXtmy189zpyxaYdXCQ4qHvDtHW",
+          "solanaShare": 1
+        },
+        {
+          "id": "star-atlas",
+          "symbol": "ATLAS",
+          "name": "Star Atlas",
+          "mint": "ATLASXmbPQxBUYbxPsV97usA3fPQYEqzQBUHgiFCUsXx",
+          "solanaShare": 1
+        },
+        {
+          "id": "star-atlas-dao",
+          "symbol": "POLIS",
+          "name": "Star Atlas DAO",
+          "mint": "poLisWXnNRwC6oBu1vHiuKQzFjGL4XDSu4g9qjz9qVk",
+          "solanaShare": 1
+        },
+        {
+          "id": "exfil-fun",
+          "symbol": "EXFIL",
+          "name": "Exfil.fun",
+          "mint": "6FhVPctYg363pQbs4iSvqyHe2cJzfsvFD96gePy6pump",
+          "solanaShare": 1
+        },
+        {
+          "id": "aurory",
+          "symbol": "AURY",
+          "name": "Aurory",
+          "mint": "AURYydfxJib1ZkTir1Jn1J9ECYUtjb6rKQVmtYaixWPP",
+          "solanaShare": 1
+        },
+        {
+          "id": "teh-epik-duck",
+          "symbol": "EPIK",
+          "name": "TEH EPIK DUCK",
+          "mint": "3BgwJ8b7b9hHX4sgfZ2KJhv9496CoVfsMK2YePevsBRw",
+          "solanaShare": 1
+        },
+        {
+          "id": "solpump",
+          "symbol": "SOLPUMP",
+          "name": "SOLPUMP",
+          "mint": "3VW31dwix6k2EdzhDgZ2zB15J7FbHYQwAUqXgktRcJEX",
+          "solanaShare": 1
+        },
+        {
+          "id": "octo-gaming",
+          "symbol": "OTK",
+          "name": "Octokn",
+          "mint": "octo82drBEdm8CSDaEKBymVn86TBtgmPnDdmE64PTqJ",
+          "solanaShare": 1
+        }
+      ]
+    }
+  ]
+}
