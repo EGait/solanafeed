@@ -94,7 +94,7 @@ export default async function Image() {
 
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 'auto', fontSize: 20, color: MUTED }}>
           <div style={{ display: 'flex', color: GOLD }}>solanafeed.com/rotation</div>
-          <div style={{ display: 'flex' }}>Share of market cap, 13 weeks · 1w change in points · Data by CoinGecko API</div>
+          <div style={{ display: 'flex' }}>Share of market cap, 13 weeks · 1w change in points · Powered by CoinGecko API</div>
         </div>
       </div>
     ),

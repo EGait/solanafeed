@@ -8,6 +8,7 @@ import type { Metadata } from 'next'
 import RotationChart from '../../components/RotationChart'
 import QuadrantMap from '../../components/QuadrantMap'
 import { getRotation, headline, sectors } from '../../lib/rotation'
+import { CoinGeckoCredit } from '../../components/Attribution'
 
 export const metadata: Metadata = {
   title: 'Solana Sector Rotation | SolanaFeed',
@@ -51,7 +52,7 @@ export default async function EmbedRotation({ searchParams }: { searchParams: Se
         <a href="https://www.solanafeed.com/rotation" target="_blank" rel="noopener" style={{ color: 'var(--gold)' }}>
           SolanaFeed
         </a>{' '}
-        · Data by CoinGecko API
+        · <CoinGeckoCredit />
       </p>
     </main>
   )

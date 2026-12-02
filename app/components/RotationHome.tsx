@@ -3,6 +3,7 @@
 
 import RotationChart from './RotationChart'
 import QuadrantMap from './QuadrantMap'
+import { CoinGeckoCredit } from './Attribution'
 import { getRotation, headline, sectors } from '../lib/rotation'
 
 export default async function RotationHome() {
@@ -44,7 +45,9 @@ export default async function RotationHome() {
             </div>
           )}
         </div>
-        <p className="text-xs text-gray-600 mt-3">7 Solana sectors. Data by CoinGecko API.</p>
+        <p className="text-xs text-gray-600 mt-3">
+          7 Solana sectors. <CoinGeckoCredit />.
+        </p>
       </div>
     </section>
   )

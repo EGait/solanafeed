@@ -44,6 +44,7 @@ Seven Solana sectors (Meme, Liquid staking, DeFi, AI, DePIN, RWA and tokenized s
 - **Live DEX volume by sector.** 24h Solana DEX volume for the same coins, refreshed every 15 minutes.
 - **Share on X** with a share image drawn from live data, and **embeddable charts** (`/embed/rotation?chart=share|map&theme=dark|light`).
 - Also on the homepage, and the site's AI assistant can answer "what's rotating on Solana?" from the same data.
+- Every chart credits the data next to it, worded per the CoinGecko attribution guide (CoinGecko API for market caps, GeckoTerminal for DEX volume).
 
 ![Rotation map](docs/rotation/rotation-map.png)
 

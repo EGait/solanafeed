@@ -7,13 +7,13 @@ import type { Metadata } from 'next'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import RotationChart from '../components/RotationChart'
-import RwaHeatmap from '../components/RwaHeatmap'
 import QuadrantMap from '../components/QuadrantMap'
 import { quadrantOf } from '../lib/rotation-math'
 import { getSectorVolume } from '../lib/rotation-volume'
 import TimeAgo from '../components/TimeAgo'
 import ShareRotation from '../components/ShareRotation'
 import EmbedCode from '../components/EmbedCode'
+import { CoinGeckoCredit, GeckoTerminalCredit } from '../components/Attribution'
 import { getRotation, headline, sectors } from '../lib/rotation'
 
 // Rebuild every 15 minutes for live DEX volume. Coin histories stay cached 24h.
@@ -91,6 +91,7 @@ export default async function RotationPage() {
             <section className="rounded-xl p-4 md:p-6 mb-8" style={card}>
               <h2 className="text-sm text-gray-400 mb-3">Share of market cap, last 13 weeks</h2>
               <RotationChart weeks={r.weeks} sectors={sectorRefs} />
+              <CoinGeckoCredit className="block text-xs text-gray-600 mt-3" />
             </section>
 
             {r.quadrant.length > 0 && (
@@ -98,6 +99,7 @@ export default async function RotationPage() {
                 <h2 className="text-sm text-gray-400 mb-1">Rotation map: trend and momentum</h2>
                 <p className="text-xs text-gray-500 mb-4">Right means the sector is gaining share against the 7-sector total over 4 weeks. Up means that gain is speeding up this week. Sectors tend to move clockwise: Improving, Leading, Weakening, Lagging. Press play to replay the last {r.quadrant.length} days.</p>
                 <QuadrantMap days={r.quadrant} sectors={sectorRefs} />
+                <CoinGeckoCredit className="block text-xs text-gray-600 mt-3" />
               </section>
             )}
 
@@ -138,7 +140,8 @@ export default async function RotationPage() {
                 </tbody>
               </table>
               <p className="px-4 py-3 text-xs text-gray-600">
-                Changes are in share points. ▲ 1.2 means the sector&apos;s share rose by 1.2 percentage points.
+                Changes are in share points. ▲ 1.2 means the sector&apos;s share rose by 1.2 percentage points.{' '}
+                <CoinGeckoCredit />. DEX volume: <GeckoTerminalCredit />.
               </p>
             </section>
 
@@ -175,14 +178,12 @@ export default async function RotationPage() {
                     })}
                 </div>
                 <p className="text-xs text-gray-600 mt-4">
-                  Source: GeckoTerminal onchain data via CoinGecko API. Refreshes every 15 minutes.
+                  <GeckoTerminalCredit />, via the CoinGecko API. Refreshes every 15 minutes.
                 </p>
               </section>
             )}
           </>
         )}
-
-        <RwaHeatmap />
 
         <section className="rounded-xl p-5 text-xs text-gray-500 leading-relaxed space-y-2" style={card}>
           <h2 className="text-sm text-gray-400">How this works</h2>
@@ -211,11 +212,7 @@ export default async function RotationPage() {
         </section>
 
         <p className="text-xs text-gray-600 mt-8 text-center">
-          Data by{' '}
-          <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold)' }}>
-            CoinGecko API
-          </a>
-          . Solana supply of tokenized stocks by{' '}
+          <CoinGeckoCredit />. Solana supply of tokenized stocks by{' '}
           <a href="https://tokens.xyz" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold)' }}>
             tokens.xyz
           </a>
