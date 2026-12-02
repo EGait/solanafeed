@@ -4,7 +4,7 @@
 // Charts are cached in .cache/rotation-charts.json for 24h, so re-runs are free.
 
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
-import { computeRotation, type McapSeries, type Sector } from '../app/lib/rotation-math.ts'
+import { computeQuadrant, computeRotation, quadrantOf, type McapSeries, type Sector } from '../app/lib/rotation-math.ts'
 
 const KEY = process.env.COINGECKO_API_KEY
 if (!KEY) {
@@ -55,3 +55,17 @@ for (const row of r.rows)
 const thin = Object.entries(charts).filter(([, s]) => s.length < 80).map(([id, s]) => `${id} (${s.length})`)
 if (thin.length) console.log(`\nShort history: ${thin.join(', ')}`)
 if (r.missing.length) console.log(`Missing: ${r.missing.join(', ')}`)
+
+// Momentum quadrant, latest day plus 10 days earlier.
+const q = computeQuadrant(sectors, charts)
+const lastQ = q[q.length - 1]
+const prevQ = q[q.length - 11]
+console.log(`\nQuadrant (${q.length} days, ${q[0]?.date} to ${lastQ?.date}). x = trend %, y = momentum:`)
+for (const s of sectors) {
+  const p = lastQ.points[s.id]
+  const o = prevQ?.points[s.id]
+  console.log(
+    `  ${s.name.padEnd(26)} x ${p.x.toFixed(1).padStart(6)}  y ${p.y.toFixed(1).padStart(6)}  ${quadrantOf(p).padEnd(10)}` +
+      (o ? ` (10 days ago: ${quadrantOf(o)})` : ''),
+  )
+}

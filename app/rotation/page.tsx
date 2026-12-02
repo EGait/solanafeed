@@ -8,6 +8,8 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import RotationChart from '../components/RotationChart'
 import RwaHeatmap from '../components/RwaHeatmap'
+import QuadrantMap from '../components/QuadrantMap'
+import { quadrantOf } from '../lib/rotation-math'
 import { getRotation, headline, sectors } from '../lib/rotation'
 
 // Rebuild at most every 6 hours. Each coin's history is cached 24h underneath.
@@ -38,6 +40,8 @@ export default async function RotationPage() {
   const r = 'error' in res ? null : res
   const rows = r ? [...r.rows].sort((a, b) => b.shareNow - a.shareNow) : []
   const lastWeek = r?.weeks[r.weeks.length - 1]
+  const latestQ = r?.quadrant[r.quadrant.length - 1]
+  const sectorRefs = sectors.map((s) => ({ id: s.id, name: s.name }))
 
   return (
     <main className="bg-[var(--bg)] min-h-screen text-gray-100">
@@ -73,8 +77,16 @@ export default async function RotationPage() {
 
             <section className="rounded-xl p-4 md:p-6 mb-8" style={card}>
               <h2 className="text-sm text-gray-400 mb-3">Share of market cap, last 13 weeks</h2>
-              <RotationChart weeks={r.weeks} sectors={sectors.map((s) => ({ id: s.id, name: s.name }))} />
+              <RotationChart weeks={r.weeks} sectors={sectorRefs} />
             </section>
+
+            {r.quadrant.length > 0 && (
+              <section className="rounded-xl p-4 md:p-6 mb-8" style={card}>
+                <h2 className="text-sm text-gray-400 mb-1">Rotation map: trend and momentum</h2>
+                <p className="text-xs text-gray-500 mb-4">Right means the sector is gaining share against the 7-sector total over 4 weeks. Up means that gain is speeding up this week. Sectors tend to move clockwise: Improving, Leading, Weakening, Lagging. Press play to replay the last {r.quadrant.length} days.</p>
+                <QuadrantMap days={r.quadrant} sectors={sectorRefs} />
+              </section>
+            )}
 
             <section className="rounded-xl overflow-hidden mb-8" style={card}>
               <table className="w-full text-sm">
@@ -84,6 +96,7 @@ export default async function RotationPage() {
                     <th className="px-3 py-3 font-normal text-right">Share</th>
                     <th className="px-3 py-3 font-normal text-right">1 week</th>
                     <th className="px-3 py-3 font-normal text-right">4 weeks</th>
+                    <th className="px-3 py-3 font-normal hidden md:table-cell">Quadrant</th>
                     <th className="px-4 py-3 font-normal text-right hidden sm:table-cell">Market cap</th>
                   </tr>
                 </thead>
@@ -99,6 +112,9 @@ export default async function RotationPage() {
                       <td className="px-3 py-3 text-right tabular-nums text-gray-200">{(row.shareNow * 100).toFixed(1)}%</td>
                       <td className="px-3 py-3 text-right"><Change v={row.change1w} /></td>
                       <td className="px-3 py-3 text-right"><Change v={row.change4w} /></td>
+                      <td className="px-3 py-3 text-gray-400 hidden md:table-cell">
+                        {latestQ?.points[row.id] ? quadrantOf(latestQ.points[row.id]) : ''}
+                      </td>
                       <td className="px-4 py-3 text-right tabular-nums text-gray-400 hidden sm:table-cell">{fmtB(row.mcapNow)}</td>
                     </tr>
                   ))}
@@ -131,6 +147,10 @@ export default async function RotationPage() {
             Each week is the average of 7 daily market caps. Share is a sector&apos;s market cap divided by the total of
             all 7. The list uses today&apos;s top 15 coins, so coins that died earlier in the window are not counted, and
             new coins count as zero before they launched.
+          </p>
+          <p>
+            The rotation map smooths each sector&apos;s daily market cap over 7 days. Trend is the % change in the
+            sector&apos;s share over 28 days. Momentum is how much that trend changed over the last 7 days.
           </p>
           <p>Not financial advice.</p>
         </section>

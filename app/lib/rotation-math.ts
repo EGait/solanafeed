@@ -35,13 +35,9 @@ const DAY = 86_400_000
 const dayOf = (ms: number) => Math.floor(ms / DAY)
 const isoDay = (day: number) => new Date(day * DAY).toISOString().slice(0, 10)
 
-export function computeRotation(
-  sectors: Sector[],
-  charts: Record<string, McapSeries | undefined>,
-  weeks = 13,
-): Rotation {
-  // Last value per UTC day for each coin. CoinGecko's final point is often
-  // "now" (a partial day), so the newest full day is the one before it.
+// Last value per UTC day for each coin. CoinGecko's final point is often
+// "now" (a partial day), so callers use newest - 1 as the last full day.
+function parseCharts(sectors: Sector[], charts: Record<string, McapSeries | undefined>) {
   const byCoin = new Map<string, Map<number, number>>()
   let newest = 0
   const missing: string[] = []
@@ -58,6 +54,15 @@ export function computeRotation(
       newest = Math.max(newest, ...days.keys())
     }
   }
+  return { byCoin, newest, missing }
+}
+
+export function computeRotation(
+  sectors: Sector[],
+  charts: Record<string, McapSeries | undefined>,
+  weeks = 13,
+): Rotation {
+  const { byCoin, newest, missing } = parseCharts(sectors, charts)
 
   const lastDay = newest - 1 // skip today's partial day
   const firstDay = lastDay - weeks * 7 + 1
@@ -91,4 +96,76 @@ export function computeRotation(
   }))
 
   return { weeks: out, rows, missing }
+}
+
+// ---------------------------------------------------------------------------
+// Momentum quadrant ("Rotation Map"). One point per sector per day:
+//   x (trend)    = % change in the sector's share of the 7-sector total over
+//                  TREND_DAYS. Positive = gaining on the market.
+//   y (momentum) = change in x over MOMENTUM_DAYS. Positive = speeding up.
+// Daily sector mcap is smoothed with a 7-day average first, so one noisy day
+// does not throw a dot around. Quadrants: Leading (+,+), Weakening (+,-),
+// Lagging (-,-), Improving (-,+). Sectors tend to move through them clockwise.
+
+export type QuadrantName = 'Leading' | 'Weakening' | 'Lagging' | 'Improving'
+export type QuadrantDay = { date: string; points: Record<string, { x: number; y: number }> }
+
+export const TREND_DAYS = 28
+export const MOMENTUM_DAYS = 7
+const SMOOTH_DAYS = 7
+
+export function quadrantOf(p: { x: number; y: number }): QuadrantName {
+  if (p.x >= 0) return p.y >= 0 ? 'Leading' : 'Weakening'
+  return p.y >= 0 ? 'Improving' : 'Lagging'
+}
+
+export function computeQuadrant(sectors: Sector[], charts: Record<string, McapSeries | undefined>): QuadrantDay[] {
+  const { byCoin, newest } = parseCharts(sectors, charts)
+  const lastDay = newest - 1
+  let firstDay = Infinity
+  for (const days of byCoin.values()) for (const d of days.keys()) firstDay = Math.min(firstDay, d)
+  if (!Number.isFinite(firstDay) || lastDay <= firstDay) return []
+
+  // Raw daily mcap per sector, then 7-day trailing average, then share.
+  const n = lastDay - firstDay + 1
+  const raw: Record<string, number[]> = {}
+  for (const s of sectors) {
+    raw[s.id] = Array.from({ length: n }, (_, i) =>
+      s.coins.reduce((sum, c) => sum + (byCoin.get(c.id)?.get(firstDay + i) ?? 0) * c.solanaShare, 0),
+    )
+  }
+  const smooth: Record<string, number[]> = {}
+  for (const s of sectors) {
+    smooth[s.id] = raw[s.id].map((_, i) => {
+      if (i < SMOOTH_DAYS - 1) return NaN
+      let sum = 0
+      for (let k = i - SMOOTH_DAYS + 1; k <= i; k++) sum += raw[s.id][k]
+      return sum / SMOOTH_DAYS
+    })
+  }
+  const share: Record<string, number[]> = {}
+  for (const s of sectors) {
+    share[s.id] = smooth[s.id].map((v, i) => {
+      const total = sectors.reduce((a, t) => a + smooth[t.id][i], 0)
+      return total > 0 ? v / total : NaN
+    })
+  }
+
+  const trend = (id: string, i: number) => {
+    const now = share[id][i]
+    const then = share[id][i - TREND_DAYS]
+    return then > 0 && Number.isFinite(now) ? (now / then - 1) * 100 : NaN
+  }
+
+  const out: QuadrantDay[] = []
+  for (let i = SMOOTH_DAYS - 1 + TREND_DAYS + MOMENTUM_DAYS; i < n; i++) {
+    const points: QuadrantDay['points'] = {}
+    for (const s of sectors) {
+      const x = trend(s.id, i)
+      const y = x - trend(s.id, i - MOMENTUM_DAYS)
+      if (Number.isFinite(x) && Number.isFinite(y)) points[s.id] = { x: Number(x.toFixed(2)), y: Number(y.toFixed(2)) }
+    }
+    out.push({ date: isoDay(firstDay + i), points })
+  }
+  return out
 }

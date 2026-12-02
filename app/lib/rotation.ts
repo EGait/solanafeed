@@ -4,7 +4,7 @@
 // Key: COINGECKO_API_KEY (Analyst plan, pro-api host). Never NEXT_PUBLIC.
 
 import sectorsData from '../data/rotation-sectors.json'
-import { computeRotation, type McapSeries, type Rotation, type Sector } from './rotation-math'
+import { computeQuadrant, computeRotation, type McapSeries, type QuadrantDay, type Rotation, type Sector } from './rotation-math'
 
 export const sectors = sectorsData.sectors as Sector[]
 
@@ -30,7 +30,7 @@ async function chart(id: string, key: string): Promise<McapSeries | undefined> {
   }
 }
 
-export type RotationResult = Rotation & { updatedAt: string }
+export type RotationResult = Rotation & { quadrant: QuadrantDay[]; updatedAt: string }
 export type RotationError = { error: string }
 
 export async function getRotation(): Promise<RotationResult | RotationError> {
@@ -58,7 +58,11 @@ export async function getRotation(): Promise<RotationResult | RotationError> {
     return { error: `only ${loaded} of ${ids.length} coin histories loaded (${counts})` }
   }
 
-  return { ...computeRotation(sectors, charts), updatedAt: new Date().toISOString() }
+  return {
+    ...computeRotation(sectors, charts),
+    quadrant: computeQuadrant(sectors, charts),
+    updatedAt: new Date().toISOString(),
+  }
 }
 
 // "RWA gained 1.2 points of share this week. Liquid staking gave up 0.5."
