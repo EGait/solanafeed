@@ -10,10 +10,12 @@ import RotationChart from '../components/RotationChart'
 import RwaHeatmap from '../components/RwaHeatmap'
 import QuadrantMap from '../components/QuadrantMap'
 import { quadrantOf } from '../lib/rotation-math'
+import { getSectorVolume } from '../lib/rotation-volume'
+import TimeAgo from '../components/TimeAgo'
 import { getRotation, headline, sectors } from '../lib/rotation'
 
-// Rebuild at most every 6 hours. Each coin's history is cached 24h underneath.
-export const revalidate = 21600
+// Rebuild every 15 minutes for live DEX volume. Coin histories stay cached 24h.
+export const revalidate = 900
 
 export const metadata: Metadata = {
   title: 'Solana Sector Rotation Map | SolanaFeed',
@@ -22,7 +24,7 @@ export const metadata: Metadata = {
 
 const card = { border: '1px solid rgba(var(--gold-rgb),0.2)', backgroundColor: 'rgba(var(--gold-rgb),0.04)' }
 const color = (id: string) => `var(--series-${sectors.findIndex((s) => s.id === id) + 1})`
-const fmtB = (n: number) => (n >= 1e9 ? `$${(n / 1e9).toFixed(2)}B` : `$${(n / 1e6).toFixed(0)}M`)
+const fmtB = (n: number) => (n >= 1e9 ? `$${(n / 1e9).toFixed(2)}B` : n >= 1e7 ? `$${(n / 1e6).toFixed(0)}M` : `$${(n / 1e6).toFixed(1)}M`)
 const fmtDate = (iso: string) =>
   new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
 
@@ -36,7 +38,9 @@ function Change({ v }: { v: number }) {
 }
 
 export default async function RotationPage() {
-  const res = await getRotation()
+  const [res, vol] = await Promise.all([getRotation(), getSectorVolume()])
+  const volOf = (id: string) => vol?.sectors.find((s) => s.id === id)?.volume24h
+  const maxVol = vol ? Math.max(...vol.sectors.map((s) => s.volume24h), 1) : 1
   const r = 'error' in res ? null : res
   const rows = r ? [...r.rows].sort((a, b) => b.shareNow - a.shareNow) : []
   const lastWeek = r?.weeks[r.weeks.length - 1]
@@ -97,6 +101,7 @@ export default async function RotationPage() {
                     <th className="px-3 py-3 font-normal text-right">1 week</th>
                     <th className="px-3 py-3 font-normal text-right">4 weeks</th>
                     <th className="px-3 py-3 font-normal hidden md:table-cell">Quadrant</th>
+                    <th className="px-3 py-3 font-normal text-right hidden sm:table-cell">24h DEX vol</th>
                     <th className="px-4 py-3 font-normal text-right hidden sm:table-cell">Market cap</th>
                   </tr>
                 </thead>
@@ -115,6 +120,9 @@ export default async function RotationPage() {
                       <td className="px-3 py-3 text-gray-400 hidden md:table-cell">
                         {latestQ?.points[row.id] ? quadrantOf(latestQ.points[row.id]) : ''}
                       </td>
+                      <td className="px-3 py-3 text-right tabular-nums text-gray-400 hidden sm:table-cell">
+                        {volOf(row.id) != null ? fmtB(volOf(row.id)!) : ''}
+                      </td>
                       <td className="px-4 py-3 text-right tabular-nums text-gray-400 hidden sm:table-cell">{fmtB(row.mcapNow)}</td>
                     </tr>
                   ))}
@@ -124,6 +132,44 @@ export default async function RotationPage() {
                 Changes are in share points. ▲ 1.2 means the sector&apos;s share rose by 1.2 percentage points.
               </p>
             </section>
+
+            {vol && (
+              <section className="rounded-xl p-4 md:p-6 mb-8" style={card}>
+                <div className="flex items-baseline justify-between gap-3 flex-wrap mb-1">
+                  <h2 className="text-sm text-gray-400">Live Solana DEX volume by sector, 24h</h2>
+                  <span className="text-xs text-gray-600">
+                    <TimeAgo iso={vol.fetchedAt} />
+                  </span>
+                </div>
+                <p className="text-xs text-gray-500 mb-4">
+                  Trading volume on Solana DEXs for the same coins as the chart above. Compare it with market share:
+                  a sector trading far above its size is getting attention.
+                </p>
+                <div className="space-y-2.5">
+                  {[...vol.sectors]
+                    .sort((a, b) => b.volume24h - a.volume24h)
+                    .map((s) => {
+                      const share = rows.find((x) => x.id === s.id)?.shareNow ?? 0
+                      return (
+                        <div key={s.id} className="grid grid-cols-[7.5rem_1fr_4.5rem] sm:grid-cols-[11rem_1fr_5rem] items-center gap-3 text-xs">
+                          <span className="text-gray-300 truncate">{s.name}</span>
+                          <div className="h-3 rounded-sm" style={{ backgroundColor: 'rgba(var(--ink-rgb),0.05)' }}>
+                            <div
+                              className="h-3 rounded-sm"
+                              style={{ width: `${Math.max(0.5, (s.volume24h / maxVol) * 100)}%`, backgroundColor: color(s.id) }}
+                              title={`${s.name}: ${fmtB(s.volume24h)} 24h volume, ${(share * 100).toFixed(1)}% of market cap`}
+                            />
+                          </div>
+                          <span className="text-right tabular-nums text-gray-200">{fmtB(s.volume24h)}</span>
+                        </div>
+                      )
+                    })}
+                </div>
+                <p className="text-xs text-gray-600 mt-4">
+                  Source: GeckoTerminal onchain data via CoinGecko API. Refreshes every 15 minutes.
+                </p>
+              </section>
+            )}
           </>
         )}
 
