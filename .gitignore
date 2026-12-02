@@ -54,3 +54,6 @@ gradle/
 app/build/
 # Claude handoff drafts (local only)
 /handoff/
+
+# local API caches (scripts)
+/.cache/
