@@ -33,7 +33,8 @@ function Change({ v }: { v: number }) {
 }
 
 export default async function RotationPage() {
-  const r = await getRotation()
+  const res = await getRotation()
+  const r = 'error' in res ? null : res
   const rows = r ? [...r.rows].sort((a, b) => b.shareNow - a.shareNow) : []
   const lastWeek = r?.weeks[r.weeks.length - 1]
 
@@ -60,6 +61,7 @@ export default async function RotationPage() {
         {!r || !lastWeek ? (
           <div className="rounded-xl p-6 text-center text-sm text-gray-500" style={card}>
             Sector data is not available right now. Please check back soon.
+            {'error' in res && <div className="mt-2 text-xs text-gray-600">Reason: {res.error}</div>}
           </div>
         ) : (
           <>

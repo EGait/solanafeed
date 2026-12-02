@@ -84,6 +84,7 @@ export default function Navbar() {
             </div>
 
             <a href="/discovery" onClick={() => track('discovery_click', { placement: 'navbar' })} className={`${link} whitespace-nowrap`}>Startup Discovery</a>
+            <a href="/rotation" onClick={() => track('rotation_click', { placement: 'navbar' })} className={`${link} whitespace-nowrap`}>Sector Rotation</a>
             <a href="/news" className={link}>News</a>
             <a href="/learn" className={link}>Learn</a>
             <a href="/about" className={link}>About</a>
@@ -121,6 +122,7 @@ export default function Navbar() {
             </div>
 
             <a href="/discovery" onClick={() => { setMenuOpen(false); track('discovery_click', { placement: 'mobile_menu' }) }} className={mobileLink}>Startup Discovery</a>
+            <a href="/rotation" onClick={() => { setMenuOpen(false); track('rotation_click', { placement: 'mobile_menu' }) }} className={mobileLink}>Sector Rotation</a>
             <a href="/news" onClick={() => setMenuOpen(false)} className={mobileLink}>News</a>
             <a href="/learn" onClick={() => setMenuOpen(false)} className={mobileLink}>Learn</a>
             <a href="/about" onClick={() => setMenuOpen(false)} className={mobileLink}>About</a>
