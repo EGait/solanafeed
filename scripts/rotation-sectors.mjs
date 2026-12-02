@@ -185,6 +185,20 @@ for (const s of SECTORS) {
   )
 }
 
+// Safety check before saving. This also runs unattended every week (GitHub Action),
+// so a bad API day must never publish a broken list. Stop without writing if
+// any sector is too small or the tokenized stocks lost their Solana share.
+const MIN_COINS = 10
+const problems = []
+for (const s of result) if (s.coins.length < MIN_COINS) problems.push(`${s.name} has only ${s.coins.length} coins`)
+const rwa = result.find((s) => s.id === 'rwa')
+if (!rwa?.coins.some((c) => c.solanaShare < 1)) problems.push('no tokenized stocks with a Solana share (tokens.xyz may be down)')
+if (problems.length) {
+  console.error(`
+Not saving. ${problems.join('; ')}.`)
+  process.exit(1)
+}
+
 writeFileSync(
   new URL('../app/data/rotation-sectors.json', import.meta.url),
   JSON.stringify({ builtAt: new Date().toISOString(), topN: TOP_N, sectors: result }, null, 2) + '\n',

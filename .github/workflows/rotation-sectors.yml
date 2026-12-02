@@ -1,0 +1,46 @@
+# Weekly rebuild of the Sector Rotation coin list (app/data/rotation-sectors.json).
+# Runs Tuesdays, right after a week closes, and commits the new list to main so
+# Vercel redeploys. E chose automatic updates on 2026-12-02.
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   COINGECKO_API_KEY, TOKENS_API_KEY
+# Secrets are masked in logs and never written to the repo. The script stops
+# without saving if the new list looks broken, so nothing is committed then.
+name: Rebuild rotation sectors
+
+on:
+  schedule:
+    - cron: "0 14 * * 2" # Tuesdays 14:00 UTC (8 AM US Central)
+  workflow_dispatch: # also allows a manual run from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency: rotation-sectors
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # The script only uses Node built-ins, so no npm install is needed.
+      - name: Rebuild sector list
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          TOKENS_API_KEY: ${{ secrets.TOKENS_API_KEY }}
+        run: node scripts/rotation-sectors.mjs
+      - name: Commit if the list changed
+        run: |
+          if git diff --quiet -- app/data/rotation-sectors.json; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/data/rotation-sectors.json
+          git commit -m "Weekly rebuild of rotation sector list"
+          git push
