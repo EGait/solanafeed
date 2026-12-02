@@ -27,9 +27,43 @@ SolanaFeed is a one-stop dashboard for anyone active in the Solana ecosystem —
 
 **Live: [solanafeed.com/rotation](https://www.solanafeed.com/rotation)** · Track: Analytics, Data & Media (CoinGecko API x Superteam)
 
-> **New work.** The rotation page and everything listed in this section were built from Dec 1, 2026 on top of the
-> existing SolanaFeed site. Commits on the `feat/rotation` branch, starting at `e7b905c`, are the hackathon work.
-> Everything else in this README (news, projects, swap, LSTs, RWAs, chat assistant) existed before.
+### What is new (built from Dec 1, 2026) and what existed before
+
+SolanaFeed was already live before the hackathon. The Sector Rotation Map is a **new, separate feature** built on top of it.
+Git shows the line exactly: the last commit before the hackathon is `3c83954` (Nov 30, 2026). Every commit after it,
+starting with `e7b905c` (Dec 2, 2026), is hackathon work. See them with `git log 3c83954..HEAD`.
+
+**New, built from Dec 1 (the hackathon entry)**
+
+| What | Files |
+|---|---|
+| Sector Rotation page: headline, weekly note and archive, share chart, rotation map, table, live DEX volume, method note | `app/rotation/page.tsx` |
+| Share image for X, drawn from live data | `app/rotation/opengraph-image.tsx` |
+| Embeddable charts | `app/embed/rotation/page.tsx`, `app/components/EmbedCode.tsx` |
+| Charts and UI pieces | `app/components/RotationChart.tsx`, `QuadrantMap.tsx`, `RotationHome.tsx`, `ShareRotation.tsx`, `TimeAgo.tsx`, `Attribution.tsx` |
+| Data and math | `app/lib/rotation.ts`, `rotation-math.ts`, `rotation-note.ts`, `rotation-volume.ts`, `app/data/rotation-sectors.json` |
+| Scripts | `scripts/rotation-sectors.mjs` (builds the sector list), `scripts/rotation-check.mts` (prints every number) |
+| Docs | this README section, `.env.example`, `docs/` screenshots |
+
+**Small changes to existing files, so the new page fits into the site**
+
+- Homepage block for the rotation map (`app/page.tsx`), navbar link and hero button (`Navbar.tsx`, `Hero.tsx`, `Footer.tsx`)
+- AI assistant also reads the rotation data (`app/lib/feed.ts`, `app/api/chat/route.ts`)
+- Chart colors as CSS variables (`app/globals.css`), share-link domain (`app/layout.tsx`)
+- Framing allowed only for `/embed/*` (`next.config.ts`), chat bubble hidden on embeds (`ChatWidget.tsx`)
+
+**Existed before Dec 1 (not part of the entry)**
+
+News feed, project directory, Startup Discovery, LST and stablecoin pages, the RWA pages and RWA heatmap, Jupiter swap,
+wallet connect, and the AI assistant itself. The RWA heatmap also appears lower on the rotation page as related reading,
+but it is older work and not part of this entry.
+
+### Data sources
+
+- **CoinGecko API** (Analyst plan): sector members, market cap history, and GeckoTerminal onchain DEX volume. This is the core of the page.
+- **tokens.xyz** (Solana Foundation token registry): the Solana-only market cap of each tokenized stock, used to count only
+  the part of xStocks and similar tokens that lives on Solana. Read when the sector list is built and saved in
+  `app/data/rotation-sectors.json`, so the live page does not call it.
 
 Seven Solana sectors (Meme, Liquid staking, DeFi, AI, DePIN, RWA and tokenized stocks, Gaming) and where money is moving between them.
 
