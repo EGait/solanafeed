@@ -113,7 +113,9 @@ Files: `scripts/rotation-sectors.mjs` (builds `app/data/rotation-sectors.json`),
 
 ### Run it yourself (judges)
 
-The rotation page needs **only one key**: a CoinGecko API key on the Analyst plan (the onchain DEX volume endpoint needs it).
+The rotation feature needs **only one API key**: a CoinGecko API key on the Analyst plan (the onchain DEX volume and price
+endpoint needs it). The wallet view also needs a Solana RPC URL (see below). It still uses tokens.xyz data, but that data is already saved in the repo (see below), so you do not
+need a tokens.xyz key to run it.
 
 ```bash
 git clone https://github.com/EGait/solanafeed.git
@@ -123,11 +125,21 @@ cp .env.example .env.local      # then set COINGECKO_API_KEY=...
 npm run build && npm start      # open http://localhost:3000/rotation
 ```
 
-Every other key in `.env.example` is optional. Without them the rest of the site still loads with less data (no chat
-replies, fewer RWA stats), and `/rotation` works in full. We tested this by building with only `COINGECKO_API_KEY` set.
+With only `COINGECKO_API_KEY` set, the rotation feature works: headline, weekly note and archive, share chart, rotation
+map, table, live DEX volume, share image and embeds. We tested this by building with only `COINGECKO_API_KEY` set.
 
-`TOKENS_API_KEY` is only needed to **rebuild** the sector list with `scripts/rotation-sectors.mjs`. The Solana share of each
-tokenized stock is saved in `app/data/rotation-sectors.json`, so the page itself never calls tokens.xyz.
+The **wallet view** also needs a Solana RPC URL in `NEXT_PUBLIC_HELIUS_RPC` (a free Helius key works). Without one it falls
+back to Solana's public RPC, which often refuses token-balance lookups ("Access forbidden"), so set an RPC URL to try it.
+Or try it on the live site: [solanafeed.com/rotation#wallet](https://www.solanafeed.com/rotation#wallet).
+
+The other keys in `.env.example` are optional:
+
+- `TOKENS_API_KEY` (tokens.xyz) is used in two places. It **rebuilds** the sector list with `scripts/rotation-sectors.mjs`:
+  the Solana share of each tokenized stock comes from tokens.xyz and is saved in `app/data/rotation-sectors.json`, which is
+  why the rotation feature does not call tokens.xyz live. It also powers the older RWA heatmap shown lower on the page
+  (pre-hackathon work). Without the key, that heatmap shows "Live data isn't available right now".
+- `GEMINI_API_KEY` / `OPENROUTER_API_KEY` power the AI assistant. Without them it cannot reply.
+- `NEXT_PUBLIC_HELIUS_RPC` is the Solana RPC for the wallet view and swaps (see above).
 
 To print the weekly table, quadrant positions and every weekly note in the terminal:
 
