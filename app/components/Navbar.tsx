@@ -45,6 +45,7 @@ export default function Navbar() {
 
           <div className="hidden lg:flex items-center gap-6">
             <a href="/" className={link}>Home</a>
+            <a href="/rotation" onClick={() => track('rotation_click', { placement: 'navbar' })} className={`${link} whitespace-nowrap`}>Sector Rotation</a>
             <a href="/projects" className={link}>Projects</a>
 
             <div
@@ -84,7 +85,6 @@ export default function Navbar() {
             </div>
 
             <a href="/discovery" onClick={() => track('discovery_click', { placement: 'navbar' })} className={`${link} whitespace-nowrap`}>Startup Discovery</a>
-            <a href="/rotation" onClick={() => track('rotation_click', { placement: 'navbar' })} className={`${link} whitespace-nowrap`}>Sector Rotation</a>
             <a href="/news" className={link}>News</a>
             <a href="/learn" className={link}>Learn</a>
             <a href="/about" className={link}>About</a>
@@ -110,6 +110,7 @@ export default function Navbar() {
         {menuOpen && (
           <div className="lg:hidden border-t px-6 py-4 flex flex-col gap-4" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
             <a href="/" onClick={() => setMenuOpen(false)} className={mobileLink}>Home</a>
+            <a href="/rotation" onClick={() => { setMenuOpen(false); track('rotation_click', { placement: 'mobile_menu' }) }} className={mobileLink}>Sector Rotation</a>
             <a href="/projects" onClick={() => setMenuOpen(false)} className={mobileLink}>Projects</a>
 
             <div>
@@ -122,7 +123,6 @@ export default function Navbar() {
             </div>
 
             <a href="/discovery" onClick={() => { setMenuOpen(false); track('discovery_click', { placement: 'mobile_menu' }) }} className={mobileLink}>Startup Discovery</a>
-            <a href="/rotation" onClick={() => { setMenuOpen(false); track('rotation_click', { placement: 'mobile_menu' }) }} className={mobileLink}>Sector Rotation</a>
             <a href="/news" onClick={() => setMenuOpen(false)} className={mobileLink}>News</a>
             <a href="/learn" onClick={() => setMenuOpen(false)} className={mobileLink}>Learn</a>
             <a href="/about" onClick={() => setMenuOpen(false)} className={mobileLink}>About</a>

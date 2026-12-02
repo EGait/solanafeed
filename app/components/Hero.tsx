@@ -27,9 +27,16 @@ export default function Hero() {
       </p>
       <div className="flex flex-wrap gap-2 justify-center">
         <button
-          onClick={() => router.push('/discovery')}
-          className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg font-medium hover:opacity-90 transition-opacity border flex items-center gap-2"
+          onClick={() => router.push('/rotation')}
+          className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg font-medium hover:opacity-90 transition-opacity border"
           style={{ backgroundColor: 'var(--gold)', borderColor: 'var(--gold)', color: 'var(--bg)' }}
+        >
+          Sector Rotation
+        </button>
+        <button
+          onClick={() => router.push('/discovery')}
+          className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg hover:opacity-80 transition-opacity border"
+          style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
         >
           Startup Discovery
         </button>
