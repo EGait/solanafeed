@@ -14,7 +14,7 @@ export default function ShareRotation({ text, path = '/rotation' }: { text: stri
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => track('share_click', { placement: 'rotation', network: 'x' })}
-      className="inline-flex items-center gap-2 text-xs px-3 py-1.5 rounded-lg border hover:opacity-80 transition-opacity"
+      className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-xs px-3 py-1.5 rounded-lg border hover:opacity-80 transition-opacity"
       style={{ borderColor: 'rgba(var(--gold-rgb),0.4)', color: 'var(--gold)' }}
     >
       <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
