@@ -185,8 +185,8 @@ for (const s of SECTORS) {
   )
 }
 
-// Safety check before saving. This also runs unattended every week (GitHub Action),
-// so a bad API day must never publish a broken list. Stop without writing if
+// Safety check before saving, so a bad API day never
+// publishes a broken list. Stop without writing if
 // any sector is too small or the tokenized stocks lost their Solana share.
 const MIN_COINS = 10
 const problems = []
