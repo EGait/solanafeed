@@ -7,6 +7,7 @@ import type { Metadata } from 'next'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import RotationChart from '../components/RotationChart'
+import RwaHeatmap from '../components/RwaHeatmap'
 import { getRotation, headline, sectors } from '../lib/rotation'
 
 // Rebuild at most every 6 hours. Each coin's history is cached 24h underneath.
@@ -109,6 +110,8 @@ export default async function RotationPage() {
             </section>
           </>
         )}
+
+        <RwaHeatmap />
 
         <section className="rounded-xl p-5 text-xs text-gray-500 leading-relaxed space-y-2" style={card}>
           <h2 className="text-sm text-gray-400">How this works</h2>
