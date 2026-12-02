@@ -13,6 +13,7 @@ import { getSectorVolume } from '../lib/rotation-volume'
 import TimeAgo from '../components/TimeAgo'
 import ShareRotation from '../components/ShareRotation'
 import EmbedCode from '../components/EmbedCode'
+import RwaHeatmap from '../components/RwaHeatmap'
 import { CoinGeckoCredit, GeckoTerminalCredit } from '../components/Attribution'
 import { getRotation, headline, sectors } from '../lib/rotation'
 
@@ -184,6 +185,8 @@ export default async function RotationPage() {
             )}
           </>
         )}
+
+        <RwaHeatmap />
 
         <section className="rounded-xl p-5 text-xs text-gray-500 leading-relaxed space-y-2" style={card}>
           <h2 className="text-sm text-gray-400">How this works</h2>
