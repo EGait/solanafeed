@@ -65,10 +65,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Set the theme before first paint: saved choice, else dark. */}
+        {/* Set the theme before first paint: saved choice, else dark. Embeds (/embed/*) use ?theme= instead. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){}})()`,
+            __html: `(function(){try{var t=location.pathname.indexOf('/embed/')===0?new URLSearchParams(location.search).get('theme'):localStorage.getItem('theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){}})()`,
           }}
         />
         <link rel="manifest" href="/manifest.json" />

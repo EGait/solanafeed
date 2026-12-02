@@ -6,6 +6,7 @@
 // rest of your site — no Tailwind or global CSS required.
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { CHAT_MODELS, DEFAULT_MODEL_KEY } from "../lib/models";
 import { safeChatHref } from "../lib/links";
 import { track } from '../lib/analytics'
@@ -60,7 +61,14 @@ function renderContent(text: string) {
     });
 }
 
+// Hidden on /embed pages: those are shown inside other sites' iframes.
 export default function ChatWidget() {
+  const path = usePathname();
+  if (path?.startsWith("/embed")) return null;
+  return <ChatWidgetInner />;
+}
+
+function ChatWidgetInner() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");

@@ -13,6 +13,7 @@ import { quadrantOf } from '../lib/rotation-math'
 import { getSectorVolume } from '../lib/rotation-volume'
 import TimeAgo from '../components/TimeAgo'
 import ShareRotation from '../components/ShareRotation'
+import EmbedCode from '../components/EmbedCode'
 import { getRotation, headline, sectors } from '../lib/rotation'
 
 // Rebuild every 15 minutes for live DEX volume. Coin histories stay cached 24h.
@@ -81,7 +82,10 @@ export default async function RotationPage() {
               <p className="text-xs text-gray-600">
                 Week ending {fmtDate(lastWeek.end)}. 7-sector total {fmtB(lastWeek.total)}.
               </p>
-              <ShareRotation text={headline(r)} />
+              <div className="flex items-start gap-2">
+                <ShareRotation text={headline(r)} />
+                <EmbedCode />
+              </div>
             </div>
 
             <section className="rounded-xl p-4 md:p-6 mb-8" style={card}>
