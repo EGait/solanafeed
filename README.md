@@ -19,6 +19,73 @@ SolanaFeed is a one-stop dashboard for anyone active in the Solana ecosystem —
 - **LST & Stablecoin Comparisons** — Compare liquid staking tokens and stablecoins side by side
 - **RWAs** — Tokenized stocks available on Solana
 - **AI Assistant** — A multi-model chat assistant grounded in the site's own data
+- **Sector Rotation** — Which Solana sectors are gaining or losing share of market cap, week by week
+
+---
+
+## Solana Sector Rotation Map (new, Long Tail hackathon)
+
+**Live: [solanafeed.com/rotation](https://www.solanafeed.com/rotation)** · Track: Analytics, Data & Media (CoinGecko API x Superteam)
+
+> **New work.** The rotation page and everything listed in this section were built from Dec 1, 2026 on top of the
+> existing SolanaFeed site. Commits on the `feat/rotation` branch, starting at `e7b905c`, are the hackathon work.
+> Everything else in this README (news, projects, swap, LSTs, RWAs, chat assistant) existed before.
+
+Seven Solana sectors (Meme, Liquid staking, DeFi, AI, DePIN, RWA and tokenized stocks, Gaming) and where money is moving between them.
+
+![Share of market cap, 13 weeks](docs/rotation/share-chart.png)
+
+**What's on the page**
+
+- **Headline** written from the data with a template (no AI), e.g. "RWA and tokenized stocks gained 1.2 points of share this week."
+- **Share chart.** Each sector's share of the 7-sector total, weekly, 13 weeks. Hover or tap for exact values.
+- **Rotation map.** Trend (gaining share over 4 weeks) against momentum (speeding up this week), with 10-day trails and a play button that replays 50 days. Sectors move through Improving, Leading, Weakening, Lagging.
+- **Rotation table.** Share now, 1-week and 4-week change in share points, quadrant, 24h DEX volume, market cap.
+- **Live DEX volume by sector.** 24h Solana DEX volume for the same coins, refreshed every 15 minutes.
+- **Share on X** with a share image drawn from live data, and **embeddable charts** (`/embed/rotation?chart=share|map&theme=dark|light`).
+- Also on the homepage, and the site's AI assistant can answer "what's rotating on Solana?" from the same data.
+
+![Rotation map](docs/rotation/rotation-map.png)
+
+### How the CoinGecko API is used
+
+All calls are server-side with the Analyst key, cached, and never made per page view.
+
+| Endpoint | Used for | Cache |
+|---|---|---|
+| `/coins/categories/list` | Find category ids for each sector | build script |
+| `/coins/markets?category=…` | Sector members: `solana-ecosystem` intersected with each sector category | build script |
+| `/coins/{id}` | Home chain (`asset_platform_id`) and Solana mint (`platforms.solana`) | build script |
+| `/coins/{id}/market_chart?days=92&interval=daily` | Daily market cap history for all 105 sector coins | 24 h |
+| `/onchain/networks/solana/tokens/multi/{mints}` | Live 24h Solana DEX volume per coin (GeckoTerminal data) | 15 min |
+| `/key` | Check plan and rate limit during setup | manual |
+
+Files: `scripts/rotation-sectors.mjs` (builds `app/data/rotation-sectors.json`), `app/lib/rotation.ts` (history),
+`app/lib/rotation-math.ts` (weekly shares and quadrant math, pure functions), `app/lib/rotation-volume.ts` (DEX volume).
+
+### How Solana is used
+
+- Every sector is built from Solana tokens only: coins must be in CoinGecko's Solana Ecosystem category **and** have
+  Solana as their home chain. Multichain coins like LINK, which only have a copy on Solana, are left out.
+- Tokenized stocks (xStocks etc.) live on many chains, so we count **only their Solana part**. The Solana market cap
+  per mint comes from [tokens.xyz](https://tokens.xyz) (Solana Foundation registry), and the mint must be one the
+  registry recognizes.
+- DEX volume is Solana onchain trading only, looked up by each coin's Solana mint address.
+
+### Method
+
+1. Each sector is today's top 15 coins by market cap. A coin in two sectors counts once, in the first that applies
+   (order: Meme, Liquid staking, DeFi, AI, DePIN, RWA, Gaming). SOL, stablecoins, and USD yield tokens are excluded.
+2. Daily sector market cap = sum of its coins' market cap x their Solana share. Missing days count as 0.
+3. Weekly value = average of 7 days. Share = sector / total of all 7 that week. Changes are in share points.
+4. Rotation map: daily sector market cap is smoothed over 7 days. Trend = % change in share over 28 days.
+   Momentum = change in trend over 7 days.
+5. Known limits: the list uses today's top 15, so coins that died earlier in the window are not counted and new
+   coins count as zero before launch. The Solana share of tokenized stocks is today's, applied to the whole window.
+
+![Rotation table and live DEX volume](docs/rotation/table-volume.png)
+
+![Share image for X](docs/rotation/share-image.png)
 
 ---
 
@@ -91,11 +158,12 @@ The system prompt enforces product constraints, not just tone:
 
 ## Tech Stack
 
-- **Framework**: Next.js 14 (App Router)
+- **Framework**: Next.js 16 (App Router)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
 - **Swap Integration**: Jupiter
 - **AI**: Google Gemini + OpenRouter
+- **Market data**: CoinGecko API (Analyst) incl. GeckoTerminal onchain data, Tokens.xyz
 - **RPC**: Helius
 - **Deployment**: Vercel
 
@@ -112,12 +180,20 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Environment variables
 
-Create a `.env.local` in the project root:
+Copy `.env.example` to `.env.local` in the project root and fill in your own keys:
 
-```dotenv
-NEXT_PUBLIC_HELIUS_RPC=your_helius_rpc_url
-GEMINI_API_KEY=your_gemini_key
-OPENROUTER_API_KEY=your_openrouter_key
+```bash
+cp .env.example .env.local
+```
+
+`COINGECKO_API_KEY` powers the Sector Rotation page and needs a paid plan (the onchain endpoints need Analyst).
+`TOKENS_API_KEY` comes from [app.tokens.xyz](https://app.tokens.xyz). Only `NEXT_PUBLIC_*` values reach the browser.
+
+To rebuild the sector list or check the numbers locally:
+
+```bash
+node --env-file=.env.local scripts/rotation-sectors.mjs   # rebuild app/data/rotation-sectors.json
+node --env-file=.env.local scripts/rotation-check.mts     # print weekly shares and quadrant
 ```
 
 Both AI keys are free to obtain — Gemini from
@@ -139,6 +215,7 @@ app/
 ├── data/           # Hand-maintained datasets (LSTs, stablecoins, projects, RWAs)
 ├── lib/
 │   ├── feed.ts     # Builds AI grounding context from site data
+│   ├── rotation*.ts # Sector rotation: history, math, DEX volume
 │   └── models.ts   # Shared model registry
 ├── news/           # News aggregation
 ├── projects/       # Project discovery
@@ -146,6 +223,8 @@ app/
 ├── lsts/           # Liquid staking token comparisons
 ├── stablecoins/    # Stablecoin comparisons
 ├── rwas/           # Tokenized stocks
+├── rotation/       # Sector rotation map (+ share image)
+├── embed/          # Embeddable charts (only path other sites may frame)
 └── components/     # Shared UI components (incl. HeroChat, ChatWidget)
 ```
 
