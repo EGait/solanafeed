@@ -21,6 +21,15 @@
   --down: #f87171;
   --err-bg: #3a1a20;
   --err-fg: #ffb4b4;
+  /* Chart series colors (sector rotation map). Fixed order, validated for
+     colorblind separation against --bg. Light mode uses its own steps below. */
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
   color-scheme: dark;
 }
 
@@ -43,6 +52,13 @@
   --down: #c81e1e;
   --err-bg: #fde8e8;
   --err-fg: #9b1c1c;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
   color-scheme: light;
 
   /* Flip the Tailwind gray scale so text-gray-400 etc. stay readable on a light page. */

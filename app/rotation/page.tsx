@@ -1,17 +1,42 @@
 // Solana Sector Rotation Map (Long Tail hackathon, Dec 2026).
-// Placeholder for now. Charts, table and live DEX volume bars come next.
-// Not linked from the navbar until it has real data.
+// Weekly share of market cap for 7 Solana sectors over 13 weeks.
+// Data: CoinGecko API (market caps), tokens.xyz (Solana share of tokenized stocks).
+// Not linked from the navbar until it is finished.
 
 import type { Metadata } from 'next'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import RotationChart from '../components/RotationChart'
+import { getRotation, headline, sectors } from '../lib/rotation'
+
+// Rebuild at most every 6 hours. Each coin's history is cached 24h underneath.
+export const revalidate = 21600
 
 export const metadata: Metadata = {
   title: 'Solana Sector Rotation Map | SolanaFeed',
   description: 'Which Solana sectors are gaining or losing share of market cap, week by week.',
 }
 
-export default function RotationPage() {
+const card = { border: '1px solid rgba(var(--gold-rgb),0.2)', backgroundColor: 'rgba(var(--gold-rgb),0.04)' }
+const color = (id: string) => `var(--series-${sectors.findIndex((s) => s.id === id) + 1})`
+const fmtB = (n: number) => (n >= 1e9 ? `$${(n / 1e9).toFixed(2)}B` : `$${(n / 1e6).toFixed(0)}M`)
+const fmtDate = (iso: string) =>
+  new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+
+function Change({ v }: { v: number }) {
+  if (Math.abs(v) < 0.05) return <span className="text-gray-500">0.0</span>
+  return (
+    <span style={{ color: v > 0 ? 'var(--up)' : 'var(--down)' }} className="tabular-nums">
+      {v > 0 ? '▲' : '▼'} {Math.abs(v).toFixed(1)}
+    </span>
+  )
+}
+
+export default async function RotationPage() {
+  const r = await getRotation()
+  const rows = r ? [...r.rows].sort((a, b) => b.shareNow - a.shareNow) : []
+  const lastWeek = r?.weeks[r.weeks.length - 1]
+
   return (
     <main className="bg-[var(--bg)] min-h-screen text-gray-100">
       <Navbar />
@@ -21,26 +46,100 @@ export default function RotationPage() {
           className="inline-block text-xs px-3 py-1 rounded-full mb-4 border"
           style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)', borderColor: 'rgba(var(--gold-rgb),0.3)', color: 'var(--gold)' }}
         >
-          Coming soon
+          Beta
         </div>
         <h1 className="text-3xl md:text-4xl font-medium mb-3">
           Sector <span style={{ color: 'var(--gold)' }}>Rotation</span>
         </h1>
         <p className="text-gray-500 text-sm max-w-md mx-auto">
-          Seven Solana sectors and their share of market cap, week by week. Plus live DEX volume by sector.
+          Where money is moving on Solana. Seven sectors and their share of market cap, week by week.
         </p>
       </div>
 
-      <div className="max-w-3xl mx-auto px-6 md:px-8 py-12">
-        <div className="rounded-xl p-6 text-center text-sm text-gray-500" style={{ border: '1px solid rgba(var(--gold-rgb),0.2)', backgroundColor: 'rgba(var(--gold-rgb),0.04)' }}>
-          Charts are on the way.
-        </div>
+      <div className="max-w-4xl mx-auto px-6 md:px-8 py-10">
+        {!r || !lastWeek ? (
+          <div className="rounded-xl p-6 text-center text-sm text-gray-500" style={card}>
+            Sector data is not available right now. Please check back soon.
+          </div>
+        ) : (
+          <>
+            <p className="text-xl md:text-2xl font-medium mb-1">{headline(r)}</p>
+            <p className="text-xs text-gray-600 mb-8">
+              Week ending {fmtDate(lastWeek.end)}. 7-sector total {fmtB(lastWeek.total)}.
+            </p>
+
+            <section className="rounded-xl p-4 md:p-6 mb-8" style={card}>
+              <h2 className="text-sm text-gray-400 mb-3">Share of market cap, last 13 weeks</h2>
+              <RotationChart weeks={r.weeks} sectors={sectors.map((s) => ({ id: s.id, name: s.name }))} />
+            </section>
+
+            <section className="rounded-xl overflow-hidden mb-8" style={card}>
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-left text-xs text-gray-500" style={{ borderBottom: '1px solid rgba(var(--gold-rgb),0.2)' }}>
+                    <th className="px-4 py-3 font-normal">Sector</th>
+                    <th className="px-3 py-3 font-normal text-right">Share</th>
+                    <th className="px-3 py-3 font-normal text-right">1 week</th>
+                    <th className="px-3 py-3 font-normal text-right">4 weeks</th>
+                    <th className="px-4 py-3 font-normal text-right hidden sm:table-cell">Market cap</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((row) => (
+                    <tr key={row.id} style={{ borderBottom: '1px solid rgba(var(--gold-rgb),0.08)' }}>
+                      <td className="px-4 py-3">
+                        <span className="flex items-center gap-2 text-gray-200">
+                          <span className="inline-block w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: color(row.id) }} />
+                          {row.name}
+                        </span>
+                      </td>
+                      <td className="px-3 py-3 text-right tabular-nums text-gray-200">{(row.shareNow * 100).toFixed(1)}%</td>
+                      <td className="px-3 py-3 text-right"><Change v={row.change1w} /></td>
+                      <td className="px-3 py-3 text-right"><Change v={row.change4w} /></td>
+                      <td className="px-4 py-3 text-right tabular-nums text-gray-400 hidden sm:table-cell">{fmtB(row.mcapNow)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="px-4 py-3 text-xs text-gray-600">
+                Changes are in share points. ▲ 1.2 means the sector&apos;s share rose by 1.2 percentage points.
+              </p>
+            </section>
+          </>
+        )}
+
+        <section className="rounded-xl p-5 text-xs text-gray-500 leading-relaxed space-y-2" style={card}>
+          <h2 className="text-sm text-gray-400">How this works</h2>
+          <p>
+            Each sector is today&apos;s top 15 coins by market cap. A coin must be in CoinGecko&apos;s Solana Ecosystem
+            category and in the sector&apos;s own category. A coin in two sectors counts once, in the first that applies.
+          </p>
+          <p>
+            Only coins whose home chain is Solana count. Coins that mainly live on other chains, like LINK, are left out.
+            Tokenized stocks such as xStocks live on many chains, so we count only the part on Solana. That Solana share
+            comes from tokens.xyz and is applied to the full 13 weeks.
+          </p>
+          <p>
+            SOL and stablecoins are left out. They are so large they would hide the movement between sectors.
+          </p>
+          <p>
+            Each week is the average of 7 daily market caps. Share is a sector&apos;s market cap divided by the total of
+            all 7. The list uses today&apos;s top 15 coins, so coins that died earlier in the window are not counted, and
+            new coins count as zero before they launched.
+          </p>
+          <p>Not financial advice.</p>
+        </section>
 
         <p className="text-xs text-gray-600 mt-8 text-center">
           Data by{' '}
           <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold)' }}>
             CoinGecko API
           </a>
+          . Solana supply of tokenized stocks by{' '}
+          <a href="https://tokens.xyz" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold)' }}>
+            tokens.xyz
+          </a>
+          .
         </p>
       </div>
 
