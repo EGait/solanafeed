@@ -88,8 +88,6 @@ export default function Navbar() {
 
             <a href="/discovery" onClick={() => track('discovery_click', { placement: 'navbar' })} className={`${link} whitespace-nowrap`}>Startup Discovery</a>
             <a href="/news" className={link}>News</a>
-            <a href="/learn" className={link}>Learn</a>
-            <a href="/about" className={link}>About</a>
           </div>
 
           <div className="flex items-center gap-3">
@@ -128,8 +126,6 @@ export default function Navbar() {
 
             <a href="/discovery" onClick={() => { setMenuOpen(false); track('discovery_click', { placement: 'mobile_menu' }) }} className={mobileLink}>Startup Discovery</a>
             <a href="/news" onClick={() => setMenuOpen(false)} className={mobileLink}>News</a>
-            <a href="/learn" onClick={() => setMenuOpen(false)} className={mobileLink}>Learn</a>
-            <a href="/about" onClick={() => setMenuOpen(false)} className={mobileLink}>About</a>
             <a href="/swap" onClick={() => { setMenuOpen(false); track('swap_click', { token: 'none', placement: 'mobile_menu' }) }} className="text-sm px-4 py-2 rounded-lg text-center font-medium" style={{ backgroundColor: 'var(--gold)', color: 'var(--bg)' }}>
               Launch Jupiter Swap
             </a>

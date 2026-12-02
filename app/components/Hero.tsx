@@ -23,7 +23,7 @@ export default function Hero() {
         </span>
       </h1>
       <p className="text-gray-500 text-sm md:text-base max-w-md md:max-w-xl mx-auto mb-5 leading-relaxed">
-        Top projects , breaking news, and token swaps — all in one place for the Solana ecosystem.
+        Live Solana data, research and news. Swap with Jupiter.
       </p>
       <div className="flex flex-wrap gap-2 justify-center">
         <button
@@ -39,27 +39,6 @@ export default function Hero() {
           style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
         >
           Startup Discovery
-        </button>
-        <button
-          onClick={() => router.push('/projects')}
-          className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg hover:opacity-80 transition-opacity border"
-          style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
-        >
-          Projects
-        </button>
-        <button
-          onClick={() => router.push('/rwas')}
-          className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg hover:opacity-80 transition-opacity border"
-          style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
-        >
-          RWAs
-        </button>
-        <button
-          onClick={() => router.push('/news')}
-          className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg hover:opacity-80 transition-opacity border"
-          style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
-        >
-          News
         </button>
         <button
           onClick={() => router.push('/swap')}

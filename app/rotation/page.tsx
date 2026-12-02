@@ -70,7 +70,7 @@ export default async function RotationPage() {
           className="inline-block text-xs px-3 py-1 rounded-full mb-4 border"
           style={{ backgroundColor: 'rgba(var(--gold-rgb),0.1)', borderColor: 'rgba(var(--gold-rgb),0.3)', color: 'var(--gold)' }}
         >
-          Beta
+          New
         </div>
         <h1 className="text-3xl md:text-4xl font-medium mb-3">
           Sector <span style={{ color: 'var(--gold)' }}>Rotation</span>

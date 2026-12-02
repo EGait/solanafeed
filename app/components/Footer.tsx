@@ -7,6 +7,7 @@ export default function Footer() {
         <a href="/license" className="text-xs text-gray-700 hover:text-gray-500 transition-colors">License</a>
         <a href="/copyright" className="text-xs text-gray-700 hover:text-gray-500 transition-colors">Copyright</a>
         <a href="/about" className="text-xs text-gray-700 hover:text-gray-500 transition-colors">About</a>
+        <a href="/learn" className="text-xs text-gray-700 hover:text-gray-500 transition-colors">Learn</a>
         <a href="/news" className="text-xs text-gray-700 hover:text-gray-500 transition-colors">News</a>
         <a href="/projects" className="text-xs text-gray-700 hover:text-gray-500 transition-colors">Projects</a>
         <a href="/swap" className="text-xs text-gray-700 hover:text-gray-500 transition-colors">Swap</a>
