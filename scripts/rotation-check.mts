@@ -69,3 +69,11 @@ for (const s of sectors) {
       (o ? ` (10 days ago: ${quadrantOf(o)})` : ''),
   )
 }
+
+// Weekly notes, newest first.
+const { weeklyNote } = await import('../app/lib/rotation-note.ts')
+console.log('\nWeekly notes:')
+for (let i = r.weeks.length - 1; i >= 1; i--) {
+  const n = weeklyNote(r.weeks, q, sectors, i)
+  if (n) console.log(`\n[${n.end}] ${n.sentences.join(' ')}`)
+}

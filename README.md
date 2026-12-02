@@ -38,6 +38,9 @@ Seven Solana sectors (Meme, Liquid staking, DeFi, AI, DePIN, RWA and tokenized s
 **What's on the page**
 
 - **Headline** written from the data with a template (no AI), e.g. "RWA and tokenized stocks gained 1.2 points of share this week."
+- **Auto-written weekly note** (templates, no AI): biggest share gain and loss, the 4-week trend, the size of the whole basket,
+  quadrant moves on the rotation map, and where 24h DEX volume is concentrated. An archive below the charts holds a note for
+  every past week in the data. Code: `app/lib/rotation-note.ts`.
 - **Share chart.** Each sector's share of the 7-sector total, weekly, 13 weeks. Hover or tap for exact values.
 - **Rotation map.** Trend (gaining share over 4 weeks) against momentum (speeding up this week), with 10-day trails and a play button that replays 50 days. Sectors move through Improving, Leading, Weakening, Lagging.
 - **Rotation table.** Share now, 1-week and 4-week change in share points, quadrant, 24h DEX volume, market cap.
@@ -63,6 +66,30 @@ All calls are server-side with the Analyst key, cached, and never made per page 
 
 Files: `scripts/rotation-sectors.mjs` (builds `app/data/rotation-sectors.json`), `app/lib/rotation.ts` (history),
 `app/lib/rotation-math.ts` (weekly shares and quadrant math, pure functions), `app/lib/rotation-volume.ts` (DEX volume).
+
+### Run it yourself (judges)
+
+The rotation page needs **only one key**: a CoinGecko API key on the Analyst plan (the onchain DEX volume endpoint needs it).
+
+```bash
+git clone https://github.com/EGait/solanafeed.git
+cd solanafeed
+npm install
+cp .env.example .env.local      # then set COINGECKO_API_KEY=...
+npm run build && npm start      # open http://localhost:3000/rotation
+```
+
+Every other key in `.env.example` is optional. Without them the rest of the site still loads with less data (no chat
+replies, fewer RWA stats), and `/rotation` works in full. We tested this by building with only `COINGECKO_API_KEY` set.
+
+`TOKENS_API_KEY` is only needed to **rebuild** the sector list with `scripts/rotation-sectors.mjs`. The Solana share of each
+tokenized stock is saved in `app/data/rotation-sectors.json`, so the page itself never calls tokens.xyz.
+
+To print the weekly table, quadrant positions and every weekly note in the terminal:
+
+```bash
+node --env-file=.env.local scripts/rotation-check.mts
+```
 
 ### How Solana is used
 

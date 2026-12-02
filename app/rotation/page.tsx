@@ -10,6 +10,7 @@ import RotationChart from '../components/RotationChart'
 import QuadrantMap from '../components/QuadrantMap'
 import { quadrantOf } from '../lib/rotation-math'
 import { getSectorVolume } from '../lib/rotation-volume'
+import { volumeSentence, weeklyNote } from '../lib/rotation-note'
 import TimeAgo from '../components/TimeAgo'
 import ShareRotation from '../components/ShareRotation'
 import EmbedCode from '../components/EmbedCode'
@@ -49,6 +50,15 @@ export default async function RotationPage() {
   const rows = r ? [...r.rows].sort((a, b) => b.shareNow - a.shareNow) : []
   const lastWeek = r?.weeks[r.weeks.length - 1]
   const latestQ = r?.quadrant[r.quadrant.length - 1]
+  // Auto-written notes: this week first, then every earlier week we have data for.
+  const notes = r
+    ? r.weeks
+        .map((_, i) => weeklyNote(r.weeks, r.quadrant, sectors, i))
+        .filter((n): n is NonNullable<typeof n> => n !== null)
+        .reverse()
+    : []
+  const volLine =
+    r && vol ? volumeSentence(vol.sectors, Object.fromEntries(r.rows.map((x) => [x.id, x.shareNow])), sectors) : null
   const sectorRefs = sectors.map((s) => ({ id: s.id, name: s.name }))
 
   return (
@@ -88,6 +98,21 @@ export default async function RotationPage() {
                 <EmbedCode />
               </div>
             </div>
+
+            {notes[0] && (
+              <section className="rounded-xl p-4 md:p-6 mb-8" style={card}>
+                <h2 className="text-xs font-medium uppercase tracking-widest mb-2" style={{ color: 'var(--gold)' }}>
+                  This week&apos;s note
+                </h2>
+                <p className="text-sm text-gray-300 leading-relaxed">
+                  {notes[0].sentences.join(' ')}
+                  {volLine ? ` ${volLine}` : ''}
+                </p>
+                <p className="text-xs text-gray-600 mt-3">
+                  Written automatically from the data every week. No AI. <CoinGeckoCredit />.
+                </p>
+              </section>
+            )}
 
             <section className="rounded-xl p-4 md:p-6 mb-8" style={card}>
               <h2 className="text-sm text-gray-400 mb-3">Share of market cap, last 13 weeks</h2>
@@ -184,6 +209,26 @@ export default async function RotationPage() {
               </section>
             )}
           </>
+        )}
+
+        {notes.length > 1 && (
+          <section className="rounded-xl p-4 md:p-6 mb-8" style={card}>
+            <h2 className="text-sm text-gray-400 mb-3">Past weekly notes</h2>
+            <div className="space-y-2">
+              {notes.slice(1).map((n) => (
+                <details key={n.end} className="group">
+                  <summary className="cursor-pointer text-sm text-gray-300 list-none flex items-center gap-2">
+                    <span className="text-xs transition-transform group-open:rotate-90" style={{ color: 'var(--gold)' }}>
+                      ▸
+                    </span>
+                    Week ending {fmtDate(n.end)}
+                  </summary>
+                  <p className="text-sm text-gray-400 leading-relaxed mt-2 pl-5">{n.sentences.join(' ')}</p>
+                </details>
+              ))}
+            </div>
+            <CoinGeckoCredit className="block text-xs text-gray-600 mt-4" />
+          </section>
         )}
 
         <RwaHeatmap />
