@@ -15,6 +15,7 @@ import TimeAgo from '../components/TimeAgo'
 import ShareRotation from '../components/ShareRotation'
 import EmbedCode from '../components/EmbedCode'
 import RwaHeatmap from '../components/RwaHeatmap'
+import WalletSectors from '../components/WalletSectors'
 import { CoinGeckoCredit, GeckoTerminalCredit } from '../components/Attribution'
 import { getRotation, headline, sectors } from '../lib/rotation'
 
@@ -170,6 +171,25 @@ export default async function RotationPage() {
                 <CoinGeckoCredit />. DEX volume: <GeckoTerminalCredit />.
               </p>
             </section>
+
+            {vol && (
+              <section className="rounded-xl p-4 md:p-6 mb-8" style={card}>
+                <h2 className="text-sm text-gray-400 mb-1">Your wallet vs the market</h2>
+                <p className="text-xs text-gray-500 mb-4">
+                  Connect a Solana wallet, or paste any address, to see how your tokens split across the 7 sectors next to
+                  the market&apos;s split.
+                </p>
+                <WalletSectors
+                  coins={sectors.flatMap((s) => s.coins.filter((c) => c.mint).map((c) => ({ mint: c.mint as string, symbol: c.symbol, sector: s.id })))}
+                  prices={vol.prices}
+                  sectors={sectorRefs}
+                  marketShare={Object.fromEntries(r.rows.map((x) => [x.id, x.shareNow]))}
+                />
+                <p className="text-xs text-gray-600 mt-2">
+                  Prices: <GeckoTerminalCredit />, Solana onchain.
+                </p>
+              </section>
+            )}
 
             {vol && (
               <section className="rounded-xl p-4 md:p-6 mb-8" style={card}>

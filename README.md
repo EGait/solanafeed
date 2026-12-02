@@ -41,6 +41,7 @@ starting with `e7b905c` (Dec 2, 2026), is hackathon work. See them with `git log
 | Share image for X, drawn from live data | `app/rotation/opengraph-image.tsx` |
 | Embeddable charts | `app/embed/rotation/page.tsx`, `app/components/EmbedCode.tsx` |
 | Charts and UI pieces | `app/components/RotationChart.tsx`, `QuadrantMap.tsx`, `RotationHome.tsx`, `ShareRotation.tsx`, `TimeAgo.tsx`, `Attribution.tsx` |
+| Wallet vs the market | `app/components/WalletSectors.tsx` |
 | Data and math | `app/lib/rotation.ts`, `rotation-math.ts`, `rotation-note.ts`, `rotation-volume.ts`, `app/data/rotation-sectors.json` |
 | Scripts | `scripts/rotation-sectors.mjs` (builds the sector list), `scripts/rotation-check.mts` (prints every number) |
 | Docs | this README section, `.env.example`, `docs/` screenshots |
@@ -83,6 +84,8 @@ week, and the charts can be shared on X or embedded in a newsletter.
 - **Rotation map.** Trend (gaining share over 4 weeks) against momentum (speeding up this week), with 10-day trails and a play button that replays 50 days. Sectors move through Improving, Leading, Weakening, Lagging.
 - **Rotation table.** Share now, 1-week and 4-week change in share points, quadrant, 24h DEX volume, market cap.
 - **Live DEX volume by sector.** 24h Solana DEX volume for the same coins, refreshed every 15 minutes.
+- **Your wallet vs the market.** Connect a Solana wallet (Phantom, Solflare, Coinbase, Seeker) or paste any address,
+  read-only, and see your tokens split across the 7 sectors next to the market's split, valued at live Solana onchain prices.
 - **Share on X** with a share image drawn from live data, and **embeddable charts** (`/embed/rotation?chart=share|map&theme=dark|light`).
 - Also on the homepage, and the site's AI assistant can answer "what's rotating on Solana?" from the same data.
 - Every chart credits the data next to it, worded per the CoinGecko attribution guide (CoinGecko API for market caps, GeckoTerminal for DEX volume).
@@ -99,7 +102,7 @@ All calls are server-side with the Analyst key, cached, and never made per page 
 | `/coins/markets?category=…` | Sector members: `solana-ecosystem` intersected with each sector category | build script |
 | `/coins/{id}` | Home chain (`asset_platform_id`) and Solana mint (`platforms.solana`) | build script |
 | `/coins/{id}/market_chart?days=92&interval=daily` | Daily market cap history for all 105 sector coins | 24 h |
-| `/onchain/networks/solana/tokens/multi/{mints}` | Live 24h Solana DEX volume per coin (GeckoTerminal data) | 15 min |
+| `/onchain/networks/solana/tokens/multi/{mints}` | Live 24h Solana DEX volume and onchain USD price per coin (GeckoTerminal data) | 15 min |
 | `/key` | Check plan and rate limit during setup | manual |
 
 Files: `scripts/rotation-sectors.mjs` (builds `app/data/rotation-sectors.json`), `app/lib/rotation.ts` (history),
@@ -137,6 +140,10 @@ node --env-file=.env.local scripts/rotation-check.mts
   per mint comes from [tokens.xyz](https://tokens.xyz) (Solana Foundation registry), and the mint must be one the
   registry recognizes.
 - DEX volume is Solana onchain trading only, looked up by each coin's Solana mint address.
+- **Wallet view:** the user connects a Solana wallet (Solana wallet adapter, Mobile Wallet Adapter, Seeker) or pastes an
+  address. The browser reads that wallet's SPL Token and Token-2022 accounts from Solana RPC (`getParsedTokenAccountsByOwner`),
+  matches them to the sector coins by mint, and values them at GeckoTerminal's Solana onchain price. Read-only: nothing is
+  signed, and the address is never sent to our server or to analytics.
 
 ### Method
 
