@@ -48,6 +48,13 @@ export default function Hero() {
           Projects
         </button>
         <button
+          onClick={() => router.push('/rwas')}
+          className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg hover:opacity-80 transition-opacity border"
+          style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
+        >
+          RWAs
+        </button>
+        <button
           onClick={() => router.push('/news')}
           className="text-sm md:text-base px-4 py-2 md:px-6 md:py-2.5 rounded-lg hover:opacity-80 transition-opacity border"
           style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
