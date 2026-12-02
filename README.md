@@ -2,9 +2,9 @@
 
 **The Solana ecosystem hub** — news, project discovery, token swapping, and DeFi comparisons in one place.
 
-🌐 **Live at [solanafeed.com](https://solanafeed.com)**
+🌐 **Live at [solanafeed.com](https://www.solanafeed.com)**
 
-<img width="1882" height="887" alt="HomePage Screenshot" src="https://github.com/user-attachments/assets/47f9884a-765a-4e0a-a2c0-6d526fe71080" />
+![SolanaFeed homepage, December 2026](docs/homepage.png)
 
 
 ---
