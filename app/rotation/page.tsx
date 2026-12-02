@@ -12,6 +12,7 @@ import QuadrantMap from '../components/QuadrantMap'
 import { quadrantOf } from '../lib/rotation-math'
 import { getSectorVolume } from '../lib/rotation-volume'
 import TimeAgo from '../components/TimeAgo'
+import ShareRotation from '../components/ShareRotation'
 import { getRotation, headline, sectors } from '../lib/rotation'
 
 // Rebuild every 15 minutes for live DEX volume. Coin histories stay cached 24h.
@@ -20,6 +21,7 @@ export const revalidate = 900
 export const metadata: Metadata = {
   title: 'Solana Sector Rotation Map | SolanaFeed',
   description: 'Which Solana sectors are gaining or losing share of market cap, week by week.',
+  twitter: { card: 'summary_large_image' },
 }
 
 const card = { border: '1px solid rgba(var(--gold-rgb),0.2)', backgroundColor: 'rgba(var(--gold-rgb),0.04)' }
@@ -75,9 +77,12 @@ export default async function RotationPage() {
         ) : (
           <>
             <p className="text-xl md:text-2xl font-medium mb-1">{headline(r)}</p>
-            <p className="text-xs text-gray-600 mb-8">
-              Week ending {fmtDate(lastWeek.end)}. 7-sector total {fmtB(lastWeek.total)}.
-            </p>
+            <div className="flex items-center justify-between gap-3 flex-wrap mb-8">
+              <p className="text-xs text-gray-600">
+                Week ending {fmtDate(lastWeek.end)}. 7-sector total {fmtB(lastWeek.total)}.
+              </p>
+              <ShareRotation text={headline(r)} />
+            </div>
 
             <section className="rounded-xl p-4 md:p-6 mb-8" style={card}>
               <h2 className="text-sm text-gray-400 mb-3">Share of market cap, last 13 weeks</h2>

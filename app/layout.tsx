@@ -6,6 +6,8 @@ import ServiceWorker from './components/ServiceWorker'
 import ChatWidget from './components/ChatWidget'
 
 export const metadata: Metadata = {
+  // Makes share image links absolute (https://www.solanafeed.com/...), not localhost. www is the main domain.
+  metadataBase: new URL('https://www.solanafeed.com'),
   title: 'SolanaFeed — Your Daily Hub for Solana News, Projects and Swaps',
   description: 'SolanaFeed is your daily hub for everything Solana. Discover top projects, read breaking news, compare LSTs and stablecoins, and swap tokens powered by Jupiter — all in one place.',
   manifest: '/manifest.json',
