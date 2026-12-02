@@ -32,9 +32,6 @@ export default function Hero() {
           style={{ backgroundColor: 'var(--gold)', borderColor: 'var(--gold)', color: 'var(--bg)' }}
         >
           Startup Discovery
-          <span className="text-[10px] px-1.5 py-0.5 rounded font-medium" style={{ backgroundColor: 'var(--bg)', color: 'var(--gold)' }}>
-            NEW
-          </span>
         </button>
         <button
           onClick={() => router.push('/projects')}
