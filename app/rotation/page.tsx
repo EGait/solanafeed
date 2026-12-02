@@ -110,7 +110,7 @@ export default async function RotationPage() {
                   {volLine ? ` ${volLine}` : ''}
                 </p>
                 <p className="text-xs text-gray-600 mt-3">
-                  Written automatically from the data every week. No AI. <CoinGeckoCredit />.
+                  Written automatically from the data every week, so every number is exact. <CoinGeckoCredit />.
                 </p>
               </section>
             )}

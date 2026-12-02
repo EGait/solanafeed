@@ -10,7 +10,7 @@ Do not script exact figures in advance, they change.
 
 ## 0:20 to 0:50. The answer in one glance
 - Read the headline and **This week's note** out loud.
-- "This note writes itself every week from CoinGecko API data. No AI, just the numbers."
+- "This note writes itself every week, straight from the CoinGecko API data, so every number is exact."
 - Open **Past weekly notes** for one older week.
 
 ## 0:50 to 1:25. Share chart and rotation map
