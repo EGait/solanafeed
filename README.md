@@ -27,6 +27,9 @@ SolanaFeed is a one-stop dashboard for anyone active in the Solana ecosystem —
 
 **Live: [solanafeed.com/rotation](https://www.solanafeed.com/rotation)** · Track: Analytics, Data & Media (CoinGecko API x Superteam)
 
+**Data:** [CoinGecko API](https://www.coingecko.com/en/api) for market caps, plus GeckoTerminal onchain DEX volume and prices,
+and [tokens.xyz](https://tokens.xyz) (Solana Foundation token registry) for the Solana share of tokenized stocks.
+
 ### What is new (built from Dec 1, 2026) and what existed before
 
 SolanaFeed was already live before the hackathon. The Sector Rotation Map is a **new, separate feature** built on top of it.
@@ -88,7 +91,7 @@ week, and the charts can be shared on X or embedded in a newsletter.
   read-only, and see your tokens split across the 7 sectors next to the market's split, valued at live Solana onchain prices.
 - **Share on X** with a share image drawn from live data, and **embeddable charts** (`/embed/rotation?chart=share|map&theme=dark|light`).
 - Also on the homepage, and the site's AI assistant can answer "what's rotating on Solana?" from the same data.
-- Every chart credits the data next to it, worded per the CoinGecko attribution guide (CoinGecko API for market caps, GeckoTerminal for DEX volume).
+- Every chart credits the data next to it, worded per the CoinGecko attribution guide (CoinGecko API for market caps, GeckoTerminal for DEX volume), and the page credits tokens.xyz for the Solana share of tokenized stocks.
 
 ![Rotation map](docs/rotation/rotation-map.png)
 
