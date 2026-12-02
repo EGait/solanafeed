@@ -67,6 +67,10 @@ but it is older work and not part of this entry.
 
 Seven Solana sectors (Meme, Liquid staking, DeFi, AI, DePIN, RWA and tokenized stocks, Gaming) and where money is moving between them.
 
+**Who it's for:** Solana traders, researchers and newsletter writers who want a quick, honest answer to "where is money
+rotating on Solana this week?" without building their own spreadsheet. It updates on its own, writes a short note every
+week, and the charts can be shared on X or embedded in a newsletter.
+
 ![Share of market cap, 13 weeks](docs/rotation/share-chart.png)
 
 **What's on the page**
@@ -147,7 +151,6 @@ node --env-file=.env.local scripts/rotation-check.mts
 
 ![Rotation table and live DEX volume](docs/rotation/table-volume.png)
 
-![Share image for X](docs/rotation/share-image.png)
 
 ---
 
