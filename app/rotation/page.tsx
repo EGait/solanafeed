@@ -22,10 +22,19 @@ import { getRotation, headline, sectors } from '../lib/rotation'
 // Rebuild every 15 minutes for live DEX volume. Coin histories stay cached 24h.
 export const revalidate = 900
 
+const metaTitle = 'Solana Sector Rotation Map'
+const metaDescription =
+  'Which Solana sectors are gaining or losing share of market cap, week by week. Meme, DeFi, liquid staking, AI, DePIN, RWA and gaming, with live DEX volume.'
+
 export const metadata: Metadata = {
-  title: 'Solana Sector Rotation Map | SolanaFeed',
-  description: 'Which Solana sectors are gaining or losing share of market cap, week by week.',
-  twitter: { card: 'summary_large_image' },
+  title: `${metaTitle} | SolanaFeed`,
+  description: metaDescription,
+  keywords: ['Solana sector rotation', 'Solana sectors', 'Solana market cap', 'Solana meme coins', 'Solana DeFi', 'Solana RWA', 'tokenized stocks'],
+  alternates: { canonical: '/rotation' },
+  // Set here so shares don't fall back to the homepage title and URL from app/layout.tsx.
+  // The share image comes from ./opengraph-image.tsx.
+  openGraph: { type: 'website', url: '/rotation', siteName: 'SolanaFeed', title: metaTitle, description: metaDescription },
+  twitter: { card: 'summary_large_image', site: '@SolanaFeedHQ', creator: '@SolanaFeedHQ', title: metaTitle, description: metaDescription },
 }
 
 const card = { border: '1px solid rgba(var(--gold-rgb),0.2)', backgroundColor: 'rgba(var(--gold-rgb),0.04)' }

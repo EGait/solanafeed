@@ -13,6 +13,8 @@ type Page = {
 
 const staticPages: Page[] = [
   { path: '', changeFrequency: 'daily', priority: 1 },
+  { path: '/rotation', changeFrequency: 'daily', priority: 0.9 },
+  { path: '/discovery', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/projects', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/news', changeFrequency: 'daily', priority: 0.9 },
   { path: '/rwas', changeFrequency: 'daily', priority: 0.8 },

@@ -6,6 +6,7 @@
 // share chart (--series-N), so a sector keeps one color everywhere.
 
 import { useEffect, useRef, useState } from 'react'
+import { track } from '../lib/analytics'
 import type { QuadrantDay } from '../lib/rotation-math'
 
 type SectorRef = { id: string; name: string }
@@ -114,6 +115,7 @@ export default function QuadrantMap({ days, sectors }: { days: QuadrantDay[]; se
         <button
           onClick={() => {
             if (t >= days.length - 1) setT(Math.min(TRAIL - 1, days.length - 1))
+            if (!playing) track('rotation_play', { page: window.location.pathname })
             setPlaying((p) => !p)
           }}
           className="text-xs px-3 py-1.5 rounded-lg border hover:opacity-80 transition-opacity shrink-0"

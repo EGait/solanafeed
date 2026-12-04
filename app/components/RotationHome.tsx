@@ -4,6 +4,7 @@
 import RotationChart from './RotationChart'
 import QuadrantMap from './QuadrantMap'
 import { CoinGeckoCredit } from './Attribution'
+import TrackedLink from './TrackedLink'
 import { getRotation, headline, sectors } from '../lib/rotation'
 
 export default async function RotationHome() {
@@ -28,16 +29,18 @@ export default async function RotationHome() {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <a
+            <TrackedLink
+              event="rotation_click"
+              params={{ placement: 'home_wallet' }}
               href="/rotation#wallet"
               className="text-sm px-3 py-1.5 rounded-lg font-medium hover:opacity-90 transition-opacity"
               style={{ backgroundColor: 'var(--gold)', color: 'var(--bg)' }}
             >
               Compare your wallet
-            </a>
-            <a href="/rotation" className="text-sm hover:opacity-80 transition-opacity" style={{ color: 'var(--gold)' }}>
+            </TrackedLink>
+            <TrackedLink event="rotation_click" params={{ placement: 'home_full_map' }} href="/rotation" className="text-sm hover:opacity-80 transition-opacity" style={{ color: 'var(--gold)' }}>
               Full map →
-            </a>
+            </TrackedLink>
           </div>
         </div>
         <p className="text-lg md:text-xl font-medium mt-3 mb-5">{headline(res)}</p>
