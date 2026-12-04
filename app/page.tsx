@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import FeaturedResearch from './components/FeaturedResearch'
@@ -11,6 +12,8 @@ import Footer from './components/Footer'
 
 // Rotation block reads cached CoinGecko data; rebuild at most every 6 hours.
 export const revalidate = 21600
+
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 export default function Home() {
   return (

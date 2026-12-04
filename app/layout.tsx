@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    url: 'https://solanafeed.com',
+    // No url here: it would be inherited by any page without its own openGraph.
     title: 'SolanaFeed — Your Daily Hub for Solana News, Projects and Swaps',
     description: 'SolanaFeed is your daily hub for everything Solana. Discover top projects, read breaking news, compare LSTs and stablecoins, and swap tokens powered by Jupiter — all in one place.',
     siteName: 'SolanaFeed',
