@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-04T19:27:34.028Z",
+  "builtAt": "2026-12-07T15:31:43.777Z",
   "topN": 15,
   "sectors": [
     {
@@ -10,17 +10,17 @@
       ],
       "coins": [
         {
-          "id": "pudgy-penguins",
-          "symbol": "PENGU",
-          "name": "Pudgy Penguins",
-          "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
-          "solanaShare": 1
-        },
-        {
           "id": "official-trump",
           "symbol": "TRUMP",
           "name": "Official Trump",
           "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+          "solanaShare": 1
+        },
+        {
+          "id": "pudgy-penguins",
+          "symbol": "PENGU",
+          "name": "Pudgy Penguins",
+          "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
           "solanaShare": 1
         },
         {
@@ -52,13 +52,6 @@
           "solanaShare": 1
         },
         {
-          "id": "comedian",
-          "symbol": "BAN",
-          "name": "Comedian",
-          "mint": "9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump",
-          "solanaShare": 1
-        },
-        {
           "id": "melania-meme",
           "symbol": "MELANIA",
           "name": "Melania Meme",
@@ -66,10 +59,24 @@
           "solanaShare": 1
         },
         {
+          "id": "comedian",
+          "symbol": "BAN",
+          "name": "Comedian",
+          "mint": "9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump",
+          "solanaShare": 1
+        },
+        {
           "id": "book-of-meme",
           "symbol": "BOME",
           "name": "BOOK OF MEME",
           "mint": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+          "solanaShare": 1
+        },
+        {
+          "id": "moo-deng",
+          "symbol": "MOODENG",
+          "name": "Moo Deng",
+          "mint": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
           "solanaShare": 1
         },
         {
@@ -84,13 +91,6 @@
           "symbol": "POPCAT",
           "name": "Popcat",
           "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
-          "solanaShare": 1
-        },
-        {
-          "id": "moo-deng",
-          "symbol": "MOODENG",
-          "name": "Moo Deng",
-          "mint": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
           "solanaShare": 1
         },
         {
@@ -297,17 +297,17 @@
           "solanaShare": 1
         },
         {
-          "id": "jito-governance-token",
-          "symbol": "JTO",
-          "name": "Jito",
-          "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
-          "solanaShare": 1
-        },
-        {
           "id": "meteora",
           "symbol": "MET",
           "name": "Meteora",
           "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+          "solanaShare": 1
+        },
+        {
+          "id": "jito-governance-token",
+          "symbol": "JTO",
+          "name": "Jito",
+          "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
           "solanaShare": 1
         },
         {
@@ -370,17 +370,17 @@
           "solanaShare": 1
         },
         {
-          "id": "nosana",
-          "symbol": "NOS",
-          "name": "Nosana",
-          "mint": "nosXBVoaCTtYdLvKY6Csb4AC8JCdQKKAaWYtx2ZMoo7",
-          "solanaShare": 1
-        },
-        {
           "id": "ai-rig-complex",
           "symbol": "ARC",
           "name": "AI Rig Complex",
           "mint": "61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump",
+          "solanaShare": 1
+        },
+        {
+          "id": "nosana",
+          "symbol": "NOS",
+          "name": "Nosana",
+          "mint": "nosXBVoaCTtYdLvKY6Csb4AC8JCdQKKAaWYtx2ZMoo7",
           "solanaShare": 1
         },
         {
@@ -391,13 +391,6 @@
           "solanaShare": 1
         },
         {
-          "id": "pippin",
-          "symbol": "PIPPIN",
-          "name": "pippin",
-          "mint": "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
-          "solanaShare": 1
-        },
-        {
           "id": "kled-ai",
           "symbol": "KLED",
           "name": "Kled AI",
@@ -405,17 +398,10 @@
           "solanaShare": 1
         },
         {
-          "id": "perle",
-          "symbol": "PRL",
-          "name": "Perle",
-          "mint": "PERLEQKUNUp1dgFZ8EvyXHdN9d6ZQqfGxALDvfs6pDs",
-          "solanaShare": 1
-        },
-        {
-          "id": "griffain",
-          "symbol": "GRIFFAIN",
-          "name": "GRIFFAIN",
-          "mint": "KENJSUYLASHUMfHyy5o4Hp2FdNqZg1AsUPhfH2kYvEP",
+          "id": "pippin",
+          "symbol": "PIPPIN",
+          "name": "pippin",
+          "mint": "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
           "solanaShare": 1
         },
         {
@@ -426,6 +412,13 @@
           "solanaShare": 1
         },
         {
+          "id": "perle",
+          "symbol": "PRL",
+          "name": "Perle",
+          "mint": "PERLEQKUNUp1dgFZ8EvyXHdN9d6ZQqfGxALDvfs6pDs",
+          "solanaShare": 1
+        },
+        {
           "id": "natix-network",
           "symbol": "NATIX",
           "name": "NATIX Network",
@@ -433,10 +426,10 @@
           "solanaShare": 1
         },
         {
-          "id": "swarms",
-          "symbol": "SWARMS",
-          "name": "Swarms",
-          "mint": "74SBV4zDXxTRgv1pEMoECskKBkZHc2yGPnc7GYVepump",
+          "id": "griffain",
+          "symbol": "GRIFFAIN",
+          "name": "GRIFFAIN",
+          "mint": "KENJSUYLASHUMfHyy5o4Hp2FdNqZg1AsUPhfH2kYvEP",
           "solanaShare": 1
         },
         {
@@ -447,6 +440,13 @@
           "solanaShare": 1
         },
         {
+          "id": "swarms",
+          "symbol": "SWARMS",
+          "name": "Swarms",
+          "mint": "74SBV4zDXxTRgv1pEMoECskKBkZHc2yGPnc7GYVepump",
+          "solanaShare": 1
+        },
+        {
           "id": "o-intelligence-coin",
           "symbol": "OI",
           "name": "O Intelligence Coin",
@@ -454,10 +454,10 @@
           "solanaShare": 1
         },
         {
-          "id": "clawpump-tech",
-          "symbol": "CLAW",
-          "name": "clawpump.tech",
-          "mint": "739dnZEG4yaBWFsY8L8ZwrfhGG6dhtCSercW8Umspump",
+          "id": "codec-flow",
+          "symbol": "CODEC",
+          "name": "Codec Flow",
+          "mint": "69LjZUUzxj3Cb3Fxeo1X4QpYEQTboApkhXTysPpbpump",
           "solanaShare": 1
         }
       ]
@@ -512,13 +512,6 @@
           "solanaShare": 1
         },
         {
-          "id": "loopin-network",
-          "symbol": "LOOPIN",
-          "name": "LooPIN Network",
-          "mint": "CHX3FSxGYSJ2LHeQTcGp2oMAoBNngtJ73jsuamMUnZQx",
-          "solanaShare": 1
-        },
-        {
           "id": "onocoy-token",
           "symbol": "ONO",
           "name": "Onocoy Token",
@@ -533,10 +526,10 @@
           "solanaShare": 1
         },
         {
-          "id": "375ai",
-          "symbol": "EAT",
-          "name": "375ai",
-          "mint": "375aiUqZERLrB9sHtsArKr4nuWCgBrtqibUDBMGeLvZC",
+          "id": "loopin-network",
+          "symbol": "LOOPIN",
+          "name": "LooPIN Network",
+          "mint": "CHX3FSxGYSJ2LHeQTcGp2oMAoBNngtJ73jsuamMUnZQx",
           "solanaShare": 1
         },
         {
@@ -544,6 +537,13 @@
           "symbol": "IOT",
           "name": "Helium IOT",
           "mint": "iotEVVZLEywoTn1QdwNPddxPWszn3zFhEot3MfL9fns",
+          "solanaShare": 1
+        },
+        {
+          "id": "375ai",
+          "symbol": "EAT",
+          "name": "375ai",
+          "mint": "375aiUqZERLrB9sHtsArKr4nuWCgBrtqibUDBMGeLvZC",
           "solanaShare": 1
         },
         {
@@ -603,42 +603,42 @@
           "symbol": "NVDAX",
           "name": "NVIDIA xStock",
           "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
-          "solanaShare": 0.5048
+          "solanaShare": 0.5141
         },
         {
           "id": "tesla-xstock",
           "symbol": "TSLAX",
           "name": "Tesla xStock",
           "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
-          "solanaShare": 0.8753
+          "solanaShare": 0.878
         },
         {
           "id": "microstrategy-xstock",
           "symbol": "MSTRX",
           "name": "MicroStrategy xStock",
           "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
-          "solanaShare": 0.6353
-        },
-        {
-          "id": "spacex-xstocks",
-          "symbol": "SPCXX",
-          "name": "SpaceX xStock",
-          "mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
-          "solanaShare": 0.6265
+          "solanaShare": 0.6371
         },
         {
           "id": "circle-xstock",
           "symbol": "CRCLX",
           "name": "Circle xStock",
           "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
-          "solanaShare": 0.474
+          "solanaShare": 0.4755
+        },
+        {
+          "id": "spacex-xstocks",
+          "symbol": "SPCXX",
+          "name": "SpaceX xStock",
+          "mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
+          "solanaShare": 0.6189
         },
         {
           "id": "alphabet-xstock",
           "symbol": "GOOGLX",
           "name": "Alphabet xStock",
           "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
-          "solanaShare": 0.5612
+          "solanaShare": 0.5564
         },
         {
           "id": "obligate-trade-finance-yield",
@@ -652,7 +652,7 @@
           "symbol": "ANTX",
           "name": "Anthropic xStock",
           "mint": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
-          "solanaShare": 0.9046
+          "solanaShare": 0.8844
         },
         {
           "id": "openai-republic-pre-ipo",
@@ -662,18 +662,11 @@
           "solanaShare": 1
         },
         {
-          "id": "sandisk-corporation-xstock",
-          "symbol": "SNDKX",
-          "name": "Sandisk Corporation xStock",
-          "mint": "Xswbpc8UqU6e1j9QZEWCjBMjyvz4twqD7PCy6j2e7jj",
-          "solanaShare": 0.7506
-        },
-        {
           "id": "intel-xstock",
           "symbol": "INTCX",
           "name": "Intel xStock",
           "mint": "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM",
-          "solanaShare": 0.5882
+          "solanaShare": 0.6007
         },
         {
           "id": "spacex-backpack-securities",
@@ -688,6 +681,13 @@
           "name": "SpaceX (Republic Pre-IPO)",
           "mint": "4HtfQVWujUfTmZJbtDjSjdJPmqYyri4BpnipjqsD9HLS",
           "solanaShare": 1
+        },
+        {
+          "id": "apple-xstock",
+          "symbol": "AAPLX",
+          "name": "Apple xStock",
+          "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+          "solanaShare": 0.9457
         }
       ]
     },
@@ -790,17 +790,17 @@
           "solanaShare": 1
         },
         {
-          "id": "exfil-fun",
-          "symbol": "EXFIL",
-          "name": "Exfil.fun",
-          "mint": "6FhVPctYg363pQbs4iSvqyHe2cJzfsvFD96gePy6pump",
-          "solanaShare": 1
-        },
-        {
           "id": "freya-by-virtuals",
           "symbol": "FREYA",
           "name": "Freya Protocol",
           "mint": "AzVCECC5zr21ikYQne4Xtoh3SVg848duPHUHb3M7bonk",
+          "solanaShare": 1
+        },
+        {
+          "id": "exfil-fun",
+          "symbol": "EXFIL",
+          "name": "Exfil.fun",
+          "mint": "6FhVPctYg363pQbs4iSvqyHe2cJzfsvFD96gePy6pump",
           "solanaShare": 1
         }
       ]
