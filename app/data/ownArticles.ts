@@ -1,5 +1,13 @@
 export const ownArticles = [
   {
+  title: "Solana Is Going Post-Quantum. Here Is the Plan, and Why It Moved Up.",
+  link: "/news/post-quantum",
+  date: "2026-12-06",
+  summary: "Solana core developers are targeting March 31, 2027 for quantum resistant asset protection on mainnet and the end of 2027 for Quantumglow, a consensus upgrade. We explain recovery keys, why Solana addresses are exposed, how AI raised the urgency, and what holders need to do (nothing yet).",
+  image: "/post-quantum-deepdive.jpg",
+  own: true,
+},
+  {
   title: "The Solana Foundation Now Backs CoinGecko. Here Is What Changes, and What Does Not.",
   link: "/news/coingecko",
   date: "2026-11-25",
