@@ -55,6 +55,24 @@ export default function Hero() {
         </button>
       </div>
 
+      {/* Asset pages: smaller second row so the main buttons stay the focus */}
+      <div className="flex flex-wrap gap-2 justify-center mt-3">
+        {[
+          { href: '/rwas', label: 'RWAs' },
+          { href: '/lsts', label: 'LSTs' },
+          { href: '/stablecoins', label: 'Stablecoins' },
+        ].map((b) => (
+          <button
+            key={b.href}
+            onClick={() => { track('hero_asset_click', { page: b.label }); router.push(b.href) }}
+            className="text-xs md:text-sm px-3 py-1.5 md:px-4 rounded-full hover:opacity-80 transition-opacity border"
+            style={{ borderColor: 'rgba(var(--gold-rgb),0.4)', backgroundColor: 'rgba(var(--gold-rgb),0.04)', color: 'var(--gold)' }}
+          >
+            {b.label}
+          </button>
+        ))}
+      </div>
+
       {/* Ask bar — compact mode, sits right under the buttons */}
       <div className="mt-8">
         <HeroChat compact />
