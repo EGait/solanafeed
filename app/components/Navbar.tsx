@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import ThemeToggle from './ThemeToggle'
 import { track } from '../lib/analytics'
 
@@ -38,18 +39,18 @@ export default function Navbar() {
     <>
       <nav className="fixed top-0 left-0 right-0 z-50 border-b bg-[var(--bg)]/95 backdrop-blur-sm" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
         <div className="flex items-center justify-between px-6 py-4">
-          <a href="/" className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
             <img src="/icon.png" alt="SolanaFeed" className="logo-dark h-8 w-8 object-contain" />
             <img src="/icon-light.png" alt="SolanaFeed" className="logo-light h-8 w-8 object-contain" />
             <span className="text-xl font-medium" style={{ color: 'var(--gold)' }}>SolanaFeed</span>
-          </a>
+          </Link>
 
           <div className="hidden lg:flex items-center gap-6">
-            <a href="/" className={link}>Home</a>
+            <Link href="/" className={link}>Home</Link>
             <a href="/rotation" onClick={() => track('rotation_click', { placement: 'navbar' })} className="whitespace-nowrap text-sm px-3 py-1 rounded-lg font-medium border hover:opacity-80 transition-opacity" style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}>
               Sector Rotation
             </a>
-            <a href="/projects" className={link}>Projects</a>
+            <Link href="/projects" className={link}>Projects</Link>
 
             <div
               ref={marketsRef}
@@ -110,11 +111,11 @@ export default function Navbar() {
 
         {menuOpen && (
           <div className="lg:hidden border-t px-6 py-4 flex flex-col gap-4" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
-            <a href="/" onClick={() => setMenuOpen(false)} className={mobileLink}>Home</a>
+            <Link href="/" onClick={() => setMenuOpen(false)} className={mobileLink}>Home</Link>
             <a href="/rotation" onClick={() => { setMenuOpen(false); track('rotation_click', { placement: 'mobile_menu' }) }} className="self-start text-sm px-3 py-1 rounded-lg font-medium border" style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}>
               Sector Rotation
             </a>
-            <a href="/projects" onClick={() => setMenuOpen(false)} className={mobileLink}>Projects</a>
+            <Link href="/projects" onClick={() => setMenuOpen(false)} className={mobileLink}>Projects</Link>
 
             <div>
               <div className="text-xs uppercase tracking-widest mb-3" style={{ color: 'var(--gold)' }}>Markets</div>

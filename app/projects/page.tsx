@@ -179,7 +179,7 @@ export default function ProjectsPage() {
 
         {filtered.length === 0 && (
           <div className="text-center py-16 text-gray-600">
-            No projects found for "{search}"
+            No projects found for &quot;{search}&quot;
           </div>
         )}
       </div>

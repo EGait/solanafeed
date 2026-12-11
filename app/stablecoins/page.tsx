@@ -8,9 +8,9 @@ import { stablecoins } from '../data/stablecoins'
 
 export default function StablecoinsPage() {
   const [modalOpen, setModalOpen] = useState(false)
-  const [selectedCoin, setSelectedCoin] = useState<any>(null)
+  const [selectedCoin, setSelectedCoin] = useState<(typeof stablecoins)[number] | null>(null)
 
-  const openSwap = (coin: any) => {
+  const openSwap = (coin: (typeof stablecoins)[number]) => {
     setSelectedCoin(coin)
     setModalOpen(true)
   }

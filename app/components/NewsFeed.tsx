@@ -57,7 +57,7 @@ function SkeletonRow() {
 export default function NewsFeed() {
   const [articles, setArticles] = useState<Article[]>([])
   const [loading, setLoading] = useState(true)
-  const [hovered, setHovered] = useState<number | null>(null)
+  const [, setHovered] = useState<number | null>(null)
 
   useEffect(() => {
     const fetchNews = async () => {

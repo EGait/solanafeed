@@ -6,11 +6,11 @@ import { projects } from '../data/projects'
 
 export default function ProjectList() {
   const [modalOpen, setModalOpen] = useState(false)
-  const [selectedProject, setSelectedProject] = useState<any>(null)
+  const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null)
 
   const topProjects = projects.slice(0, 6)
 
-  const openSwap = (project: any) => {
+  const openSwap = (project: (typeof projects)[number]) => {
     setSelectedProject(project)
     setModalOpen(true)
   }

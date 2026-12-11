@@ -8,9 +8,9 @@ import { lsts } from '../data/lsts'
 
 export default function LSTsPage() {
   const [modalOpen, setModalOpen] = useState(false)
-  const [selectedLST, setSelectedLST] = useState<any>(null)
+  const [selectedLST, setSelectedLST] = useState<(typeof lsts)[number] | null>(null)
 
-  const openSwap = (lst: any) => {
+  const openSwap = (lst: (typeof lsts)[number]) => {
     setSelectedLST(lst)
     setModalOpen(true)
   }

@@ -62,6 +62,7 @@ export default function TopTokensTable() {
   }, [])
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional: load data on mount, then every 5 min
     fetchData()
     const interval = setInterval(fetchData, 5 * 60 * 1000) // refresh every 5 min
     return () => clearInterval(interval)
@@ -116,7 +117,7 @@ export default function TopTokensTable() {
           </div>
         ) : error || sorted.length === 0 ? (
           <div className="rounded-lg border px-6 py-10 text-center text-sm text-gray-500" style={{ borderColor: 'rgba(var(--gold-rgb),0.2)' }}>
-            Live data isn't available right now — check back soon.
+            Live data isn&apos;t available right now. Check back soon.
           </div>
         ) : (
           <div className="overflow-x-auto">

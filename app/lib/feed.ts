@@ -19,6 +19,7 @@ import { quadrantOf } from "./rotation-math";
 // ──────────────────────────────────────────────────────────────────────────────
 
 const NEWS_ITEMS = 15;
+type NewsItem = { title?: string; link?: string; date?: string; summary?: string; own?: boolean };
 const CACHE_MS = 5 * 60 * 1000;
 
 let cache: { at: number; text: string } | null = null;
@@ -40,7 +41,7 @@ function section(title: string, lines: string[], footer?: string): string {
 // ── Static sections (built once — these don't change at runtime) ──────────────
 const LST_SECTION = section(
   "Liquid Staking Tokens (LSTs)",
-  (lsts as any[]).slice(0, 12).map((x, i) => {
+  lsts.slice(0, 12).map((x, i) => {
     const sym = x.symbol && x.symbol !== x.name ? ` (${x.symbol})` : "";
     return `${i + 1}. ${x.name}${sym} — ${x.apy ?? "?"} APY, ${x.tvl ?? "?"} TVL. ${trim(x.description, 90)}`;
   }),
@@ -49,7 +50,7 @@ const LST_SECTION = section(
 
 const STABLE_SECTION = section(
   "Stablecoins",
-  (stablecoins as any[]).slice(0, 12).map((x, i) => {
+  stablecoins.slice(0, 12).map((x, i) => {
     const sym = x.symbol && x.symbol !== x.name ? ` (${x.symbol})` : "";
     const issuer = x.issuer ? `${x.issuer}, ` : "";
     const peg = x.peg ? `peg ${x.peg}${x.pegStatus ? ` (${x.pegStatus})` : ""}, ` : "";
@@ -60,19 +61,19 @@ const STABLE_SECTION = section(
 
 const RWA_SECTION = section(
   "Tokenized Stocks / RWAs (xStocks)",
-  (tokenizedStocks as any[]).slice(0, 20).map((x, i) => `${i + 1}. ${x.ticker} — ${x.name}${x.underlying ? ` (${x.underlying})` : ""}`),
+  tokenizedStocks.slice(0, 20).map((x, i) => `${i + 1}. ${x.ticker} — ${x.name}${x.underlying ? ` (${x.underlying})` : ""}`),
   "(Full list at /rwas)"
 );
 
 const PROJECT_SECTION = section(
   "Projects Directory",
-  (projects as any[]).slice(0, 18).map((x, i) => `${i + 1}. ${x.name} — ${trim(x.description, 120)}`),
+  projects.slice(0, 18).map((x, i) => `${i + 1}. ${x.name} — ${trim(x.description, 120)}`),
   "(Browse all at /projects)"
 );
 
 const GUIDE_SECTION = section(
   "Learn Guides",
-  (guides as any[]).slice(0, 12).map((x, i) => `${i + 1}. ${x.title}${x.level ? ` (${x.level})` : ""} — ${x.link ?? ""}`),
+  guides.slice(0, 12).map((x, i) => `${i + 1}. ${x.title}${x.level ? ` (${x.level})` : ""} — ${x.link ?? ""}`),
   "(All guides at /learn)"
 );
 
@@ -150,7 +151,7 @@ async function registrySection(): Promise<string> {
 
 // ── News section (live — fetched from /api/news, merged with your own) ────────
 async function newsSection(baseUrl: string): Promise<string> {
-  let fetched: any[] = [];
+  let fetched: NewsItem[] = [];
   try {
     const controller = new AbortController();
     const t = setTimeout(() => controller.abort(), 4000); // give up after 4s
@@ -167,7 +168,7 @@ async function newsSection(baseUrl: string): Promise<string> {
     // timed out or failed — fall back to your own articles + static data
   }
 
-  const combined = [...(ownArticles as any[]), ...fetched].slice(0, NEWS_ITEMS);
+  const combined: NewsItem[] = [...ownArticles, ...fetched].slice(0, NEWS_ITEMS);
   const lines = combined.map((a, i) => {
     const src = a.own ? "SolanaFeed" : "Cointelegraph";
     const day = fmtDate(a.date);

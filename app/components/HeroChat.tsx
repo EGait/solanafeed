@@ -75,6 +75,7 @@ export default function HeroChat({ compact = false }: { compact?: boolean }) {
 
   // Skip server rendering so the scoped styles are always in place before the
   // component paints (prevents a flash of unstyled content on first load).
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional: render only after mount
   useEffect(() => setMounted(true), []);
 
   useEffect(() => {

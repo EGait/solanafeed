@@ -2,13 +2,20 @@
 
 import { useState } from 'react'
 
+type Quote = {
+  inputAmount: number
+  outputAmount: number
+  priceImpactPct: number
+  route: { from: string; to: string; market: string }[]
+}
+
 type Props = {
   fromMint: string
   toMint: string
 }
 
 export default function JupiterSwap({ fromMint, toMint }: Props) {
-  const [quote, setQuote] = useState<any>(null)
+  const [quote, setQuote] = useState<Quote | null>(null)
   const [loading, setLoading] = useState(false)
 
   const getQuote = async () => {
@@ -61,7 +68,7 @@ export default function JupiterSwap({ fromMint, toMint }: Props) {
             <strong>Price Impact:</strong> {(quote.priceImpactPct * 100).toFixed(2)}%
           </div>
           <div className="mt-1">
-            <strong>Route:</strong> {quote.route.map((r: any) => `${r.from} → ${r.to} (${r.market})`).join(', ')}
+            <strong>Route:</strong> {quote.route.map((r) => `${r.from} → ${r.to} (${r.market})`).join(', ')}
           </div>
         </div>
       )}

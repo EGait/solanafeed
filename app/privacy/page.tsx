@@ -16,7 +16,7 @@ export default function PrivacyPage() {
         <div className="flex flex-col gap-8 text-sm text-gray-400 leading-relaxed">
           <div>
             <h2 className="text-base font-medium text-gray-200 mb-3">1. Introduction</h2>
-            <p>Welcome to SolanaFeed ("we", "our", or "us"). We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our website and application at solanafeed.com.</p>
+            <p>Welcome to SolanaFeed (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;). We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our website and application at solanafeed.com.</p>
           </div>
           <div>
             <h2 className="text-base font-medium text-gray-200 mb-3">2. Information We Collect</h2>
@@ -42,7 +42,7 @@ export default function PrivacyPage() {
           <div>
             <h2 className="text-base font-medium text-gray-200 mb-3">5. Third Party Services</h2>
             <ul className="flex flex-col gap-2 text-gray-500">
-              <li>— <strong className="text-gray-400">Jupiter</strong> — powers token swaps. Subject to Jupiter's own privacy policy.</li>
+              <li>— <strong className="text-gray-400">Jupiter</strong> — powers token swaps. Subject to Jupiter&apos;s own privacy policy.</li>
               <li>— <strong className="text-gray-400">Cointelegraph</strong> — news content sourced via RSS feed.</li>
               <li>— <strong className="text-gray-400">Vercel</strong> — our hosting provider. May collect standard web server logs.</li>
             </ul>
@@ -56,7 +56,7 @@ export default function PrivacyPage() {
             <p>We take reasonable measures to protect your information. However no method of transmission over the internet is 100% secure. We encourage you to use strong security practices including keeping your wallet seed phrase private and never sharing it with anyone.</p>
           </div>
           <div>
-            <h2 className="text-base font-medium text-gray-200 mb-3">8. Children's Privacy</h2>
+            <h2 className="text-base font-medium text-gray-200 mb-3">8. Children&apos;s Privacy</h2>
             <p>SolanaFeed is not intended for users under the age of 18. We do not knowingly collect personal information from children.</p>
           </div>
           <div>
