@@ -11,7 +11,7 @@ export default function LicensePage() {
           Legal
         </div>
         <h1 className="text-3xl font-medium text-gray-100 mb-2">License</h1>
-        <p className="text-xs text-gray-600 mb-10">Last updated: April 2026</p>
+        <p className="text-xs text-gray-600 mb-10">Last updated: December 2026</p>
 
         <div className="flex flex-col gap-8 text-sm text-gray-400 leading-relaxed">
           <div>
@@ -31,7 +31,7 @@ export default function LicensePage() {
             <ul className="flex flex-col gap-2 text-gray-500">
               <li>— You may not copy, reproduce, or redistribute the SolanaFeed codebase</li>
               <li>— You may not use SolanaFeed content for commercial purposes without permission</li>
-              <li>— You may not attempt to reverse engineer or extract source code</li>
+              <li>— You may view the public source code on GitHub, but may not copy or reuse it</li>
               <li>— You may not use automated tools to scrape or harvest content</li>
             </ul>
           </div>
