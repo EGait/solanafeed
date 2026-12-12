@@ -17,9 +17,12 @@ SolanaFeed is a one-stop dashboard for anyone active in the Solana ecosystem —
 - **Project Discovery** — Browse and explore Solana projects across categories
 - **Token Swapping** — Swap tokens directly via Jupiter integration
 - **LST & Stablecoin Comparisons** — Compare liquid staking tokens and stablecoins side by side
-- **RWAs** — Tokenized stocks available on Solana
+- **RWAs** — Tokenized stocks available on Solana, plus a live RWA heatmap and token registry search (tokens.xyz)
 - **AI Assistant** — A multi-model chat assistant grounded in the site's own data
 - **Sector Rotation** — Which Solana sectors are gaining or losing share of market cap, week by week
+- **Startup Discovery** — Early-stage Solana startups worth watching (`/discovery`)
+- **Research** — In-house SolanaFeed articles on Solana news, upgrades and security incidents (`/news/<slug>`)
+- **Learn** — Beginner guides, such as creating a wallet and wallet security (`/learn`)
 
 ---
 
@@ -297,15 +300,24 @@ Note that `GEMINI_API_KEY` and `OPENROUTER_API_KEY` intentionally omit the
 ```
 app/
 ├── api/
-│   ├── chat/       # AI assistant endpoint (provider adapters + grounding)
-│   └── news/       # News aggregation endpoint
-├── data/           # Hand-maintained datasets (LSTs, stablecoins, projects, RWAs)
+│   ├── chat/         # AI assistant endpoint (provider adapters + grounding)
+│   ├── news/         # News aggregation endpoint
+│   ├── rwa-live/     # Live stats for one tokenized stock (tokens.xyz)
+│   ├── rwa-registry/ # RWA token registry (tokens.xyz)
+│   ├── rwa-search/   # RWA token search (tokens.xyz)
+│   ├── rwa-volume/   # RWA heatmap: curated RWA lists by volume (tokens.xyz)
+│   ├── token-volume/ # Top Solana tokens by volume (GeckoTerminal)
+│   └── code-activity/ # GitHub activity for listed projects
+├── data/           # Hand-maintained datasets (LSTs, stablecoins, projects, RWAs, articles, guides)
 ├── lib/
 │   ├── feed.ts     # Builds AI grounding context from site data
 │   ├── rotation*.ts # Sector rotation: history, math, DEX volume
 │   └── models.ts   # Shared model registry
-├── news/           # News aggregation
+├── news/           # News feed, plus one folder per in-house article
 ├── projects/       # Project discovery
+├── discovery/      # Startup Discovery
+├── learn/          # Beginner guides
+├── about/, privacy/, license/, copyright/  # Site info pages
 ├── swap/           # Jupiter swap integration
 ├── lsts/           # Liquid staking token comparisons
 ├── stablecoins/    # Stablecoin comparisons
@@ -320,7 +332,9 @@ app/
 ## Roadmap
 
 - Live web search fallback for the assistant (Gemini grounding, pending billing)
-- Real-time token price data in the assistant's context
+- Stablecoin peg health tracking
+
+Done: the assistant already reads live GeckoTerminal prices, 24h price changes and volume for top Solana tokens.
 
 ---
 
