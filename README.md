@@ -342,10 +342,12 @@ Done: the assistant already reads live GeckoTerminal prices, 24h price changes a
 
 ## Contributing
 
-Pull requests are welcome. For major changes, please open an issue first to discuss what you'd like to change.
+This is a solo project and is not open for outside contributions. Bug reports and feedback are welcome as GitHub issues.
 
 ---
 
 ## License
 
-[MIT](./license)
+Copyright © 2026 SolanaFeed. All rights reserved.
+
+The source is public so people can read it and judge it. It is not open source. You may not copy, reuse, or redistribute the code or content without written permission. Full terms: [solanafeed.com/license](https://www.solanafeed.com/license).
