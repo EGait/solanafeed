@@ -4,6 +4,8 @@
 
 🌐 **Live at [solanafeed.com](https://www.solanafeed.com)**
 
+📱 **Live on Solana Seeker** as an Android app in the Solana dApp Store. The wallet supports Mobile Wallet Adapter and one-tap Seeker Connect.
+
 ![SolanaFeed homepage, December 2026](docs/homepage.png)
 
 
