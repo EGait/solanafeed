@@ -44,13 +44,13 @@ export default async function RotationHome() {
           </div>
         </div>
         <p className="text-lg md:text-xl font-medium mt-3 mb-5">{headline(res)}</p>
-        <div className="grid lg:grid-cols-2 gap-4">
-          <div className="rounded-xl p-4 md:p-6" style={card}>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="rounded-xl p-4 md:p-6 min-w-0" style={card}>
             <h3 className="text-sm text-gray-400 mb-3">Share of market cap, last 13 weeks</h3>
             <RotationChart weeks={res.weeks} sectors={refs} />
           </div>
           {res.quadrant.length > 0 && (
-            <div className="rounded-xl p-4 md:p-6" style={card}>
+            <div className="rounded-xl p-4 md:p-6 min-w-0" style={card}>
               <h3 className="text-sm text-gray-400 mb-1">Rotation map</h3>
               <p className="text-xs text-gray-500 mb-3">Right: gaining share over 4 weeks. Up: speeding up this week.</p>
               <QuadrantMap days={res.quadrant} sectors={refs} />
