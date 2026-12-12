@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-11T19:31:10.097Z",
+  "builtAt": "2026-12-12T16:28:18.657Z",
   "topN": 15,
   "sectors": [
     {
@@ -290,17 +290,17 @@
           "solanaShare": 1
         },
         {
-          "id": "hastra-auto",
-          "symbol": "AUTO",
-          "name": "Hastra AUTO",
-          "mint": "GNE6oDS6jHrfaV3GQVVCCp37fDnT7PiPuewMKBj2bqNm",
-          "solanaShare": 1
-        },
-        {
           "id": "meteora",
           "symbol": "MET",
           "name": "Meteora",
           "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+          "solanaShare": 1
+        },
+        {
+          "id": "hastra-auto",
+          "symbol": "AUTO",
+          "name": "Hastra AUTO",
+          "mint": "GNE6oDS6jHrfaV3GQVVCCp37fDnT7PiPuewMKBj2bqNm",
           "solanaShare": 1
         },
         {
@@ -363,6 +363,13 @@
           "solanaShare": 1
         },
         {
+          "id": "zetachain",
+          "symbol": "ZETA",
+          "name": "ZetaChain",
+          "mint": "BdpN5F9DQwm3rFbzT3xJiCLeUbjQHUphLCKEKfYPtnaK",
+          "solanaShare": 1
+        },
+        {
           "id": "io",
           "symbol": "IO",
           "name": "io.net",
@@ -398,17 +405,17 @@
           "solanaShare": 1
         },
         {
-          "id": "perle",
-          "symbol": "PRL",
-          "name": "Perle",
-          "mint": "PERLEQKUNUp1dgFZ8EvyXHdN9d6ZQqfGxALDvfs6pDs",
-          "solanaShare": 1
-        },
-        {
           "id": "claudia-2",
           "symbol": "CLAUDIA",
           "name": "Claudia",
           "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+          "solanaShare": 1
+        },
+        {
+          "id": "perle",
+          "symbol": "PRL",
+          "name": "Perle",
+          "mint": "PERLEQKUNUp1dgFZ8EvyXHdN9d6ZQqfGxALDvfs6pDs",
           "solanaShare": 1
         },
         {
@@ -451,13 +458,6 @@
           "symbol": "OI",
           "name": "O Intelligence Coin",
           "mint": "AKzAhPPLMH5NG35kGbgkwtrTLeGyVrfCtApjnvqAATcm",
-          "solanaShare": 1
-        },
-        {
-          "id": "daydreams",
-          "symbol": "DREAMS",
-          "name": "Daydreams",
-          "mint": "GMzuntWYJLpNuCizrSR7ZXggiMdDzTNiEmSNHHunpump",
           "solanaShare": 1
         }
       ]
@@ -533,17 +533,17 @@
           "solanaShare": 1
         },
         {
-          "id": "hivemapper",
-          "symbol": "HONEY",
-          "name": "Hivemapper",
-          "mint": "4vMsoUT2BWatFweudnQM1xedRLfJgJ7hswhcpz4xgBTy",
-          "solanaShare": 1
-        },
-        {
           "id": "pipe-network",
           "symbol": "PIPE",
           "name": "Pipe Network",
           "mint": "7s9MoSt7VV1J3jVNnw2AyocsQDBdCkPYz5apQDPKy9i5",
+          "solanaShare": 1
+        },
+        {
+          "id": "hivemapper",
+          "symbol": "HONEY",
+          "name": "Hivemapper",
+          "mint": "4vMsoUT2BWatFweudnQM1xedRLfJgJ7hswhcpz4xgBTy",
           "solanaShare": 1
         },
         {
@@ -603,42 +603,42 @@
           "symbol": "NVDAX",
           "name": "NVIDIA xStock",
           "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
-          "solanaShare": 0.5297
+          "solanaShare": 0.5811
         },
         {
           "id": "spacex-xstocks",
           "symbol": "SPCXX",
           "name": "SpaceX xStock",
           "mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
-          "solanaShare": 0.6545
-        },
-        {
-          "id": "tesla-xstock",
-          "symbol": "TSLAX",
-          "name": "Tesla xStock",
-          "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
-          "solanaShare": 0.8762
+          "solanaShare": 0.6403
         },
         {
           "id": "microstrategy-xstock",
           "symbol": "MSTRX",
           "name": "MicroStrategy xStock",
           "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
-          "solanaShare": 0.6275
+          "solanaShare": 0.6267
+        },
+        {
+          "id": "tesla-xstock",
+          "symbol": "TSLAX",
+          "name": "Tesla xStock",
+          "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "solanaShare": 0.8853
         },
         {
           "id": "circle-xstock",
           "symbol": "CRCLX",
           "name": "Circle xStock",
           "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
-          "solanaShare": 0.4756
+          "solanaShare": 0.4779
         },
         {
           "id": "alphabet-xstock",
           "symbol": "GOOGLX",
           "name": "Alphabet xStock",
           "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
-          "solanaShare": 0.5519
+          "solanaShare": 0.5867
         },
         {
           "id": "obligate-trade-finance-yield",
@@ -659,35 +659,35 @@
           "symbol": "ANTX",
           "name": "Anthropic xStock",
           "mint": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
-          "solanaShare": 0.8362
+          "solanaShare": 0.882
         },
         {
           "id": "spacex-backpack-securities",
           "symbol": "SPCX",
           "name": "SpaceX (Backpack Securities)",
           "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
-          "solanaShare": 1
+          "solanaShare": 0.996
         },
         {
           "id": "intel-xstock",
           "symbol": "INTCX",
           "name": "Intel xStock",
           "mint": "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM",
-          "solanaShare": 0.5978
+          "solanaShare": 0.6014
         },
         {
           "id": "strategy-pp-variable-xstock",
           "symbol": "STRCX",
           "name": "Strategy PP Variable xStock",
           "mint": "Xs78JED6PFZxWc2wCEPspZW9kL3Se5J7L5TChKgsidH",
-          "solanaShare": 0.1229
+          "solanaShare": 0.1219
         },
         {
           "id": "apple-xstock",
           "symbol": "AAPLX",
           "name": "Apple xStock",
           "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
-          "solanaShare": 0.9231
+          "solanaShare": 0.9334
         }
       ]
     },
@@ -769,17 +769,17 @@
           "solanaShare": 1
         },
         {
-          "id": "aurory",
-          "symbol": "AURY",
-          "name": "Aurory",
-          "mint": "AURYydfxJib1ZkTir1Jn1J9ECYUtjb6rKQVmtYaixWPP",
-          "solanaShare": 1
-        },
-        {
           "id": "solpump",
           "symbol": "SOLPUMP",
           "name": "SOLPUMP",
           "mint": "3VW31dwix6k2EdzhDgZ2zB15J7FbHYQwAUqXgktRcJEX",
+          "solanaShare": 1
+        },
+        {
+          "id": "aurory",
+          "symbol": "AURY",
+          "name": "Aurory",
+          "mint": "AURYydfxJib1ZkTir1Jn1J9ECYUtjb6rKQVmtYaixWPP",
           "solanaShare": 1
         },
         {
@@ -797,10 +797,10 @@
           "solanaShare": 1
         },
         {
-          "id": "ready",
-          "symbol": "READY",
-          "name": "Ready Cards",
-          "mint": "HKJHsYJHMVK5VRyHHk5GhvzY9tBAAtPvDkZfDH6RLDTd",
+          "id": "crown-by-third-time-games",
+          "symbol": "CROWN",
+          "name": "Crown by Third Time Games",
+          "mint": "GDfnEsia2WLAW5t8yx2X5j2mkfA74i5kwGdDuZHt7XmG",
           "solanaShare": 1
         }
       ]
