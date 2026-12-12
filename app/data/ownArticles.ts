@@ -1,5 +1,13 @@
 export const ownArticles = [
   {
+  title: "Hylo Exploit: How a 13% Rate Gap Drained 9.86M hyUSD in 12 Seconds",
+  link: "/news/hylo-exploit",
+  date: "2026-12-12",
+  summary: "An attacker used 11 flash loans to open a gap between hyloSOL's live and stored exchange rates. About 9.86M hyUSD was burned from Hylo's Earn Pool before the protocol paused 13 minutes later. We explain how it worked, where the money went, and what holders should know.",
+  image: "/hylo-exploit-deepdive.jpg",
+  own: true,
+},
+  {
   title: "Solana Is Going Post-Quantum. Here Is the Plan, and Why It Moved Up.",
   link: "/news/post-quantum",
   date: "2026-12-06",
