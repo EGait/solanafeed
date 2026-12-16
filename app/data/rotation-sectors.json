@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-12T16:28:18.657Z",
+  "builtAt": "2026-12-16T18:17:22.149Z",
   "topN": 15,
   "sectors": [
     {
@@ -73,13 +73,6 @@
           "solanaShare": 1
         },
         {
-          "id": "moo-deng",
-          "symbol": "MOODENG",
-          "name": "Moo Deng",
-          "mint": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
-          "solanaShare": 1
-        },
-        {
           "id": "popcat",
           "symbol": "POPCAT",
           "name": "Popcat",
@@ -87,17 +80,10 @@
           "solanaShare": 1
         },
         {
-          "id": "peanut-the-squirrel",
-          "symbol": "PNUT",
-          "name": "Peanut the Squirrel",
-          "mint": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
-          "solanaShare": 1
-        },
-        {
-          "id": "cat-in-a-dogs-world",
-          "symbol": "MEW",
-          "name": "cat in a dogs world",
-          "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+          "id": "moo-deng",
+          "symbol": "MOODENG",
+          "name": "Moo Deng",
+          "mint": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
           "solanaShare": 1
         },
         {
@@ -108,10 +94,24 @@
           "solanaShare": 1
         },
         {
-          "id": "troll-2",
-          "symbol": "TROLL",
-          "name": "TROLL",
-          "mint": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
+          "id": "cat-in-a-dogs-world",
+          "symbol": "MEW",
+          "name": "cat in a dogs world",
+          "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+          "solanaShare": 1
+        },
+        {
+          "id": "moonbirds",
+          "symbol": "BIRB",
+          "name": "Moonbirds",
+          "mint": "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG",
+          "solanaShare": 1
+        },
+        {
+          "id": "neet",
+          "symbol": "NEET",
+          "name": "Not in Employment, Education, or Training",
+          "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
           "solanaShare": 1
         }
       ]
@@ -138,17 +138,17 @@
           "solanaShare": 1
         },
         {
-          "id": "hastra-prime",
-          "symbol": "PRIME",
-          "name": "Hastra PRIME",
-          "mint": "3b8X44fLF9ooXaUm3hhSgjpmVs6rZZ3pPoGnGahc3Uu7",
-          "solanaShare": 1
-        },
-        {
           "id": "drift-staked-sol",
           "symbol": "DSOL",
           "name": "Drift Staked SOL",
           "mint": "Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ",
+          "solanaShare": 1
+        },
+        {
+          "id": "hastra-prime",
+          "symbol": "PRIME",
+          "name": "Hastra PRIME",
+          "mint": "3b8X44fLF9ooXaUm3hhSgjpmVs6rZZ3pPoGnGahc3Uu7",
           "solanaShare": 1
         },
         {
@@ -290,13 +290,6 @@
           "solanaShare": 1
         },
         {
-          "id": "meteora",
-          "symbol": "MET",
-          "name": "Meteora",
-          "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
-          "solanaShare": 1
-        },
-        {
           "id": "hastra-auto",
           "symbol": "AUTO",
           "name": "Hastra AUTO",
@@ -308,6 +301,13 @@
           "symbol": "JTO",
           "name": "Jito",
           "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+          "solanaShare": 1
+        },
+        {
+          "id": "meteora",
+          "symbol": "MET",
+          "name": "Meteora",
+          "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
           "solanaShare": 1
         },
         {
@@ -398,10 +398,24 @@
           "solanaShare": 1
         },
         {
+          "id": "natix-network",
+          "symbol": "NATIX",
+          "name": "NATIX Network",
+          "mint": "FRySi8LPkuByB7VPSCCggxpewFUeeJiwEGRKKuhwpKcX",
+          "solanaShare": 1
+        },
+        {
           "id": "kled-ai",
           "symbol": "KLED",
           "name": "Kled AI",
           "mint": "1zJX5gRnjLgmTpq5sVwkq69mNDQkCemqoasyjaPW6jm",
+          "solanaShare": 1
+        },
+        {
+          "id": "pippin",
+          "symbol": "PIPPIN",
+          "name": "pippin",
+          "mint": "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
           "solanaShare": 1
         },
         {
@@ -416,20 +430,6 @@
           "symbol": "PRL",
           "name": "Perle",
           "mint": "PERLEQKUNUp1dgFZ8EvyXHdN9d6ZQqfGxALDvfs6pDs",
-          "solanaShare": 1
-        },
-        {
-          "id": "pippin",
-          "symbol": "PIPPIN",
-          "name": "pippin",
-          "mint": "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
-          "solanaShare": 1
-        },
-        {
-          "id": "natix-network",
-          "symbol": "NATIX",
-          "name": "NATIX Network",
-          "mint": "FRySi8LPkuByB7VPSCCggxpewFUeeJiwEGRKKuhwpKcX",
           "solanaShare": 1
         },
         {
@@ -603,42 +603,42 @@
           "symbol": "NVDAX",
           "name": "NVIDIA xStock",
           "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
-          "solanaShare": 0.5811
+          "solanaShare": 0.6143
         },
         {
           "id": "spacex-xstocks",
           "symbol": "SPCXX",
           "name": "SpaceX xStock",
           "mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
-          "solanaShare": 0.6403
-        },
-        {
-          "id": "microstrategy-xstock",
-          "symbol": "MSTRX",
-          "name": "MicroStrategy xStock",
-          "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
-          "solanaShare": 0.6267
+          "solanaShare": 0.6643
         },
         {
           "id": "tesla-xstock",
           "symbol": "TSLAX",
           "name": "Tesla xStock",
           "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
-          "solanaShare": 0.8853
+          "solanaShare": 0.8841
+        },
+        {
+          "id": "microstrategy-xstock",
+          "symbol": "MSTRX",
+          "name": "MicroStrategy xStock",
+          "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+          "solanaShare": 0.6075
         },
         {
           "id": "circle-xstock",
           "symbol": "CRCLX",
           "name": "Circle xStock",
           "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
-          "solanaShare": 0.4779
+          "solanaShare": 0.4731
         },
         {
           "id": "alphabet-xstock",
           "symbol": "GOOGLX",
           "name": "Alphabet xStock",
           "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
-          "solanaShare": 0.5867
+          "solanaShare": 0.5778
         },
         {
           "id": "obligate-trade-finance-yield",
@@ -648,6 +648,13 @@
           "solanaShare": 1
         },
         {
+          "id": "anthropic-xstock",
+          "symbol": "ANTX",
+          "name": "Anthropic xStock",
+          "mint": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
+          "solanaShare": 0.8737
+        },
+        {
           "id": "openai-republic-pre-ipo",
           "symbol": "PREOPAI",
           "name": "OpenAI (Republic Pre-IPO)",
@@ -655,39 +662,32 @@
           "solanaShare": 1
         },
         {
-          "id": "anthropic-xstock",
-          "symbol": "ANTX",
-          "name": "Anthropic xStock",
-          "mint": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
-          "solanaShare": 0.882
-        },
-        {
           "id": "spacex-backpack-securities",
           "symbol": "SPCX",
           "name": "SpaceX (Backpack Securities)",
           "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
-          "solanaShare": 0.996
+          "solanaShare": 1
+        },
+        {
+          "id": "micron-technology-xstock",
+          "symbol": "MUX",
+          "name": "Micron Technology xStock",
+          "mint": "XsQLZycSZ7QnBBdBXQaTbQdiUcbRqjNJgyBGAMzhHav",
+          "solanaShare": 0.5668
         },
         {
           "id": "intel-xstock",
           "symbol": "INTCX",
           "name": "Intel xStock",
           "mint": "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM",
-          "solanaShare": 0.6014
+          "solanaShare": 0.6243
         },
         {
           "id": "strategy-pp-variable-xstock",
           "symbol": "STRCX",
           "name": "Strategy PP Variable xStock",
           "mint": "Xs78JED6PFZxWc2wCEPspZW9kL3Se5J7L5TChKgsidH",
-          "solanaShare": 0.1219
-        },
-        {
-          "id": "apple-xstock",
-          "symbol": "AAPLX",
-          "name": "Apple xStock",
-          "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
-          "solanaShare": 0.9334
+          "solanaShare": 0.135
         }
       ]
     },
@@ -717,6 +717,13 @@
           "symbol": "MPLX",
           "name": "Metaplex",
           "mint": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
+          "solanaShare": 1
+        },
+        {
+          "id": "capybobo",
+          "symbol": "PYBOBO",
+          "name": "Capybobo",
+          "mint": "D6xWgRCSHoMEB5fqPwk3p6Stxirn5ytm2WwboSTTx4oE",
           "solanaShare": 1
         },
         {
@@ -794,13 +801,6 @@
           "symbol": "FREYA",
           "name": "Freya Protocol",
           "mint": "AzVCECC5zr21ikYQne4Xtoh3SVg848duPHUHb3M7bonk",
-          "solanaShare": 1
-        },
-        {
-          "id": "crown-by-third-time-games",
-          "symbol": "CROWN",
-          "name": "Crown by Third Time Games",
-          "mint": "GDfnEsia2WLAW5t8yx2X5j2mkfA74i5kwGdDuZHt7XmG",
           "solanaShare": 1
         }
       ]
